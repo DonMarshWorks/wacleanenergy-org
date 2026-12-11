@@ -15,18 +15,22 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "samples": "vitest run --config vitest.samples.config.ts",
     "deploy": "astro build && wrangler pages deploy dist/ --project-name wacleanenergy-org"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
     "@astrojs/check": "^0.9.6",
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/mdx": "^4.3.14",
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.2",
     "@fontsource-variable/fraunces": "^5.2.9",
     "@tailwindcss/vite": "^4.2.0",
-    "astro": "^5.6.1",
+    "astro": "^5.18.2",
     "tailwindcss": "^4.2.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "yaml": "2.8.4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250101.0",
@@ -34,6 +38,6 @@
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
     "vitest": "^4.0.18",
-    "wrangler": "^3.90.0"
+    "wrangler": "^4.173.1"
   }
 }

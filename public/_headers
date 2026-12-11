@@ -6,7 +6,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # CSP notes:
 #   - 'unsafe-inline' in style-src covers Astro's inline style attributes
@@ -14,3 +14,7 @@
 #   - The cloudflareinsights.com entries (script-src, connect-src) allow
 #     the Cloudflare Web Analytics beacon, auto-injected by Cloudflare
 #     Pages when Web Analytics is enabled for the project.
+#   - challenges.cloudflare.com (script-src, frame-src) loads the Turnstile
+#     bot check used by the /comment assistant.
+#   - These headers don't apply to /api/* Worker responses; those set
+#     their own (src/lib/comment/http.ts).

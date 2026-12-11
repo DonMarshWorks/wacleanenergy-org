@@ -1,0 +1,654 @@
+---
+// WCEC Comment Assistant for PSE's 2027 Draft Integrated System Plan.
+// Static page; the browser script (src/scripts/comment-tool.ts) drives the
+// five steps and calls /api/comment/*. See docs/plans/comment-tool.md.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { settings } from "../comment-tool/settings";
+import { subjectFor } from "../lib/comment/email";
+import { INTERVIEW_LIMITS } from "../lib/comment/interview";
+import {
+  CUSTOMER_TYPES,
+  EXPERIENCES,
+  HEATING_TYPES,
+  HOME_TYPES,
+} from "../lib/comment/types";
+
+const s = settings;
+const subject = subjectFor(s.subject, s.docket);
+const toList = s.to.map((r) => r.email).join(", ");
+const ccList = s.cc.map((r) => r.email).join(", ");
+
+// Public config for the browser script. Nothing secret here.
+const config = {
+  siteKey: import.meta.env.DEV ? s.turnstile.devSiteKey : s.turnstile.siteKey,
+  to: s.to.map((r) => r.email),
+  cc: s.cc.map((r) => r.email),
+  wcecCcAddress: s.wcecCcAddress,
+  subject,
+  disclosureLine: s.disclosureLine,
+  limits: {
+    mailtoMaxChars: s.limits.mailtoMaxChars,
+    webComposeMaxChars: s.limits.webComposeMaxChars,
+    maxThemes: s.limits.maxThemes,
+  },
+  interviewLimits: INTERVIEW_LIMITS,
+};
+
+const customerLabels: Record<(typeof CUSTOMER_TYPES)[number], string> = {
+  electric: "Yes, electric",
+  gas: "Yes, natural gas",
+  both: "Yes, both electric and gas",
+  "not a PSE customer": "No, I'm not a PSE customer",
+  "not sure": "Not sure",
+};
+const homeLabels: Record<(typeof HOME_TYPES)[number], string> = {
+  rent: "I rent",
+  own: "I own",
+  other: "Other",
+};
+const heatingLabels: Record<(typeof HEATING_TYPES)[number], string> = {
+  gas: "Gas furnace or boiler",
+  "heat pump": "Heat pump",
+  "electric resistance": "Electric baseboard or furnace",
+  other: "Something else",
+  "not sure": "Not sure",
+};
+const experienceLabels: Record<(typeof EXPERIENCES)[number], string> = {
+  outages: "Power outages",
+  "bill shock": "A bill that was much higher than expected",
+  "efficiency or heat-pump upgrade": "An efficiency or heat-pump upgrade",
+  "health concerns":
+    "Health concerns related to energy (air quality, heat, cold)",
+  other: "Something else",
+};
+
+const field =
+  "mt-1 block w-full rounded border border-ink/30 bg-white px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand";
+const button =
+  "inline-flex items-center justify-center rounded px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50";
+const primary = `${button} bg-brand-dark text-white hover:bg-brand`;
+const secondary = `${button} border border-brand-dark text-brand-dark hover:bg-brand/10`;
+const stepHeading = "text-2xl font-bold text-brand-dark sm:text-3xl";
+---
+
+<BaseLayout
+  title="Comment on PSE's 2027 energy plan"
+  description="Write your own comment on Puget Sound Energy's 2027 Draft Integrated System Plan, in about five minutes."
+  noindex={!s.launched}
+>
+  <section class="mx-auto max-w-3xl px-6 py-10">
+    {
+      !s.launched && (
+        <p class="mb-6 rounded border-2 border-pending bg-pending/10 px-4 py-3 font-semibold text-pending">
+          Preview — the comment assistant is not open yet. Letters written here
+          use placeholder facts and must not be sent.
+        </p>
+      )
+    }
+
+    <noscript>
+      <p class="mb-6 rounded border border-ink/30 px-4 py-3">
+        This assistant needs JavaScript. You can still comment directly: email
+        {toList} (copy {ccList}) with the subject “{subject}”, or use the
+        <a class="underline" href={s.utcCommentFormUrl}>UTC comment form</a>.
+      </p>
+    </noscript>
+
+    <div id="comment-tool" data-config={JSON.stringify(config)}>
+      <p id="status" class="sr-only" aria-live="polite"></p>
+
+      {
+        /* ---------------------------------------------------------- 1. About */
+      }
+      <div data-step="about">
+        <h1 class={stepHeading} tabindex="-1">
+          Tell PSE what you think of its 2027 energy plan
+        </h1>
+        <div class="post-body mt-4">
+          <p>
+            Every few years Puget Sound Energy publishes a long-range plan for
+            how it will meet customers’ electricity and gas needs: which power
+            plants, programs and pipelines it will invest in, and what that may
+            cost. The <strong>2027 Integrated System Plan</strong> is the first to
+            plan PSE’s electric and gas systems together. PSE is taking public comments
+            on the draft.
+          </p>
+          {s.commentDeadline && <p>{s.commentDeadline.label}</p>}
+          <h2>Why your comment matters</h2>
+          <p>
+            Comments from people who live with PSE’s decisions carry weight,
+            especially when they are specific and personal. Your letter goes to
+            PSE ({toList}), with a copy to the Washington Utilities and
+            Transportation Commission ({ccList}), which reviews PSE’s plan. The
+            copy adds your comment to the public record for Docket {s.docket}.
+          </p>
+          <h2>How this assistant works</h2>
+          <ol>
+            <li>
+              You answer a few questions about yourself and what concerns you
+              (about five minutes).
+            </li>
+            <li>
+              An AI model (Anthropic’s Claude) drafts a letter in your voice
+              from your answers. It may only use facts from a fact sheet written
+              and checked by the Washington Clean Energy Coalition (WCEC), and
+              it is told never to invent anything about you.
+            </li>
+            <li>
+              The page checks every number in the draft against the fact sheet
+              and your answers, and points out any it can’t match.
+            </li>
+            <li>
+              You edit the letter until it says what you mean, then send it
+              yourself from your own email. Nothing is sent for you.
+            </li>
+          </ol>
+          <p>
+            By default the letter ends with a line saying you used WCEC’s
+            comment guide. You can remove it.
+          </p>
+          <p>
+            Want to go deeper? Choose <strong>“deep comment”</strong> in the questions
+            for a longer, technical letter (up to 800 words) that cites pages of the
+            draft plan.
+          </p>
+          <h2>Comments are public</h2>
+          <p>
+            Comments sent to PSE and the UTC become public records. Your name,
+            city, and anything you write may be published. Don’t include
+            anything you wouldn’t want made public.
+          </p>
+          <h2>Your privacy</h2>
+          <ul>
+            <li>
+              To write your draft, your answers (but not the name field) are
+              sent to Anthropic’s Claude API, and so is your letter if you ask
+              for a revision. Anything you type, including names, goes with it.
+              Under Anthropic’s commercial terms, Anthropic does not train its
+              models on this content, and it deletes API inputs and outputs
+              within 30 days unless it must keep them longer to comply with the
+              law or enforce its Usage Policy.
+            </li>
+            <li>
+              WCEC does not store your answers or your letter. We keep only
+              anonymous counts (such as how many drafts were written on each
+              topic), a scrambled, hourly-changing code made from your IP
+              address to limit drafts per hour (deleted after 2 hours), and a
+              random draft number with the ids of the facts used (deleted after
+              24 hours).
+            </li>
+            <li>
+              Your draft is kept in this browser tab until you close it, so you
+              can switch to your email app and come back.
+            </li>
+            <li>
+              “Open in Gmail” and “Open in Outlook.com” pass your letter to that
+              provider in the link. Cloudflare checks that you’re not a bot and
+              counts page views; it doesn’t see your answers.
+            </li>
+          </ul>
+        </div>
+        <button type="button" class={`${primary} mt-8`} data-go="story">
+          Start
+        </button>
+      </div>
+
+      {
+        /* ---------------------------------------------------------- 2. Story */
+      }
+      <div data-step="story" hidden>
+        <h1 class={stepHeading} tabindex="-1">Your story</h1>
+        <p class="mt-2">
+          Answer in your own words. Only your name, city, one concern and one or
+          two topics are required. Short answers are fine. Your letter will only
+          say what you tell us.
+        </p>
+        <form id="story-form" class="mt-6 space-y-6" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="f-name" class="font-semibold"
+                >Your name (required)</label
+              >
+              <input
+                id="f-name"
+                name="name"
+                class={field}
+                autocomplete="name"
+                maxlength={INTERVIEW_LIMITS.name}
+                required
+                aria-describedby="f-name-help f-name-err"
+              />
+              <p id="f-name-help" class="mt-1 text-sm">
+                For your signature only. It isn’t sent to the AI.
+              </p>
+              <p
+                id="f-name-err"
+                class="mt-1 text-sm font-semibold text-warn"
+                data-error="name"
+              >
+              </p>
+            </div>
+            <div>
+              <label for="f-city" class="font-semibold"
+                >City or town (required)</label
+              >
+              <input
+                id="f-city"
+                name="city"
+                class={field}
+                autocomplete="address-level2"
+                maxlength={INTERVIEW_LIMITS.city}
+                required
+                aria-describedby="f-city-err"
+              />
+              <p
+                id="f-city-err"
+                class="mt-1 text-sm font-semibold text-warn"
+                data-error="city"
+              >
+              </p>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="font-semibold">Are you a PSE customer?</legend>
+            <div class="mt-2 space-y-1">
+              {
+                CUSTOMER_TYPES.map((v) => (
+                  <label class="flex items-center gap-2">
+                    <input type="radio" name="customer" value={v} />{" "}
+                    {customerLabels[v]}
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+            <fieldset>
+              <legend class="font-semibold">Your home</legend>
+              <div class="mt-2 space-y-1">
+                {
+                  HOME_TYPES.map((v) => (
+                    <label class="flex items-center gap-2">
+                      <input type="radio" name="home" value={v} />{" "}
+                      {homeLabels[v]}
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-semibold">How is your home heated?</legend>
+              <div class="mt-2 space-y-1">
+                {
+                  HEATING_TYPES.map((v) => (
+                    <label class="flex items-center gap-2">
+                      <input type="radio" name="heating" value={v} />{" "}
+                      {heatingLabels[v]}
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+          </div>
+
+          <div>
+            <label for="f-work" class="font-semibold"
+              >Your work or expertise, if it’s relevant</label
+            >
+            <input
+              id="f-work"
+              name="work"
+              class={field}
+              maxlength={INTERVIEW_LIMITS.work}
+              aria-describedby="f-work-err"
+            />
+            <p
+              id="f-work-err"
+              class="mt-1 text-sm font-semibold text-warn"
+              data-error="work"
+            >
+            </p>
+          </div>
+
+          <fieldset>
+            <legend class="font-semibold"
+              >Have you experienced any of these?</legend
+            >
+            <div class="mt-2 space-y-1">
+              {
+                EXPERIENCES.map((v) => (
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" name="experiences" value={v} />{" "}
+                    {experienceLabels[v]}
+                  </label>
+                ))
+              }
+            </div>
+            <label for="f-details" class="mt-3 block"
+              >Tell us what happened (optional)</label
+            >
+            <textarea
+              id="f-details"
+              name="experienceDetails"
+              rows="3"
+              class={field}
+              maxlength={INTERVIEW_LIMITS.experienceDetails}
+              aria-describedby="f-details-err"></textarea>
+            <p
+              id="f-details-err"
+              class="mt-1 text-sm font-semibold text-warn"
+              data-error="experienceDetails"
+            >
+            </p>
+          </fieldset>
+
+          <div>
+            <label for="f-concerns" class="font-semibold">
+              In your own words, what concerns you most about PSE’s plan?
+              (required)
+            </label>
+            <textarea
+              id="f-concerns"
+              name="concerns"
+              rows="5"
+              class={field}
+              minlength={INTERVIEW_LIMITS.concernsMin}
+              maxlength={INTERVIEW_LIMITS.concerns}
+              required
+              aria-describedby="f-concerns-help f-concerns-err"></textarea>
+            <p id="f-concerns-help" class="mt-1 text-sm">
+              At least a sentence or two. This is the heart of your letter.
+            </p>
+            <p
+              id="f-concerns-err"
+              class="mt-1 text-sm font-semibold text-warn"
+              data-error="concerns"
+            >
+            </p>
+          </div>
+
+          <fieldset aria-describedby="f-themes-help f-themes-err">
+            <legend class="font-semibold"
+              >Pick one or two topics (required)</legend
+            >
+            <p id="f-themes-help" class="text-sm">
+              You can choose up to {s.limits.maxThemes}.
+            </p>
+            <div class="mt-2 space-y-2">
+              {
+                s.themes.map((t) => (
+                  <label class="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      name="themes"
+                      value={t.id}
+                      class="mt-1"
+                    />
+                    <span>
+                      <span class="font-medium">{t.label}</span>
+                      <span class="block text-sm">{t.hint}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+            <p
+              id="f-themes-err"
+              class="mt-1 text-sm font-semibold text-warn"
+              data-error="themes"
+            >
+            </p>
+          </fieldset>
+
+          <div class="rounded border border-ink/20 p-4">
+            <label class="flex items-start gap-2">
+              <input type="checkbox" name="deep" class="mt-1" />
+              <span>
+                <span class="font-semibold">Deep comment (technical)</span>
+                <span class="block text-sm">
+                  A longer letter (up to 800 words) using technical facts, with
+                  page references to the draft plan. Best if you know the
+                  subject.
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <div id="turnstile-box"></div>
+          <p id="story-error" class="font-semibold text-warn" role="alert"></p>
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class={primary} id="draft-button"
+              >Write my draft</button
+            >
+            <button type="button" class={secondary} data-go="about">Back</button
+            >
+          </div>
+        </form>
+      </div>
+
+      {
+        /* ---------------------------------------------------------- 3. Drafting */
+      }
+      <div data-step="drafting" hidden>
+        <h1 class={stepHeading} tabindex="-1">Writing your draft…</h1>
+        <p class="mt-4" id="drafting-progress">
+          This usually takes 10 to 30 seconds.
+        </p>
+      </div>
+
+      {
+        /* ---------------------------------------------------------- 4. Review & send */
+      }
+      <div data-step="review" hidden>
+        <h1 class={stepHeading} tabindex="-1">Review and send your letter</h1>
+        <p class="mt-2">
+          This is your letter now. Read it carefully, change anything that isn’t
+          right or doesn’t sound like you, then send it from your own email.
+        </p>
+
+        <p
+          id="preview-note"
+          class="mt-4 rounded border-2 border-pending bg-pending/10 px-4 py-3 font-semibold text-pending"
+          hidden
+        >
+          Preview: this letter uses placeholder facts. Do not send it.
+        </p>
+
+        <div
+          id="flags"
+          class="mt-4 rounded border-2 border-warn px-4 py-3"
+          hidden
+        >
+          <h2 class="text-lg font-bold text-warn">
+            Please check these figures
+          </h2>
+          <p class="mt-1">
+            We couldn’t match these figures to our fact sheet. Please check them
+            or remove them:
+          </p>
+          <ul id="flag-list" class="mt-2 list-disc space-y-1 pl-6"></ul>
+        </div>
+        <p
+          id="over-limit"
+          class="mt-4 rounded border border-ink/30 px-4 py-3"
+          hidden
+        >
+        </p>
+
+        <label for="letter" class="mt-6 block font-semibold">Your letter</label>
+        <textarea
+          id="letter"
+          rows="22"
+          class={`${field} font-mono text-sm leading-relaxed`}
+          aria-describedby="word-count"></textarea>
+        <p id="word-count" class="mt-1 text-sm"></p>
+
+        <label class="mt-3 flex items-start gap-2">
+          <input type="checkbox" id="disclosure" checked class="mt-1" />
+          <span>Include a note that I used WCEC’s comment guide</span>
+        </label>
+
+        <details class="mt-6 rounded border border-ink/20 p-4" open>
+          <summary class="cursor-pointer font-semibold"
+            >Facts used in your letter</summary
+          >
+          <p class="mt-2 text-sm">
+            These are the fact-sheet entries your letter draws on. Check that
+            your letter states them fairly.
+          </p>
+          <ul id="facts-used" class="mt-2 space-y-3"></ul>
+        </details>
+
+        <div class="mt-6 rounded border border-ink/20 p-4">
+          <label for="revise-instruction" class="font-semibold"
+            >Ask for one revision (optional)</label
+          >
+          <p class="text-sm" id="revise-help">
+            Describe one change, e.g. “shorter”, “more about my bills”, or “less
+            formal”. Your own edits are kept. You get one revision per draft.
+          </p>
+          <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+            <input
+              id="revise-instruction"
+              maxlength="200"
+              class={field}
+              aria-describedby="revise-help"
+            />
+            <button type="button" id="revise-button" class={secondary}
+              >Revise</button
+            >
+          </div>
+          <p id="revise-status" class="mt-2 text-sm" role="status"></p>
+        </div>
+
+        <div class="mt-8 rounded border-2 border-brand-dark p-4">
+          <h2 class="text-xl font-bold text-brand-dark">Send it yourself</h2>
+          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 text-sm">
+            <dt class="font-semibold">To</dt><dd>{toList}</dd>
+            <dt class="font-semibold">CC</dt><dd id="cc-display">{ccList}</dd>
+            <dt class="font-semibold">Subject</dt><dd>{subject}</dd>
+          </dl>
+          {
+            s.wcecCcAddress && (
+              <label class="mt-3 flex items-start gap-2">
+                <input type="checkbox" id="cc-wcec" class="mt-1" />
+                <span>CC WCEC so we can count comments</span>
+              </label>
+            )
+          }
+          <label class="mt-4 flex items-start gap-2 font-semibold">
+            <input type="checkbox" id="confirm" class="mt-1" />
+            <span>
+              I’ve read my letter. Everything it says about me is true, and I’m
+              sending it myself.
+            </span>
+          </label>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button
+              type="button"
+              class={primary}
+              data-send="email_app"
+              disabled
+            >
+              Copy letter &amp; open email app
+            </button>
+            <button type="button" class={secondary} data-send="gmail" disabled
+              >Open in Gmail</button
+            >
+            <button type="button" class={secondary} data-send="outlook" disabled
+              >Open in Outlook.com</button
+            >
+            <button type="button" class={secondary} data-send="copy" disabled
+              >Copy text</button
+            >
+          </div>
+          <p class="mt-2 text-sm">
+            Gmail and Outlook.com work best on a computer; on phones they may
+            just open your inbox. If the message body is empty or cut off, use
+            <strong>Copy text</strong> and paste it in.
+          </p>
+          <div id="send-status" class="mt-3" role="status"></div>
+          <div id="copy-help" class="mt-3 text-sm" hidden>
+            Paste your letter into an email to the addresses above, or into the <a
+              class="underline"
+              href={s.utcCommentFormUrl}
+              target="_blank"
+              rel="noopener">UTC online comment form</a
+            >. More about PSE’s plan: <a
+              class="underline"
+              href={s.pseCommentInfoUrl}
+              target="_blank"
+              rel="noopener">PSE’s clean energy plan site</a
+            >.
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" class={primary} id="finish-button"
+            >Sent it? Finish →</button
+          >
+          <button type="button" class={secondary} id="restart-button"
+            >Start over</button
+          >
+        </div>
+      </div>
+
+      {
+        /* ---------------------------------------------------------- 5. Thank you */
+      }
+      <div data-step="thanks" hidden>
+        <h1 class={stepHeading} tabindex="-1">Thank you!</h1>
+        <div class="post-body mt-4">
+          <p>
+            Your comment helps decide how Puget Sound Energy plans the next
+            twenty years. Ask a friend or neighbor to add their voice.
+          </p>
+          {s.commentDeadline && <p>{s.commentDeadline.label}</p>}
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" class={primary} id="share-button"
+            >Share this page</button
+          >
+          <button type="button" class={secondary} id="restart-button-2"
+            >Write another letter</button
+          >
+        </div>
+        <p id="share-status" class="mt-2 text-sm" role="status"></p>
+        {
+          s.events.length > 0 && (
+            <div class="mt-8">
+              <h2 class="text-xl font-bold text-brand-dark">
+                Speak up in person
+              </h2>
+              <ul class="mt-2 space-y-3">
+                {s.events.map((e) => (
+                  <li>
+                    <p class="font-semibold">{e.title}</p>
+                    <p>{e.when}</p>
+                    <p>{e.howToJoin}</p>
+                    {e.url && (
+                      <a class="underline" href={e.url}>
+                        Details
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    async
+    defer></script>
+  <script>
+    import "../scripts/comment-tool";
+  </script>
+</BaseLayout>

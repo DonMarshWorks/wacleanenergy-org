@@ -1,26 +1,79 @@
 # Implementation Hand-off
 
-**Last updated:** 2026-06-03 (PSE 2027 ISP response + VS Code F5 debug)
+**Last updated:** 2026-12-11 (WCEC Comment Assistant, branch `comment-tool`)
 
-**Outgoing session:** Two unrelated chunks of work.
-**(1) PSE 2027 ISP response featured on home.** The May 2026 policy
-briefing *A Better Plan for Washington's Energy Future* is now a news
-post, linked from a bordered callout between the home-page body copy
-and the CTA buttons. The callout is driven by a new reusable
-`<HomeFeature>` component (eyebrow / title / body / href / linkText
-props), so the next "current focus" swap is a one-line edit on
-`index.astro`.
-**(2) VS Code F5 debug.** New `.vscode/` config launches the Astro
-dev server and Chrome together as a compound; Stop reliably kills
-both, including the dev server. The same setup was mirrored to
-`~/claude-cf-kit` (the kit, with `CLAUDE.md` updated) and
-`~/TwineLine.ai` in parallel commits pushed to their own remotes.
+**Outgoing session:** built the **WCEC Comment Assistant** for PSE's
+2027 Draft ISP (Don's brief) through the 7-stage workflow, Stages 1–5.
+
+- People answer a short interview at `/comment`. The server asks
+  Claude (`claude-sonnet-5-5`) for a draft letter that uses only facts
+  from a curated claim bank.
+- The person reviews and edits it, then sends it from their own email
+  to isp@pse.com, CC comments@utc.wa.gov.
+- It is **not deployed and not launched**: D1 ids are placeholders, and
+  all 20 claims are PLACEHOLDER drafts.
+- The full design, review log and deviations are in
+  [`comment-tool.md`](comment-tool.md).
 
 ---
 
-## Shipped this session
+## Shipped this session (WCEC Comment Assistant)
 
-### In repo (committed in this session)
+Branch `comment-tool`. Commit pending Don's approval (Stage 6).
+
+- **Endpoints:** `/api/comment/draft`, `/revise`, `/event`, `/stats`.
+  - These are the only on-demand routes; the rest of the site stays
+    static.
+  - `@astrojs/cloudflare` 12 adapter with D1 binding `COMMENT_DB`;
+    schema in `migrations/0001_comment_tool.sql`.
+- **Abuse and spend controls:**
+  - Turnstile on draft;
+  - 5 requests per hour per IP (HMAC-hashed, hourly key);
+  - one revision per draft;
+  - a worst-case cents ledger capped at $10/day and $40 per campaign,
+    reserved before every call;
+  - a kill switch.
+- **Fail-closed environment guards:** an unknown environment counts as
+  production, which requires `launched`, verified claims and all
+  secrets.
+- **Integrity controls:**
+  - the model never sees the name;
+  - facts come only from the bank;
+  - a figure checker flags any number not in the bank or the person's
+    own answers;
+  - a disclosure line, on by default and removable;
+  - the person sends the letter themselves.
+- **Page and client:** `src/pages/comment.astro` +
+  `src/scripts/comment-tool.ts`.
+  - Five steps, with state kept in sessionStorage.
+  - Copy + open email (mailto / Gmail / Outlook), with clipboard
+    fallbacks.
+  - noindex, and excluded from the sitemap until launch.
+- **Content and config:**
+  - `src/comment-tool/settings.ts`: docket, addresses, limits, budget,
+    themes;
+  - `claims.yaml`: 20 PLACEHOLDER claims, validated at build;
+  - `system-prompt.md` and `revise-prompt.md`.
+- **Docs for Don:** in `docs/comment-tool/`.
+  - `volunteer-guide.md`
+  - `deployment.md`: env vars, secrets, spend caps, rate limits,
+    launch, rollback.
+  - `email-client-test-matrix.md`
+  - `samples/`: 21 persona letters, including 3 adversarial ones, plus
+    `REVIEW.md`. About 1¢ per letter actual.
+- **Samples harness:** `npm run samples`, using the real API with the
+  key from `.dev.vars`. It costs about 25¢ a run and is not part of
+  `npm test`.
+
+### Earlier, not recorded in a handoff
+
+Committed between June and December without a handoff refresh. See
+`git log`: NewsArticle JSON-LD, and a series of revisions to the PSE
+2027 ISP news post and its PDFs.
+
+## Previous session (2026-06-03)
+
+### In repo
 
 - **News: PSE 2027 ISP response, featured in home-page callout**
   (`d4f3cf3`). New news post
@@ -61,10 +114,14 @@ both, including the dev server. The same setup was mirrored to
 
 ## Quality gates
 
-Lint clean, 7/7 tests passing, `npm run build` emits **22 static
-pages** (was 21; the new news post adds one route).
-`/sitemap-0.xml` now enumerates 22 routed pages plus 15 PDFs via
-the Astro sitemap `customPages` config (was 14 PDFs).
+- `astro check` reports 0 errors, 0 warnings, 0 hints. **111 Vitest
+  tests** pass, including D1 integration through `getPlatformProxy`.
+- `npm run build` succeeds. `/comment` is built static and kept out of
+  the sitemap.
+- **Stage 5 review:** two rounds, converged.
+- **Browser check still owed:** the fixed session restore and the
+  email links have not been tried in a real browser yet. They are on
+  the test matrix for the preview deploy.
 
 ## Cumulative state
 
@@ -119,6 +176,9 @@ the Astro sitemap `customPages` config (was 14 PDFs).
   pending (including the new 2026-06 ISP response).
 - **Reusable `<HomeFeature>` component** for spotlighting current
   work on the home page without restructuring layout.
+- **Comment Assistant** at `/comment`, on branch `comment-tool`, not
+  launched. It brings the first on-demand Worker routes (`/api/comment/*`)
+  and the first D1 database. Every other route stays static.
 - Fraunces serif on H1/H2 (self-hosted via Fontsource). Brand
   favicon (teal rounded square with a warm-yellow sun) and matching
   1200×630 OG image generated by `scripts/generate-og.mjs`.
@@ -143,29 +203,55 @@ the Astro sitemap `customPages` config (was 14 PDFs).
 ## Recent commits
 
 ```
+b99ac1b  News: update PSE ISP summary PDF with latest revision
+c763ead  News: replace PSE ISP one-page summary with new three-page version
+9f56b31  News: revise PSE 2027 ISP post with summary + detailed PDFs
+c3282e0  News: tune ISP post for Puget Sound Energy / long-range queries
+aaef450  News: add NewsArticle JSON-LD structured data
+f9e13a3  Trigger Cloudflare Pages redeploy after Git reconnection
+58865a5  Handoff: refresh for PSE 2027 ISP response + VS Code F5 debug
 6f93ad5  VS Code: add F5 debug config for Astro dev + Chrome
 d4f3cf3  News: PSE 2027 ISP response, featured in home-page callout
-2dd086f  Plans: correct overconfident "4.10 closed implicitly" claim
-2b0202d  Handoff: record mail-tester 10/10 deliverability result
-a1f6110  Handoff: record GSC + Bing setup, both sitemaps Success
-7d8bb92  Add Bing Webmaster verification file
-2929eb4  Sitemap: include linked /news-assets PDFs
-c741541  Plans: close out Phase 4 migration tidies
-05fe556  Handoff refresh + close out Phase 4.10 / 4.8
-6f5e034  Plans: record Phase 2B / 3 / 4 / 5 completion of the DNS migration
 ```
 
-(This session's handoff-refresh commit lands on top.)
+(The comment-assistant commit lands on top, on branch `comment-tool`.)
 
 ## Incoming session options
 
+### Comment Assistant: next steps, in order
+
+1. **Don sets up Cloudflare**, following `docs/comment-tool/deployment.md`
+   steps 1–5:
+   - create the preview and production D1 databases, put their ids in
+     `wrangler.jsonc`, and apply the migration;
+   - create the Turnstile widget;
+   - set the secrets;
+   - turn on Cloudflare Access for previews;
+   - set an Anthropic spend limit.
+2. **Deploy a preview** of the `comment-tool` branch.
+   - Run `docs/comment-tool/email-client-test-matrix.md` on real phones
+     and desktops, including reload or app-switch survival.
+   - Send the preview link to Don and volunteers.
+3. **Claim bank:** WCEC writes and verifies the real claims, replacing
+   all 20 PLACEHOLDERs. Set `status: verified` and fill in
+   `last_reviewed`. Rerun `npm run samples` against them.
+4. **Launch:**
+   - set `settings.launched = true` and the production Turnstile site
+     key;
+   - add a WAF rate rule;
+   - merge to `main`.
+   - The comment deadline is set to 2027-01-18, so confirm it against
+     PSE's notice.
+5. Deferred review items are in `comment-tool.md` → Review log →
+   Stage 5.
+
 ### Watchpoints (date-bound)
 
-- **PSE's draft 2027 ISP — expected December 2026.** When it lands,
-  add a news post referencing the draft and update the 2026-06 ISP
-  response post's outcome (status `pending` → whatever fits). The
-  home-page HomeFeature callout can be retitled to spotlight whatever
-  the next current focus is at that point.
+- **PSE 2027 ISP comment window.** Comments close around 2027-01-18
+  (`settings.commentDeadline`). After it closes, turn
+  generation off. Either set the `generation_enabled` control row to
+  `'0'` (`deployment.md` §7) or set `launched` back to false. Then
+  update the ISP news post's outcome.
 - **DMARC tightening (4.5 step 2).** Watch the `info@` mailbox for
   aggregate (`rua`) reports over a 1–2 week window; once Zoho-aligned
   sources are confirmed, step `p=none` → `p=quarantine`; observe

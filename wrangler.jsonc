@@ -1,6 +1,44 @@
 {
-  // Cloudflare Pages — fully static deploy. See docs/plans/content-migration.md.
+  // Cloudflare Pages project. Static pages are served as before; only the
+  // on-demand /api/comment/* routes run on the Worker (see
+  // docs/plans/comment-tool.md and docs/comment-tool/deployment.md).
   "name": "wacleanenergy-org",
   "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-02-20"
+  "compatibility_date": "2026-02-20",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Production (main branch). Bindings and vars are NOT inherited by
+  // env.preview below, so each environment lists its own.
+  "vars": {
+    "ENVIRONMENT": "production",
+  },
+  "d1_databases": [
+    {
+      "binding": "COMMENT_DB",
+      "database_name": "wcec-comment-tool",
+      // Replace with the id printed by `npx wrangler d1 create wcec-comment-tool`.
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations",
+    },
+  ],
+
+  "env": {
+    // Preview deployments (every non-main branch). Must sit behind
+    // Cloudflare Access — see docs/comment-tool/deployment.md.
+    "preview": {
+      "vars": {
+        "ENVIRONMENT": "preview",
+        "CLAIM_MODE": "preview",
+      },
+      "d1_databases": [
+        {
+          "binding": "COMMENT_DB",
+          "database_name": "wcec-comment-tool-preview",
+          // Replace with the id printed by `npx wrangler d1 create wcec-comment-tool-preview`.
+          "database_id": "00000000-0000-0000-0000-000000000002",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+  },
 }
