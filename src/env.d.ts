@@ -1,25 +1,25 @@
 /// <reference types="astro/client" />
 
-import type { CacheStorage as CloudflareCacheStorage } from "@cloudflare/workers-types";
+import type { D1Database } from "@cloudflare/workers-types";
 
-// Cloudflare bindings exposed to your Worker. Add fields as you apply
-// recipes that need bindings (KV, R2, D1, secrets, etc.).
+// Cloudflare bindings, vars and secrets available to on-demand routes via
+// `locals.runtime.env`. Declared in wrangler.jsonc (bindings, vars) and set
+// as Pages secrets / .dev.vars (secrets). See docs/comment-tool/deployment.md.
 type CloudflareEnv = {
-  // Example: GOOGLE_CLIENT_ID: string;
-  // Example: SESSIONS: KVNamespace;
-  // Example: ASSETS_BUCKET: R2Bucket;
+  COMMENT_DB?: D1Database;
+  ENVIRONMENT?: string;
+  CLAIM_MODE?: string;
+  ANTHROPIC_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  RATE_LIMIT_SECRET?: string;
+  STATS_TOKEN?: string;
 };
+
+type Runtime = import("@astrojs/cloudflare").Runtime<CloudflareEnv>;
 
 declare global {
   namespace App {
-    interface Locals {
-      runtime: {
-        env: CloudflareEnv;
-        caches: CloudflareCacheStorage;
-        cf: unknown;
-        ctx: { waitUntil(promise: Promise<unknown>): void };
-      };
-    }
+    interface Locals extends Runtime {}
   }
 }
 

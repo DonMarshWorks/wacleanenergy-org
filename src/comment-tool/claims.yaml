@@ -1,0 +1,264 @@
+# WCEC claim bank for the PSE 2027 Draft ISP comment assistant.
+#
+# EVERY CLAIM BELOW IS A PLACEHOLDER with deliberately fake figures
+# (123 MW, $4.56 billion, the year 2099...). Replace them with real,
+# sourced claims once PSE publishes the draft plan. The live site only
+# uses claims with `status: verified`, and it never uses a claim whose
+# text contains the word PLACEHOLDER.
+#
+# How to edit: docs/comment-tool/volunteer-guide.md
+#
+# Fields (all required unless marked optional):
+#   id             lowercase-with-hyphens, unique, never reused
+#   themes         one or more theme ids from src/comment-tool/settings.ts
+#   audience       general | technical (technical = deep-comment mode only)
+#   claim          the fact, worded exactly as the letter may use it (max 700 chars)
+#   source         short source name (max 200)
+#   source_url     link to the source (optional for draft, required for verified)
+#   numbers        every figure in `claim`, copied exactly as written there
+#   suggested_ask  one specific request a letter can end with (max 300)
+#   legal_hook     optional statute/rule this connects to
+#   confidence     high | medium (medium claims must use hedged wording: may, about, estimated...)
+#   status         draft | verified (only verified claims go live)
+#   last_reviewed  date someone last checked it, YYYY-MM-DD
+#   isp_ref        optional; required for verified technical claims (e.g. "Draft ISP, Ch. 5, p. 112")
+
+# ---------------------------------------------------------------- cost
+- id: placeholder-cost-gas-plant-price
+  themes: [cost, gas-buildout]
+  audience: general
+  claim: "PLACEHOLDER: PSE's draft plan adds 123 MW of new gas-fired generation at an estimated cost of $4.56 billion to customers."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 9"
+  source_url: "https://example.org/placeholder/draft-isp"
+  numbers: ["123 MW", "$4.56 billion"]
+  suggested_ask: "PLACEHOLDER: Remove the new gas plant from the preferred portfolio and replace it with clean resources."
+  legal_hook: "RCW 19.280.030"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-cost-bill-increase
+  themes: [cost]
+  audience: general
+  claim: "PLACEHOLDER: Under the draft plan, a typical residential electric bill could rise by about 78% by 2099."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix F"
+  numbers: ["78%", "2099"]
+  suggested_ask: "PLACEHOLDER: Publish a bill-impact analysis for each portfolio, including for low-income customers."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+# ---------------------------------------------------------------- climate-ceta
+- id: placeholder-ceta-100-percent
+  themes: [climate-ceta]
+  audience: general
+  claim: "PLACEHOLDER: Washington's Clean Energy Transformation Act requires utilities to serve customers with 100% clean electricity by 2099."
+  source: "PLACEHOLDER: Washington Clean Energy Transformation Act"
+  numbers: ["100%", "2099"]
+  suggested_ask: "PLACEHOLDER: Show year by year how the preferred portfolio meets the clean electricity standard without relying on gas."
+  legal_hook: "RCW 19.405"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-ceta-interim-target
+  themes: [climate-ceta, gas-buildout]
+  audience: general
+  claim: "PLACEHOLDER: The draft plan may miss PSE's interim clean energy target, reaching about 56% clean power where 65% is required."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 3"
+  numbers: ["56%", "65%"]
+  suggested_ask: "PLACEHOLDER: Add enough clean resources to meet every interim target on time."
+  legal_hook: "RCW 19.405"
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-ceta-technical-emissions-path
+  themes: [climate-ceta]
+  audience: technical
+  claim: "PLACEHOLDER: The preferred portfolio's modeled emissions fall only 12% between 2098 and 2099, a slower decline than the alternative clean portfolio."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 7"
+  numbers: ["12%", "2098", "2099"]
+  suggested_ask: "PLACEHOLDER: Explain why the alternative clean portfolio was not selected as preferred."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+  isp_ref: "PLACEHOLDER Draft ISP, Ch. 7, p. 301"
+
+# ---------------------------------------------------------------- resilience
+- id: placeholder-resilience-outage-hours
+  themes: [resilience]
+  audience: general
+  claim: "PLACEHOLDER: PSE customers averaged 9 hours without power in 2099, and storm outages were the largest cause."
+  source: "PLACEHOLDER: PSE Service Quality Report"
+  numbers: ["9 hours", "2099"]
+  suggested_ask: "PLACEHOLDER: Include community batteries and microgrids for outage-prone areas in the preferred portfolio."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-resilience-technical-distributed
+  themes: [resilience, clean-alternatives]
+  audience: technical
+  claim: "PLACEHOLDER: The draft plan models only 45 MW of distributed batteries, which may understate their value for local reliability."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 6"
+  numbers: ["45 MW"]
+  suggested_ask: "PLACEHOLDER: Model distributed batteries at the level found cost-effective in PSE's own distribution planning."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+  isp_ref: "PLACEHOLDER Draft ISP, Ch. 6, p. 245"
+
+# ---------------------------------------------------------------- gas-buildout
+- id: placeholder-gas-stranded-cost
+  themes: [gas-buildout, cost]
+  audience: general
+  claim: "PLACEHOLDER: A gas plant built in 2098 would likely still be paid off by customers in 2099, long after state law requires it to stop serving Washington."
+  source: "PLACEHOLDER: WCEC analysis of PSE 2027 Draft ISP"
+  numbers: ["2098", "2099"]
+  suggested_ask: "PLACEHOLDER: Require that any new gas plant be fully paid off before the date state law requires it to stop serving customers."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-gas-technical-capacity-factor
+  themes: [gas-buildout]
+  audience: technical
+  claim: "PLACEHOLDER: The draft plan assumes the new peaker runs at a 3% capacity factor, so customers would pay mostly for capacity that sits idle."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix H"
+  numbers: ["3%"]
+  suggested_ask: "PLACEHOLDER: Compare the peaker against batteries plus demand response at the same reliability level."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+  isp_ref: "PLACEHOLDER Draft ISP, App. H, p. 88"
+
+# ---------------------------------------------------------------- nuclear-smr
+- id: placeholder-smr-cost-risk
+  themes: [nuclear-smr, cost]
+  audience: general
+  claim: "PLACEHOLDER: The draft plan counts on 300 MW of small modular reactors, a technology with no commercial unit yet operating in the United States."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 5"
+  numbers: ["300 MW"]
+  suggested_ask: "PLACEHOLDER: Do not rely on small modular reactors in the preferred portfolio until a commercial unit is operating."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-smr-technical-schedule
+  themes: [nuclear-smr]
+  audience: technical
+  claim: "PLACEHOLDER: The draft plan's reactor online date of 2099 assumes a construction schedule about 4 years shorter than any recent U.S. nuclear project."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 5"
+  numbers: ["2099", "4 years"]
+  suggested_ask: "PLACEHOLDER: Run a sensitivity with a delayed reactor date and show what replaces it."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+  isp_ref: "PLACEHOLDER Draft ISP, Ch. 5, p. 140"
+
+# ---------------------------------------------------------------- clean-alternatives
+- id: placeholder-alternatives-efficiency
+  themes: [clean-alternatives, cost]
+  audience: general
+  claim: "PLACEHOLDER: Energy efficiency is the cheapest resource in the draft plan, at about 3 cents per kilowatt-hour."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 6"
+  numbers: ["3 cents"]
+  suggested_ask: "PLACEHOLDER: Expand energy efficiency programs to capture all cost-effective savings."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-alternatives-vpp
+  themes: [clean-alternatives, resilience]
+  audience: general
+  claim: "PLACEHOLDER: A virtual power plant linking home batteries, smart thermostats and EV chargers could supply 200 MW at peak."
+  source: "PLACEHOLDER: Brattle Group study"
+  numbers: ["200 MW"]
+  suggested_ask: "PLACEHOLDER: Set a virtual power plant target in the preferred portfolio."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-alternatives-technical-geothermal
+  themes: [clean-alternatives]
+  audience: technical
+  claim: "PLACEHOLDER: The draft plan screens out enhanced geothermal using a cost assumption of $9,999 per kW, more than double recent industry estimates."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix D"
+  numbers: ["$9,999"]
+  suggested_ask: "PLACEHOLDER: Update geothermal cost assumptions to current estimates and re-run the portfolio."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+  isp_ref: "PLACEHOLDER Draft ISP, App. D, p. 52"
+
+# ---------------------------------------------------------------- load-growth
+- id: placeholder-load-data-centers
+  themes: [load-growth, cost]
+  audience: general
+  claim: "PLACEHOLDER: The draft plan forecasts 1,234 MW of new data center demand, and it is not clear who pays for the resources built to serve it."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 2"
+  numbers: ["1,234 MW"]
+  suggested_ask: "PLACEHOLDER: Require large new loads like data centers to pay the full cost of the resources built to serve them."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-load-technical-forecast
+  themes: [load-growth]
+  audience: technical
+  claim: "PLACEHOLDER: PSE's load forecast assumes 87% of announced data center projects are built, a rate that may be far higher than past experience."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix B"
+  numbers: ["87%"]
+  suggested_ask: "PLACEHOLDER: Use a probability-weighted forecast for speculative large loads."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+  isp_ref: "PLACEHOLDER Draft ISP, App. B, p. 19"
+
+# ---------------------------------------------------------------- equity
+- id: placeholder-equity-energy-burden
+  themes: [equity, cost]
+  audience: general
+  claim: "PLACEHOLDER: About 99,999 PSE households pay more than 6% of their income for energy."
+  source: "PLACEHOLDER: PSE Clean Energy Implementation Plan"
+  numbers: ["99,999", "6%"]
+  suggested_ask: "PLACEHOLDER: Target efficiency and bill assistance first to the households with the highest energy burden."
+  legal_hook: "RCW 19.405"
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-equity-named-communities
+  themes: [equity, health]
+  audience: general
+  claim: "PLACEHOLDER: The draft plan places a new gas plant within 2 miles of a highly impacted community."
+  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 8"
+  numbers: ["2 miles"]
+  suggested_ask: "PLACEHOLDER: Do not site new fossil generation in or near highly impacted communities."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+# ---------------------------------------------------------------- health
+- id: placeholder-health-indoor-air
+  themes: [health]
+  audience: general
+  claim: "PLACEHOLDER: Gas stoves may raise indoor nitrogen dioxide to levels linked with about 12% of childhood asthma cases."
+  source: "PLACEHOLDER: peer-reviewed study"
+  numbers: ["12%"]
+  suggested_ask: "PLACEHOLDER: Fund heat pump and induction stove programs so customers can move off gas."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: placeholder-health-outdoor-air
+  themes: [health, gas-buildout]
+  audience: general
+  claim: "PLACEHOLDER: Burning gas for power in the region causes an estimated 321 premature deaths a year."
+  source: "PLACEHOLDER: EPA COBRA model"
+  numbers: ["321 premature deaths"]
+  suggested_ask: "PLACEHOLDER: Count health costs from air pollution when comparing portfolios."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-11

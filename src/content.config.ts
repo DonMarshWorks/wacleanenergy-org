@@ -1,5 +1,8 @@
 import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
+import { claimSchema } from "./lib/comment/claims";
+import { parseClaimsYaml } from "./lib/comment/claims-file";
+import { settings as commentSettings } from "./comment-tool/settings";
 
 // News posts — one Markdown file per post, flat directory. The entry id
 // (filename without extension) is the public URL slug; see src/lib/news.ts.
@@ -27,4 +30,18 @@ const news = defineCollection({
     .strict(),
 });
 
-export const collections = { news };
+// Comment assistant claim bank — one YAML file volunteers edit. The parser
+// applies every rule (schema, figures, placeholders, duplicate ids) and
+// throws with plain-words messages, so a bad edit fails the build.
+const claims = defineCollection({
+  loader: file("src/comment-tool/claims.yaml", {
+    parser: (text) =>
+      parseClaimsYaml(
+        text,
+        commentSettings.themes.map((t) => t.id),
+      ) as unknown as Record<string, unknown>[],
+  }),
+  schema: claimSchema,
+});
+
+export const collections = { news, claims };
