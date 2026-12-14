@@ -59,7 +59,7 @@ export const settings = {
   /** Shown on the page. Set to null to hide. VERIFY (PSE's work plan said mid-January 2027). */
   commentDeadline: {
     date: "2027-01-18",
-    label: "PSE accepts comments on the draft through January 18, 2027.",
+    label: "PSE’s deadline for comments is January 18.",
   } as { date: string; label: string } | null,
 
   /** "CC WCEC so we can count comments" address. null hides the checkbox. */

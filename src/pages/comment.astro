@@ -73,7 +73,7 @@ const stepHeading = "text-2xl font-bold text-brand-dark sm:text-3xl";
 
 <BaseLayout
   title="Comment on PSE's 2027 energy plan"
-  description="Write your own comment on Puget Sound Energy's 2027 Draft Integrated System Plan, in about five minutes."
+  description="Write your own comment on Puget Sound Energy's 2027 Draft Integrated System Plan, in under ten minutes."
   noindex={!s.launched}
 >
   <section class="mx-auto max-w-3xl px-6 py-10">
@@ -102,91 +102,65 @@ const stepHeading = "text-2xl font-bold text-brand-dark sm:text-3xl";
       }
       <div data-step="about">
         <h1 class={stepHeading} tabindex="-1">
-          Tell PSE what you think of its 2027 energy plan
+          Submit an <em>effective</em> comment on PSE’s 2027 energy plan
         </h1>
         <div class="post-body mt-4">
           <p>
-            Every few years Puget Sound Energy publishes a long-range plan for
-            how it will meet customers’ electricity and gas needs: which power
-            plants, programs and pipelines it will invest in, and what that may
-            cost. The <strong>2027 Integrated System Plan</strong> is the first to
-            plan PSE’s electric and gas systems together. PSE is taking public comments
-            on the draft.
+            Washington Clean Energy Coalition offers this <em
+              >automated assistant</em
+            > to help PSE customers comment on PSE’s latest energy plan. An effective
+            comment starts with some information about you and your concerns. You
+            choose which specific problems in the plan you want to address, and the
+            assistant will cite those references in the plan, paired with the statutes
+            or regulations that apply. Hopefully, the UTC will respond by requiring
+            PSE to improve the plan to <em
+              >lower costs, improve reliability, and reduce climate impacts</em
+            >.
           </p>
-          {s.commentDeadline && <p>{s.commentDeadline.label}</p>}
-          <h2>Why your comment matters</h2>
+          {
+            s.commentDeadline && (
+              <p>
+                {s.commentDeadline.label} The UTC has not published its deadline
+                yet.
+              </p>
+            )
+          }
           <p>
-            Comments from people who live with PSE’s decisions carry weight,
-            especially when they are specific and personal. Your letter goes to
-            PSE ({toList}), with a copy to the Washington Utilities and
-            Transportation Commission ({ccList}), which reviews PSE’s plan. The
-            copy adds your comment to the public record for Docket {s.docket}.
-          </p>
-          <h2>How this assistant works</h2>
-          <ol>
-            <li>
-              You answer a few questions about yourself and what concerns you
-              (about five minutes).
-            </li>
-            <li>
-              An AI model (Anthropic’s Claude) drafts a letter in your voice
-              from your answers. It may only use facts from a fact sheet written
-              and checked by the Washington Clean Energy Coalition (WCEC), and
-              it is told never to invent anything about you.
-            </li>
-            <li>
-              The page checks every number in the draft against the fact sheet
-              and your answers, and points out any it can’t match.
-            </li>
-            <li>
-              You edit the letter until it says what you mean, then send it
-              yourself from your own email. Nothing is sent for you.
-            </li>
-          </ol>
-          <p>
-            By default the letter ends with a line saying you used WCEC’s
-            comment guide. You can remove it.
+            Will your comment make a difference? Yes, personal and specific
+            comments carry weight with the UTC. Our members’ comments have
+            shifted UTC policy on several occasions in the past.
           </p>
           <p>
-            Want to go deeper? Choose <strong>“deep comment”</strong> in the questions
-            for a longer, technical letter (up to 800 words) that cites pages of the
-            draft plan.
+            Most users can create, review, and send their comments in less than
+            10 minutes. Your input is processed by a medium-level AI
+            (Anthropic’s Claude), and the text is created in less than a minute.
+            But we implore you to read it carefully before sending. It is
+            essential for you to ensure that the AI did not accidentally
+            misinterpret your story. You can edit any of the text in the email
+            before you send it.
           </p>
-          <h2>Comments are public</h2>
+          <p>
+            By default your letter ends with a line saying you prepared it with
+            help from WCEC’s comment guide. You can remove it with one click
+            before sending.
+          </p>
+          <h2>Your privacy</h2>
           <p>
             Comments sent to PSE and the UTC become public records. Your name,
             city, and anything you write may be published. Don’t include
             anything you wouldn’t want made public.
           </p>
-          <h2>Your privacy</h2>
-          <ul>
-            <li>
-              To write your draft, your answers (but not the name field) are
-              sent to Anthropic’s Claude API, and so is your letter if you ask
-              for a revision. Anything you type, including names, goes with it.
-              Under Anthropic’s commercial terms, Anthropic does not train its
-              models on this content, and it deletes API inputs and outputs
-              within 30 days unless it must keep them longer to comply with the
-              law or enforce its Usage Policy.
-            </li>
-            <li>
-              WCEC does not store your answers or your letter. We keep only
-              anonymous counts (such as how many drafts were written on each
-              topic), a scrambled, hourly-changing code made from your IP
-              address to limit drafts per hour (deleted after 2 hours), and a
-              random draft number with the ids of the facts used (deleted after
-              24 hours).
-            </li>
-            <li>
-              Your draft is kept in this browser tab until you close it, so you
-              can switch to your email app and come back.
-            </li>
-            <li>
-              “Open in Gmail” and “Open in Outlook.com” pass your letter to that
-              provider in the link. Cloudflare checks that you’re not a bot and
-              counts page views; it doesn’t see your answers.
-            </li>
-          </ul>
+          <p>
+            Except for your name, everything you enter is sent to Anthropic’s
+            Claude AI. Anthropic doesn’t use this data for training and deletes
+            it within 30 days (unless required by law). WCEC doesn’t store your
+            content or the letter.
+          </p>
+          <p>
+            If you have any questions or issues with this tool, please email us
+            at <a href="mailto:info@wacleanenergy.org">info@wacleanenergy.org</a
+            >.
+          </p>
         </div>
         <button type="button" class={`${primary} mt-8`} data-go="story">
           Start
