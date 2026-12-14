@@ -1,10 +1,12 @@
 # WCEC claim bank for the PSE 2027 Draft ISP comment assistant.
 #
-# EVERY CLAIM BELOW IS A PLACEHOLDER with deliberately fake figures
-# (123 MW, $4.56 billion, the year 2099...). Replace them with real,
-# sourced claims once PSE publishes the draft plan. The live site only
-# uses claims with `status: verified`, and it never uses a claim whose
-# text contains the word PLACEHOLDER.
+# STARTER CLAIMS FOR TESTING (2026-12-11). These are real facts from
+# Washington statutes, checked against app.leg.wa.gov, so the tool can be
+# tried before PSE publishes its draft plan. None of them says anything
+# about what the draft plan contains. They are all `status: draft`: the
+# preview and local versions use them, the live site does not. A WCEC
+# reviewer must check each one against its source and change it to
+# `status: verified` before launch, then add the ISP-specific claims.
 #
 # How to edit: docs/comment-tool/volunteer-guide.md
 #
@@ -23,242 +25,189 @@
 #   last_reviewed  date someone last checked it, YYYY-MM-DD
 #   isp_ref        optional; required for verified technical claims (e.g. "Draft ISP, Ch. 5, p. 112")
 
-# ---------------------------------------------------------------- cost
-- id: placeholder-cost-gas-plant-price
-  themes: [cost, gas-buildout]
-  audience: general
-  claim: "PLACEHOLDER: PSE's draft plan adds 123 MW of new gas-fired generation at an estimated cost of $4.56 billion to customers."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 9"
-  source_url: "https://example.org/placeholder/draft-isp"
-  numbers: ["123 MW", "$4.56 billion"]
-  suggested_ask: "PLACEHOLDER: Remove the new gas plant from the preferred portfolio and replace it with clean resources."
-  legal_hook: "RCW 19.280.030"
-  confidence: high
-  status: draft
-  last_reviewed: 2026-12-11
-
-- id: placeholder-cost-bill-increase
-  themes: [cost]
-  audience: general
-  claim: "PLACEHOLDER: Under the draft plan, a typical residential electric bill could rise by about 78% by 2099."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix F"
-  numbers: ["78%", "2099"]
-  suggested_ask: "PLACEHOLDER: Publish a bill-impact analysis for each portfolio, including for low-income customers."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-
 # ---------------------------------------------------------------- climate-ceta
-- id: placeholder-ceta-100-percent
+- id: ceta-coal-free-2025
   themes: [climate-ceta]
   audience: general
-  claim: "PLACEHOLDER: Washington's Clean Energy Transformation Act requires utilities to serve customers with 100% clean electricity by 2099."
-  source: "PLACEHOLDER: Washington Clean Energy Transformation Act"
-  numbers: ["100%", "2099"]
-  suggested_ask: "PLACEHOLDER: Show year by year how the preferred portfolio meets the clean electricity standard without relying on gas."
-  legal_hook: "RCW 19.405"
+  claim: "Washington's Clean Energy Transformation Act required every electric utility to eliminate coal-fired power from the electricity it supplies to Washington customers by the end of 2025."
+  source: "RCW 19.405.030, Clean Energy Transformation Act"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.030"
+  numbers: ["2025"]
+  suggested_ask: "Confirm that no coal-fired power remains anywhere in the plan, including through contracts or market purchases."
+  legal_hook: "RCW 19.405.030"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
 
-- id: placeholder-ceta-interim-target
+- id: ceta-ghg-neutral-2030
   themes: [climate-ceta, gas-buildout]
   audience: general
-  claim: "PLACEHOLDER: The draft plan may miss PSE's interim clean energy target, reaching about 56% clean power where 65% is required."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 3"
-  numbers: ["56%", "65%"]
-  suggested_ask: "PLACEHOLDER: Add enough clean resources to meet every interim target on time."
-  legal_hook: "RCW 19.405"
+  claim: "Washington's Clean Energy Transformation Act sets the standard that all electricity sold to Washington retail customers be greenhouse gas neutral by 2030."
+  source: "RCW 19.405.040, Clean Energy Transformation Act"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
+  numbers: ["2030"]
+  suggested_ask: "Show year by year how the preferred portfolio meets the greenhouse gas neutral standard without adding new gas-fired generation."
+  legal_hook: "RCW 19.405.040"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: ceta-80-percent-real-clean
+  themes: [climate-ceta, clean-alternatives]
+  audience: general
+  claim: "Because utilities may meet no more than 20% of their clean electricity obligation through alternative compliance, such as buying unbundled renewable energy credits, at least 80% of the electricity serving Washington customers from 2030 through 2044 must come from renewable and non-emitting sources."
+  source: "RCW 19.405.040, Clean Energy Transformation Act (80% is derived from the 20% limit)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
+  numbers: ["20%", "80%", "2030", "2044"]
+  suggested_ask: "Meet the clean electricity standard with real renewable and non-emitting resources, not paper credits."
+  legal_hook: "RCW 19.405.040"
   confidence: medium
   status: draft
   last_reviewed: 2026-12-11
 
-- id: placeholder-ceta-technical-emissions-path
+- id: ceta-100-percent-2045
+  themes: [climate-ceta, gas-buildout]
+  audience: general
+  claim: "Washington's Clean Energy Transformation Act requires utilities to supply 100% of the electricity they sell to Washington customers from renewable or non-emitting sources by 2045."
+  source: "RCW 19.405.050, Clean Energy Transformation Act"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.050"
+  numbers: ["100%", "2045"]
+  suggested_ask: "Explain how every new long-lived resource in the plan will comply with the requirement for fully clean electricity, so customers are not left paying for plants that cannot run."
+  legal_hook: "RCW 19.405.050"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: ceip-interim-targets
   themes: [climate-ceta]
-  audience: technical
-  claim: "PLACEHOLDER: The preferred portfolio's modeled emissions fall only 12% between 2098 and 2099, a slower decline than the alternative clean portfolio."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 7"
-  numbers: ["12%", "2098", "2099"]
-  suggested_ask: "PLACEHOLDER: Explain why the alternative clean portfolio was not selected as preferred."
-  confidence: high
-  status: draft
-  last_reviewed: 2026-12-11
-  isp_ref: "PLACEHOLDER Draft ISP, Ch. 7, p. 301"
-
-# ---------------------------------------------------------------- resilience
-- id: placeholder-resilience-outage-hours
-  themes: [resilience]
   audience: general
-  claim: "PLACEHOLDER: PSE customers averaged 9 hours without power in 2099, and storm outages were the largest cause."
-  source: "PLACEHOLDER: PSE Service Quality Report"
-  numbers: ["9 hours", "2099"]
-  suggested_ask: "PLACEHOLDER: Include community batteries and microgrids for outage-prone areas in the preferred portfolio."
+  claim: "Every four years, PSE must file a clean energy implementation plan proposing interim targets for meeting Washington's clean electricity standard before 2030 and between 2030 and 2045."
+  source: "RCW 19.405.060, Clean Energy Transformation Act"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.060"
+  numbers: ["2030", "2045"]
+  suggested_ask: "Make sure the preferred portfolio keeps PSE on track to meet its interim clean energy targets on time."
+  legal_hook: "RCW 19.405.060"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
 
-- id: placeholder-resilience-technical-distributed
-  themes: [resilience, clean-alternatives]
-  audience: technical
-  claim: "PLACEHOLDER: The draft plan models only 45 MW of distributed batteries, which may understate their value for local reliability."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 6"
-  numbers: ["45 MW"]
-  suggested_ask: "PLACEHOLDER: Model distributed batteries at the level found cost-effective in PSE's own distribution planning."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-  isp_ref: "PLACEHOLDER Draft ISP, Ch. 6, p. 245"
-
-# ---------------------------------------------------------------- gas-buildout
-- id: placeholder-gas-stranded-cost
-  themes: [gas-buildout, cost]
+- id: state-emission-limits
+  themes: [climate-ceta, gas-buildout]
   audience: general
-  claim: "PLACEHOLDER: A gas plant built in 2098 would likely still be paid off by customers in 2099, long after state law requires it to stop serving Washington."
-  source: "PLACEHOLDER: WCEC analysis of PSE 2027 Draft ISP"
-  numbers: ["2098", "2099"]
-  suggested_ask: "PLACEHOLDER: Require that any new gas plant be fully paid off before the date state law requires it to stop serving customers."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-
-- id: placeholder-gas-technical-capacity-factor
-  themes: [gas-buildout]
-  audience: technical
-  claim: "PLACEHOLDER: The draft plan assumes the new peaker runs at a 3% capacity factor, so customers would pay mostly for capacity that sits idle."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix H"
-  numbers: ["3%"]
-  suggested_ask: "PLACEHOLDER: Compare the peaker against batteries plus demand response at the same reliability level."
-  confidence: high
-  status: draft
-  last_reviewed: 2026-12-11
-  isp_ref: "PLACEHOLDER Draft ISP, App. H, p. 88"
-
-# ---------------------------------------------------------------- nuclear-smr
-- id: placeholder-smr-cost-risk
-  themes: [nuclear-smr, cost]
-  audience: general
-  claim: "PLACEHOLDER: The draft plan counts on 300 MW of small modular reactors, a technology with no commercial unit yet operating in the United States."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 5"
-  numbers: ["300 MW"]
-  suggested_ask: "PLACEHOLDER: Do not rely on small modular reactors in the preferred portfolio until a commercial unit is operating."
+  claim: "Washington law limits statewide greenhouse gas emissions to 45% below 1990 levels by 2030, 70% below by 2040, and 95% below by 2050, and requires net zero emissions by 2050."
+  source: "RCW 70A.45.020, state greenhouse gas emission limits"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.45.020"
+  numbers: ["45%", "1990", "2030", "70%", "2040", "95%", "2050"]
+  suggested_ask: "Show how the plan's combined gas and electric emissions are consistent with Washington's statewide emission limits."
+  legal_hook: "RCW 70A.45.020"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
 
-- id: placeholder-smr-technical-schedule
-  themes: [nuclear-smr]
-  audience: technical
-  claim: "PLACEHOLDER: The draft plan's reactor online date of 2099 assumes a construction schedule about 4 years shorter than any recent U.S. nuclear project."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 5"
-  numbers: ["2099", "4 years"]
-  suggested_ask: "PLACEHOLDER: Run a sensitivity with a delayed reactor date and show what replaces it."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-  isp_ref: "PLACEHOLDER Draft ISP, Ch. 5, p. 140"
-
-# ---------------------------------------------------------------- clean-alternatives
-- id: placeholder-alternatives-efficiency
-  themes: [clean-alternatives, cost]
+# ---------------------------------------------------------------- equity, health, cost, resilience
+- id: ceta-equitable-benefits
+  themes: [equity]
   audience: general
-  claim: "PLACEHOLDER: Energy efficiency is the cheapest resource in the draft plan, at about 3 cents per kilowatt-hour."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 6"
-  numbers: ["3 cents"]
-  suggested_ask: "PLACEHOLDER: Expand energy efficiency programs to capture all cost-effective savings."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-
-- id: placeholder-alternatives-vpp
-  themes: [clean-alternatives, resilience]
-  audience: general
-  claim: "PLACEHOLDER: A virtual power plant linking home batteries, smart thermostats and EV chargers could supply 200 MW at peak."
-  source: "PLACEHOLDER: Brattle Group study"
-  numbers: ["200 MW"]
-  suggested_ask: "PLACEHOLDER: Set a virtual power plant target in the preferred portfolio."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-
-- id: placeholder-alternatives-technical-geothermal
-  themes: [clean-alternatives]
-  audience: technical
-  claim: "PLACEHOLDER: The draft plan screens out enhanced geothermal using a cost assumption of $9,999 per kW, more than double recent industry estimates."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix D"
-  numbers: ["$9,999"]
-  suggested_ask: "PLACEHOLDER: Update geothermal cost assumptions to current estimates and re-run the portfolio."
-  confidence: high
-  status: draft
-  last_reviewed: 2026-12-11
-  isp_ref: "PLACEHOLDER Draft ISP, App. D, p. 52"
-
-# ---------------------------------------------------------------- load-growth
-- id: placeholder-load-data-centers
-  themes: [load-growth, cost]
-  audience: general
-  claim: "PLACEHOLDER: The draft plan forecasts 1,234 MW of new data center demand, and it is not clear who pays for the resources built to serve it."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 2"
-  numbers: ["1,234 MW"]
-  suggested_ask: "PLACEHOLDER: Require large new loads like data centers to pay the full cost of the resources built to serve them."
+  claim: "Washington law requires utilities to ensure that all customers benefit from the transition to clean energy, including through the equitable distribution of energy and nonenergy benefits and the reduction of burdens to vulnerable populations and highly impacted communities."
+  source: "RCW 19.405.040(8), Clean Energy Transformation Act"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
+  numbers: []
+  suggested_ask: "Show who bears the plan's burdens and who receives its benefits, and reduce burdens where they fall hardest on highly impacted communities."
+  legal_hook: "RCW 19.405.040"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
 
-- id: placeholder-load-technical-forecast
+- id: ceta-health-cost-resilience-benefits
+  themes: [health, cost, resilience]
+  audience: general
+  claim: "Washington's Clean Energy Transformation Act requires utilities to ensure customers benefit from the clean energy transition through long-term and short-term public health and environmental benefits, the reduction of costs and risks, and energy security and resiliency."
+  source: "RCW 19.405.040(8), Clean Energy Transformation Act"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
+  numbers: []
+  suggested_ask: "Report the public health, cost, and resilience effects of each portfolio, not just its power supply cost."
+  legal_hook: "RCW 19.405.040"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: isp-low-income-electrification
+  themes: [equity, gas-buildout]
+  audience: general
+  claim: "Washington law requires PSE's integrated system plan to include low-income electrification programs."
+  source: "RCW 80.86.020(4)(i)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
+  numbers: []
+  suggested_ask: "Fund low-income electrification at a scale that reaches the customers with the highest energy burden first."
+  legal_hook: "RCW 80.86.020"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: isp-lowest-reasonable-cost
+  themes: [cost, nuclear-smr, gas-buildout]
+  audience: general
+  claim: "Washington law requires PSE's integrated system plan to provide a comparative evaluation of supply-side, delivery system, and conservation and efficiency resources, using lowest reasonable cost as a criterion."
+  source: "RCW 80.86.020(4)(q)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
+  numbers: []
+  suggested_ask: "Compare every new resource, including gas and nuclear options, against proven clean alternatives on cost and risk, and show who would pay if costs overrun."
+  legal_hook: "RCW 80.86.020"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+# ---------------------------------------------------------------- gas, alternatives, load growth
+- id: isp-gas-electrification
+  themes: [gas-buildout, clean-alternatives]
+  audience: general
+  claim: "Washington law requires PSE's integrated system plan to achieve all cost-effective electrification of end uses now served by natural gas, found by assessing alternatives to planned gas infrastructure such as nonpipeline alternatives, rebates and incentives, and geographically targeted electrification."
+  source: "RCW 80.86.020(4)(h)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
+  numbers: []
+  suggested_ask: "Before approving new or expanded gas infrastructure, show that cost-effective electrification and nonpipeline alternatives were fully assessed."
+  legal_hook: "RCW 80.86.020"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: isp-efficiency-demand-response
+  themes: [clean-alternatives, cost, load-growth]
+  audience: general
+  claim: "Washington law requires PSE's integrated system plan to achieve two percent of electric load each year with conservation and energy efficiency, and demand response and demand flexibility equal to at least 10 percent of winter and summer peak electric demand, unless the commission finds those levels infeasible."
+  source: "RCW 80.86.020(4)(e) and (g)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
+  numbers: ["10 percent"]
+  suggested_ask: "Show that the plan meets its efficiency and demand response targets before adding new generation."
+  legal_hook: "RCW 80.86.020"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-11
+
+- id: isp-20-year-demand-forecasts
   themes: [load-growth]
-  audience: technical
-  claim: "PLACEHOLDER: PSE's load forecast assumes 87% of announced data center projects are built, a rate that may be far higher than past experience."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Appendix B"
-  numbers: ["87%"]
-  suggested_ask: "PLACEHOLDER: Use a probability-weighted forecast for speculative large loads."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-  isp_ref: "PLACEHOLDER Draft ISP, App. B, p. 19"
-
-# ---------------------------------------------------------------- equity
-- id: placeholder-equity-energy-burden
-  themes: [equity, cost]
   audience: general
-  claim: "PLACEHOLDER: About 99,999 PSE households pay more than 6% of their income for energy."
-  source: "PLACEHOLDER: PSE Clean Energy Implementation Plan"
-  numbers: ["99,999", "6%"]
-  suggested_ask: "PLACEHOLDER: Target efficiency and bill assistance first to the households with the highest energy burden."
-  legal_hook: "RCW 19.405"
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-
-- id: placeholder-equity-named-communities
-  themes: [equity, health]
-  audience: general
-  claim: "PLACEHOLDER: The draft plan places a new gas plant within 2 miles of a highly impacted community."
-  source: "PLACEHOLDER: PSE 2027 Draft ISP, Chapter 8"
-  numbers: ["2 miles"]
-  suggested_ask: "PLACEHOLDER: Do not site new fossil generation in or near highly impacted communities."
+  claim: "Washington law requires PSE's integrated system plan to provide a range of forecasts of customer demand for at least the next 20 years, accounting for changes in the number, type, and efficiency of customer usage."
+  source: "RCW 80.86.020(4)(b)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
+  numbers: ["20 years"]
+  suggested_ask: "Publish the full range of demand forecasts, including data center growth, and show how the plan changes if high growth does not happen."
+  legal_hook: "RCW 80.86.020"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
 
-# ---------------------------------------------------------------- health
-- id: placeholder-health-indoor-air
-  themes: [health]
+# Technical (deep-mode) claims need an isp_ref, so they come once the
+# draft ISP is out.
+- id: isp-long-range-assessment
+  themes: [resilience, gas-buildout, climate-ceta]
   audience: general
-  claim: "PLACEHOLDER: Gas stoves may raise indoor nitrogen dioxide to levels linked with about 12% of childhood asthma cases."
-  source: "PLACEHOLDER: peer-reviewed study"
-  numbers: ["12%"]
-  suggested_ask: "PLACEHOLDER: Fund heat pump and induction stove programs so customers can move off gas."
-  confidence: medium
-  status: draft
-  last_reviewed: 2026-12-11
-
-- id: placeholder-health-outdoor-air
-  themes: [health, gas-buildout]
-  audience: general
-  claim: "PLACEHOLDER: Burning gas for power in the region causes an estimated 321 premature deaths a year."
-  source: "PLACEHOLDER: EPA COBRA model"
-  numbers: ["321 premature deaths"]
-  suggested_ask: "PLACEHOLDER: Count health costs from air pollution when comparing portfolios."
-  confidence: medium
+  claim: "Washington law requires the integrated system plan to integrate demand forecasts, resource evaluations, and resource adequacy requirements into a long-range assessment that meets the clean electricity standards at the lowest reasonable cost and risk while maintaining the safety, reliable operation, and balancing of the energy system, and to include scenarios that achieve emissions reductions for both gas and electric operations."
+  source: "RCW 80.86.020(4)(c) and (u)"
+  source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
+  numbers: []
+  suggested_ask: "Publish the resource adequacy metrics and the gas and electric emissions scenarios behind the preferred portfolio, in enough detail for others to check them."
+  legal_hook: "RCW 80.86.020"
+  confidence: high
   status: draft
   last_reviewed: 2026-12-11

@@ -172,8 +172,8 @@ export const settings = {
   },
 
   turnstile: {
-    /** Public site key from the Cloudflare Turnstile dashboard. Replace before launch. */
-    siteKey: "1x00000000000000000000AA",
+    /** Public site key of the "WCEC comment assistant" Turnstile widget (created 2026-12-14). */
+    siteKey: "0x4AAAAAAGviv1DryRl9_Y4K",
     /** Cloudflare's always-pass test key, used by `astro dev`. */
     devSiteKey: "1x00000000000000000000AA",
     hostnames: ["wacleanenergy.org", "www.wacleanenergy.org"],

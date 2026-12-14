@@ -67,20 +67,14 @@ describe("the real claims.yaml", () => {
     );
   });
 
-  it("covers every theme, both audiences and both confidence levels", () => {
+  it("has at least one general claim for every theme", () => {
     const claims = loadRealClaims();
     for (const t of themeIds) {
       expect(
-        claims.some((c) => c.themes.includes(t)),
+        claims.some((c) => c.audience === "general" && c.themes.includes(t)),
         t,
       ).toBe(true);
     }
-    expect(new Set(claims.map((c) => c.audience))).toEqual(
-      new Set(["general", "technical"]),
-    );
-    expect(new Set(claims.map((c) => c.confidence))).toEqual(
-      new Set(["high", "medium"]),
-    );
   });
 });
 
@@ -159,7 +153,22 @@ describe("usableClaims", () => {
 });
 
 describe("selectClaims", () => {
-  const claims = loadRealClaims();
+  // A fixed fixture, so the tests don't depend on what's in claims.yaml.
+  const claims: Claim[] = [
+    ...themeIds.map((t) => claim({ id: `g-${t}`, themes: [t] })),
+    ...themeIds.map((t) => claim({ id: `h-${t}`, themes: [t, "cost"] })),
+    claim({
+      id: "tech-gas",
+      themes: ["gas-buildout"],
+      audience: "technical",
+      isp_ref: "Draft ISP, Ch. 5, p. 112",
+    }),
+    claim({
+      id: "tech-no-ref",
+      themes: ["gas-buildout"],
+      audience: "technical",
+    }),
+  ];
 
   it("standard mode sends general claims on the chosen themes plus context", () => {
     const sel = selectClaims(claims, ["health"], "standard");

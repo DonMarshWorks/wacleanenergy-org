@@ -18,10 +18,18 @@ after `npx wrangler login`.
   or letters are stored anywhere.**
 - Letters are written by Anthropic's API (`claude-sonnet-5-5`).
 
+**Status (2026-12-14):** steps 1–3 are done. Both databases exist with
+their tables, and their ids are in `wrangler.jsonc`. The preview caps
+are set. The Turnstile widget is created and its site key is in
+`settings.ts`. All four secrets are set for production and preview.
+The stats tokens are kept as comment lines in the local, gitignored
+`.dev.vars`. Steps 4 and 5 remain, and step 4 must be done before
+these ids are pushed.
+
 ## 1. Create the databases (required before any deploy of this branch)
 
-`wrangler.jsonc` currently holds placeholder database ids. Deploys will
-fail until these are replaced.
+These commands are kept for reference, or for rebuilding the
+databases.
 
 ```bash
 npx wrangler d1 create wcec-comment-tool
@@ -34,13 +42,16 @@ create the tables:
 
 ```bash
 npx wrangler d1 migrations apply wcec-comment-tool --remote
-npx wrangler d1 migrations apply wcec-comment-tool-preview --remote
+npx wrangler d1 migrations apply wcec-comment-tool-preview --remote --env preview
 ```
+
+(Commands that name the preview database need `--env preview`. That
+database is declared only under `env.preview`.)
 
 Give the preview database lower caps ($1/day, $5 total):
 
 ```bash
-npx wrangler d1 execute wcec-comment-tool-preview --remote --command "INSERT OR REPLACE INTO control VALUES ('daily_cap_cents','100'),('campaign_cap_cents','500')"
+npx wrangler d1 execute wcec-comment-tool-preview --remote --env preview --command "INSERT OR REPLACE INTO control VALUES ('daily_cap_cents','100'),('campaign_cap_cents','500')"
 ```
 
 Because the project now has `wrangler.jsonc`, bindings and plain
@@ -49,10 +60,12 @@ shows them read-only).
 
 ## 2. Turnstile (bot check)
 
-1. Cloudflare dashboard → **Turnstile** → **Add widget**.
-2. Name `WCEC comment assistant`; hostnames `wacleanenergy.org`,
-   `www.wacleanenergy.org`, `wacleanenergy-org.pages.dev`; widget mode
-   **Managed**.
+1. Create the widget, either in the dashboard (**Turnstile** → **Add
+   widget**) or from the command line:
+   `npx wrangler turnstile widget create "WCEC comment assistant" --domain wacleanenergy.org --domain www.wacleanenergy.org --domain wacleanenergy-org.pages.dev --mode managed --json`
+2. Use the name `WCEC comment assistant` and the three hostnames above,
+   with widget mode **Managed**. Subdomains are covered, so preview URLs
+   work too.
 3. Put the **site key** in `src/comment-tool/settings.ts` →
    `turnstile.siteKey` (public; committed).
 4. The **secret key** goes in as a secret (next step).
@@ -68,10 +81,12 @@ npx wrangler pages secret put RATE_LIMIT_SECRET --project-name wacleanenergy-org
 npx wrangler pages secret put STATS_TOKEN --project-name wacleanenergy-org
 ```
 
-Preview: set the same four in the dashboard → Workers & Pages →
-`wacleanenergy-org` → **Settings → Variables and Secrets**, choosing the
-**Preview** environment. (Wrangler's docs don't say how to target
-preview secrets from the command line.)
+Preview: run the same four commands with `--env preview` added. To set
+all four at once from a JSON file, use `npx wrangler pages secret bulk
+<file> --project-name wacleanenergy-org [--env preview]`, then delete
+the file. To check which secrets are set, without showing their values,
+run `npx wrangler pages secret list --project-name wacleanenergy-org
+[--env preview]`.
 
 - `RATE_LIMIT_SECRET`, `STATS_TOKEN`: any long random strings, e.g.
   from `openssl rand -hex 32`. Use different values for preview and
@@ -82,6 +97,10 @@ preview secrets from the command line.)
 - `ANTHROPIC_API_KEY`: see step 5. Optionally use a separate key for
   preview.
 
+To use `/stats`, copy the token from the commented
+`PRODUCTION_STATS_TOKEN` or `PREVIEW_STATS_TOKEN` line in your local
+`.dev.vars`.
+
 `ENVIRONMENT` and `CLAIM_MODE` are plain variables already set in
 `wrangler.jsonc`. If `ENVIRONMENT` were ever missing, the server treats
 it as production (fail safe).
@@ -90,7 +109,8 @@ it as production (fail safe).
 
 Preview deployments use draft claims and a real API key, so they must
 not be public: Workers & Pages → `wacleanenergy-org` → **Settings →
-General → Access policy → Enable** for preview deployments (Cloudflare
+General → Preview access → Restrict previews** (older dashboards
+called it "Access policy → Enable") (Cloudflare
 Access is free for small teams). Add the volunteers who test claims.
 Check by opening a preview URL in a private window: you should get a
 Cloudflare Access login.

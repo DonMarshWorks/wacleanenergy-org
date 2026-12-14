@@ -220,24 +220,27 @@ d4f3cf3  News: PSE 2027 ISP response, featured in home-page callout
 
 ### Comment Assistant: next steps, in order
 
-1. **Don sets up Cloudflare**, following `docs/comment-tool/deployment.md`
-   steps 1–5:
-   - create the preview and production D1 databases, put their ids in
-     `wrangler.jsonc`, and apply the migration;
-   - create the Turnstile widget;
-   - set the secrets;
-   - turn on Cloudflare Access for previews;
+1. **Cloudflare setup** (`docs/comment-tool/deployment.md`). Steps 1–3
+   were done on 2026-12-14: D1 databases with tables and preview caps,
+   the Turnstile widget and site key, and all secrets for production
+   and preview. Still to do, both by Don:
+   - turn on Cloudflare Access for previews. This must happen **before**
+     the commit with the real D1 ids is pushed, because Pages builds the
+     branch preview automatically;
    - set an Anthropic spend limit.
 2. **Deploy a preview** of the `comment-tool` branch.
    - Run `docs/comment-tool/email-client-test-matrix.md` on real phones
      and desktops, including reload or app-switch survival.
    - Send the preview link to Don and volunteers.
-3. **Claim bank:** WCEC writes and verifies the real claims, replacing
-   all 20 PLACEHOLDERs. Set `status: verified` and fill in
-   `last_reviewed`. Rerun `npm run samples` against them.
+3. **Claim bank.** The 20 PLACEHOLDERs have been replaced by 14 draft
+   starter claims from Washington statutes (CETA, RCW 70A.45.020,
+   RCW 80.86.020). Check each against its cited RCW page, then set
+   `status: verified`. Add ISP-specific and technical claims (with
+   `isp_ref`) once the draft ISP is published. Rerun `npm run samples`
+   against them.
 4. **Launch:**
-   - set `settings.launched = true` and the production Turnstile site
-     key;
+   - set `settings.launched = true` (the Turnstile site key is already
+     set);
    - add a WAF rate rule;
    - merge to `main`.
    - The comment deadline is set to 2027-01-18, so confirm it against
