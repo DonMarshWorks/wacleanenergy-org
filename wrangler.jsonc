@@ -16,8 +16,7 @@
     {
       "binding": "COMMENT_DB",
       "database_name": "wcec-comment-tool",
-      // Replace with the id printed by `npx wrangler d1 create wcec-comment-tool`.
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "2355d5a4-ee04-46b9-a34c-970dccba8293",
       "migrations_dir": "migrations",
     },
   ],
@@ -34,8 +33,7 @@
         {
           "binding": "COMMENT_DB",
           "database_name": "wcec-comment-tool-preview",
-          // Replace with the id printed by `npx wrangler d1 create wcec-comment-tool-preview`.
-          "database_id": "00000000-0000-0000-0000-000000000002",
+          "database_id": "ef924763-0b5c-4965-b431-51afd7efe6b0",
           "migrations_dir": "migrations",
         },
       ],
