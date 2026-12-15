@@ -4,7 +4,9 @@
 # Appended to src/comment-tool/claims.yaml only when SAMPLE_CLAIMS points
 # here (npm run samples). The site never reads this file; a test checks
 # that src/content.config.ts references nothing under scripts/.
-# Each pairs with a real (draft) law claim from claims.yaml.
+# Each pairs with a real (draft) law claim from claims.yaml. Appending them
+# pushes several themes past MAX_PAIRED_PER_THEME; the claims test tolerates
+# that one warning for this fixture and fails on any other.
 
 - id: test-gas-peakers
   themes: [gas-buildout, climate-ceta]

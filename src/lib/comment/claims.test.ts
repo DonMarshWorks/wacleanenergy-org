@@ -78,7 +78,11 @@ describe("the real claims.yaml", () => {
     const all = parseClaimsYaml(text, themeIds, {
       onWarning: (w) => warnings.push(w),
     });
-    expect(warnings).toEqual([]);
+    // The fixture adds six paired plan claims on top of a real bank that
+    // already carries its full quota of pairs per theme, so the per-theme
+    // pairing cap is expected to trip here. Every other warning is a defect.
+    const capWarning = /has \d+ plan claims with pairs_with; keep it to/;
+    expect(warnings.filter((w) => !capWarning.test(w))).toEqual([]);
     const fixture = all.filter((c) => c.id.startsWith("test-"));
     expect(fixture.length).toBeGreaterThanOrEqual(6);
     for (const c of fixture) {

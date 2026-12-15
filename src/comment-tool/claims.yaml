@@ -217,3 +217,415 @@
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
+
+# ================================================================ ISP-SPECIFIC
+# Plan claims from PSE's Draft 2027 ISP Summary (Dec. 14, 2026). Added
+# 2026-12-14 from docs/comment-tool/isp-draft-summary-findings.md. All
+# are status: draft until two volunteers check each against the slide.
+# Page numbers are the summary's slide numbers; the full ISP (April 2027)
+# will need its own isp_refs. Claims marked confidence: medium were read
+# off a chart rather than a printed number.
+
+# ---------------------------------------------------------------- gas peakers
+- id: isp-peakers-largest-addition
+  themes: [gas-buildout]
+  audience: general
+  claim: "PSE's draft plan adds 5,077 MW to 5,695 MW of new gas-fired flex-fuel peaker plants by 2050, the largest single resource addition in every candidate portfolio, with 2,131 MW to 2,358 MW of them built by 2037."
+  source: "PSE, Draft 2027 ISP Summary, slides 40 and 44"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["5,077 MW", "5,695 MW", "2050", "2,131 MW", "2,358 MW", "2037"]
+  suggested_ask: "Show how each new gas peaker will serve customers after the 2045 clean electricity standard takes effect, and who pays if it cannot."
+  isp_ref: "Draft ISP Summary, p. 40"
+  pairs_with: ceta-100-percent-2045
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-all-candidates-unlimited-peakers
+  themes: [gas-buildout]
+  audience: general
+  claim: "All three candidate portfolios in PSE's draft plan place no limit on new gas peaker capacity and share the same supply-side, transmission and emerging-technology assumptions; they differ only in how much efficiency, demand response and building electrification they assume."
+  source: "PSE, Draft 2027 ISP Summary, slides 32 and 112"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: []
+  suggested_ask: "Model a fourth candidate portfolio that caps new gas peakers and relies on long-duration storage, geothermal, demand flexibility and regional transmission, and have an independent expert review it before the preferred portfolio is chosen."
+  isp_ref: "Draft ISP Summary, p. 32"
+  pairs_with: isp-long-range-assessment
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-peakers-biodiesel-after-2045
+  themes: [gas-buildout, cost]
+  audience: general
+  claim: "PSE's draft plan assumes its new peaker plants operate on biodiesel beginning in 2045 and keep on-site oil as a backup fuel, and the summary does not say where that fuel would come from, how much would be needed, or what it would cost."
+  source: "PSE, Draft 2027 ISP Summary, slides 44 and 165"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2045"]
+  suggested_ask: "Publish the biodiesel volume, supply source and price assumed for the peaker fleet after 2045, and the cost to customers if that fuel is not available."
+  isp_ref: "Draft ISP Summary, p. 165"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-peaker-stranded-risk-claim
+  themes: [gas-buildout, cost]
+  audience: general
+  claim: "PSE's draft plan describes stranded-asset risk from new gas peakers as minimal because its model still selects peakers in 2037 even when they are assumed to retire and be fully depreciated by 2045, an 8-year recovery period."
+  source: "PSE, Draft 2027 ISP Summary, slide 44"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2037", "2045", "8-year"]
+  suggested_ask: "Show the rate impact in each year from 2037 to 2045 of recovering the cost of new peakers over 8 years instead of a normal plant life."
+  isp_ref: "Draft ISP Summary, p. 44"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-no-peaker-sensitivity-unreported
+  themes: [gas-buildout, clean-alternatives]
+  audience: general
+  claim: "PSE's draft plan refers to an Emerging Tech plus no flex-fuel peakers sensitivity in its August 25, 2026 advisory group materials, but the summary does not report that sensitivity's cost, reliability or emissions results."
+  source: "PSE, Draft 2027 ISP Summary, slide 44 footnote"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: []
+  suggested_ask: "Publish the full results of the no-peaker sensitivity alongside the three candidate portfolios so the public can compare them."
+  isp_ref: "Draft ISP Summary, p. 44"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- emissions
+- id: isp-emissions-vs-state-goal-line
+  themes: [climate-ceta]
+  audience: general
+  claim: "PSE's draft plan charts PSE's share of Washington's statewide emissions goal falling to about 0.8 million metric tons in 2050, while its three candidate portfolios end 2050 at about 5.6, 5.7 and 4.5 million metric tons and run above that goal line from about 2033 onward."
+  source: "PSE, Draft 2027 ISP Summary, slide 39 (chart)"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["0.8 million metric tons", "2050", "5.6", "5.7", "4.5 million metric tons", "2033"]
+  suggested_ask: "State plainly whether any candidate portfolio tracks PSE's share of the state emissions limits, and if none does, add one that does."
+  isp_ref: "Draft ISP Summary, p. 39"
+  pairs_with: state-emission-limits
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-electric-emissions-2050
+  themes: [climate-ceta]
+  audience: general
+  claim: "PSE's draft plan projects 1.7 million metric tons of electric-system greenhouse gas emissions in 2050 in every candidate portfolio, and 2.6 to 2.8 million metric tons in 2037."
+  source: "PSE, Draft 2027 ISP Summary, slide 39"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["1.7 million metric tons", "2050", "2.6", "2.8 million metric tons", "2037"]
+  suggested_ask: "Explain the source of the 1.7 million metric tons of electric emissions in 2050, five years after the 100% clean electricity standard begins, and whether the plan relies on the cost cap or on alternative compliance."
+  isp_ref: "Draft ISP Summary, p. 39"
+  pairs_with: ceta-100-percent-2045
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-gas-emissions-barely-fall
+  themes: [climate-ceta]
+  audience: general
+  claim: "PSE's draft plan projects gas-system emissions of 4.5 million metric tons in 2037 and 3.9 million metric tons in 2050 in its least-cost portfolio, against 12.5 million metric tons of combined gas and electric emissions in 2025."
+  source: "PSE, Draft 2027 ISP Summary, slide 39"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["4.5 million metric tons", "2037", "3.9 million metric tons", "2050", "12.5 million metric tons", "2025"]
+  suggested_ask: "Include a candidate portfolio in which gas-system emissions decline in step with the statewide limits, and show its cost next to the others."
+  isp_ref: "Draft ISP Summary, p. 39"
+  pairs_with: state-emission-limits
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- gas system and cost
+- id: isp-gas-system-flat-rates-up
+  themes: [gas-buildout, cost]
+  audience: general
+  claim: "PSE's draft plan holds gas customer counts, miles of main and number of services constant through 2050 in two of its three candidate portfolios, and projects gas rates rising 339% to 376% above 2026 levels by 2050 under its planning assumptions."
+  source: "PSE, Draft 2027 ISP Summary, slides 103 and 173"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2050", "339%", "376%", "2026"]
+  suggested_ask: "Model gas rates and bills for the customers who remain on gas under realistic rates of customer departure, not a flat customer count, and show who those customers are likely to be."
+  isp_ref: "Draft ISP Summary, p. 173"
+  pairs_with: isp-gas-electrification
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-allowances-in-lieu-of-alternatives
+  themes: [cost]
+  audience: general
+  claim: "PSE's draft plan states that across all three candidate portfolios the gas system relies on purchasing Climate Commitment Act allowances in lieu of cost-effective alternatives, and that gas rates increase drastically by 2050."
+  source: "PSE, Draft 2027 ISP Summary, slide 47"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2050"]
+  suggested_ask: "Compare the cost of buying allowances through 2050 with the cost of using that money to help gas customers convert to heat pumps, starting with low-income households."
+  isp_ref: "Draft ISP Summary, p. 47"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-portfolio-costs-close
+  themes: [cost]
+  audience: general
+  claim: "PSE's draft plan puts the 2028 to 2050 cost of its three candidate portfolios at $83.6 billion, $84.6 billion and $87.9 billion, says their electric rates differ by about 1 cent per kWh, and notes that the electrification portfolio's total includes customer equipment and other utilities' costs that the other two totals do not."
+  source: "PSE, Draft 2027 ISP Summary, slides 38 and 59"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2028", "2050", "$83.6 billion", "$84.6 billion", "$87.9 billion", "1 cent"]
+  suggested_ask: "Restate the three portfolio costs on the same basis, with the same customer and other-utility costs included or excluded in each, before comparing them."
+  isp_ref: "Draft ISP Summary, p. 38"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- electrification economics
+- id: isp-heat-pump-financing-terms
+  themes: [cost]
+  audience: general
+  claim: "PSE's draft plan compares home heating costs by amortizing a $24,215 cold-climate heat pump and a $16,954 gas furnace plus air conditioner over 10 years at 10% interest, and on that basis concludes that heat pumps cost about 1.1 to 1.4 times as much as a gas furnace."
+  source: "PSE, Draft 2027 ISP Summary, slides 71 and 175"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["$24,215", "$16,954", "10 years", "10%", "1.1", "1.4"]
+  suggested_ask: "Rerun the heating cost comparison with a 15-year or longer equipment life, a realistic interest rate, and PSE's own heat pump incentive included."
+  isp_ref: "Draft ISP Summary, p. 175"
+  pairs_with: isp-gas-electrification
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-heat-pump-2050-operating-cost
+  themes: [cost, clean-alternatives]
+  audience: general
+  claim: "In PSE's draft plan bill chart for 2050, a cold-climate heat pump's yearly electricity cost is about $3,250, while a gas furnace with air conditioning runs about $4,300 a year in gas, carbon allowance and electricity costs, before either home's equipment cost is added."
+  source: "PSE, Draft 2027 ISP Summary, slide 177 (chart)"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2050", "$3,250", "$4,300"]
+  suggested_ask: "Report operating cost and equipment cost separately in the heating comparison so customers can see which one drives the result."
+  isp_ref: "Draft ISP Summary, p. 177"
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-electrification-scenario-1-billion
+  themes: [cost]
+  audience: general
+  claim: "PSE's draft plan estimates that its incentivized building electrification scenario costs about $1 billion more than the reference case over 2028 to 2050, within a total plan cost of about $84 billion, and it describes its higher-cost scenarios as assuming mandated electrification unlikely to occur on its own."
+  source: "PSE, Draft 2027 ISP Summary, slides 64 and 66"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["$1 billion", "2028", "2050", "$84 billion"]
+  suggested_ask: "Explain how a cost difference of about 1% over 22 years supports the finding that general electrification is not cost-effective, and show the result with health benefits and avoided gas infrastructure included."
+  isp_ref: "Draft ISP Summary, p. 66"
+  pairs_with: isp-gas-electrification
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-electrification-breakeven-rates
+  themes: [cost, clean-alternatives]
+  audience: technical
+  claim: "PSE's draft plan shows the gas-to-electric rate spread for a dual-fuel customer crossing the break-even line around 2039 using the 2027 ISP reference residential rates, and around 2034 using the 2023 decarbonization study rates."
+  source: "PSE, Draft 2027 ISP Summary, slide 70 (chart)"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2039", "2027", "2034", "2023"]
+  suggested_ask: "Show how much of the projected electric rate increase comes from the plan's own peaker and transmission choices, and how the break-even year changes under the no-peaker sensitivity."
+  isp_ref: "Draft ISP Summary, p. 70"
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- storage and emerging tech
+- id: isp-no-long-duration-storage
+  themes: [clean-alternatives, resilience]
+  audience: general
+  claim: "PSE's draft plan appears to model only short-duration and co-located batteries, holds standalone batteries at 200 MW in every candidate portfolio, and does not say whether long-duration or multi-day storage was offered to its model or at what cost."
+  source: "PSE, Draft 2027 ISP Summary, slides 43 and 113"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["200 MW"]
+  suggested_ask: "Offer 8-hour and 100-hour storage to the model at current vendor pricing and report how much the model selects in place of gas peakers."
+  isp_ref: "Draft ISP Summary, p. 43"
+  pairs_with: isp-lowest-reasonable-cost
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-battery-winter-capacity-credit
+  themes: [resilience, clean-alternatives]
+  audience: technical
+  claim: "In PSE's draft plan, 1,100 MW of new batteries in the 2037 least-cost portfolio are counted as about 170 MW of winter peak capacity, 2,375 MW of new wind as 71 MW, 400 MW of new solar as 15 MW, and 2,131 MW of new gas peakers as 2,017 MW."
+  source: "PSE, Draft 2027 ISP Summary, slide 116 (chart)"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["1,100 MW", "2037", "170 MW", "2,375 MW", "71 MW", "400 MW", "15 MW", "2,131 MW", "2,017 MW"]
+  suggested_ask: "Publish the capacity contribution method and the battery durations tested, and show the winter peak credit for 8-hour and 100-hour storage."
+  isp_ref: "Draft ISP Summary, p. 116"
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-emerging-tech-small-and-late
+  themes: [nuclear-smr, clean-alternatives]
+  audience: general
+  claim: "PSE's draft plan adds no nuclear or geothermal before 2037 and only 300 MW to 600 MW of nuclear and 200 MW to 300 MW of geothermal by 2050, even after lowering its geothermal cost assumption, and says emerging technologies are not at scale until after 2034."
+  source: "PSE, Draft 2027 ISP Summary, slides 28, 40 and 44"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2037", "300 MW", "600 MW", "200 MW", "2050", "2034"]
+  suggested_ask: "Explain what cost or availability limits keep geothermal to 200 MW to 300 MW after its cost assumption was lowered, and compare new nuclear and geothermal on cost, schedule risk and who bears overruns."
+  isp_ref: "Draft ISP Summary, p. 44"
+  pairs_with: isp-lowest-reasonable-cost
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- demand side
+- id: isp-demand-response-programs-removed
+  themes: [clean-alternatives]
+  audience: general
+  claim: "In 2026 PSE removed managed electric vehicle charging, bring-your-own-thermostat, commercial and industrial curtailment, critical peak pricing, peak-time rebate and behavioral programs from the demand response potential used in its draft plan, leaving 532 MW of demand response by 2050 in its larger portfolios and 409 MW in its least-cost portfolio."
+  source: "PSE, Draft 2027 ISP Summary, slides 138 and 139"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2026", "532 MW", "2050", "409 MW"]
+  suggested_ask: "Restore managed EV charging, smart thermostat and curtailment programs to the demand response potential, or publish the reason each was removed."
+  isp_ref: "Draft ISP Summary, p. 138"
+  pairs_with: isp-efficiency-demand-response
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-demand-response-share-of-peak
+  themes: [load-growth, resilience]
+  audience: general
+  claim: "PSE's draft plan counts 245 MW to 315 MW of demand response toward winter peak in 2050, against a winter peak after demand-side resources of about 5,600 MW to 6,400 MW, which is roughly 4% to 5% of peak."
+  source: "PSE, Draft 2027 ISP Summary, slides 33 and 139"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["245 MW", "315 MW", "2050", "5,600 MW", "6,400 MW", "4%", "5%"]
+  suggested_ask: "Show the demand response and demand flexibility level the statute calls for, and either plan to reach it or make the case for why it is not feasible."
+  isp_ref: "Draft ISP Summary, p. 139"
+  pairs_with: isp-efficiency-demand-response
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-nothing-new-before-2031
+  themes: [resilience, load-growth]
+  audience: general
+  claim: "PSE's draft plan assumes no new generation or transmission resources before 2031, citing a 5-year lead time from 2026, while showing a winter capacity deficit of 803 MW in 2031 in its least-cost portfolio."
+  source: "PSE, Draft 2027 ISP Summary, slides 24, 35 and 113"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2031", "5-year", "2026", "803 MW"]
+  suggested_ask: "Plan efficiency, demand response, distributed solar and storage programs that start in 2028, since they need no 5-year lead time, and show how much of the 2031 deficit they close."
+  isp_ref: "Draft ISP Summary, p. 24"
+  pairs_with: isp-long-range-assessment
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-conservation-stops-at-bundle-9
+  themes: [clean-alternatives, cost]
+  audience: technical
+  claim: "PSE's least-cost portfolio selects electric conservation only through bundle 9, priced at $130 to $150 per MWh, and leaves bundles 10 through 12 at $200 to $225 per MWh unselected, giving 327 average MW of conservation by 2050 against 380 average MW in the other two portfolios."
+  source: "PSE, Draft 2027 ISP Summary, slides 45 and 132"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["9", "$130", "$150", "10", "12", "$200", "$225", "327", "2050", "380"]
+  suggested_ask: "Show the conservation level the statute calls for each year next to the level each portfolio achieves, and the cost of closing the gap."
+  isp_ref: "Draft ISP Summary, p. 132"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- load growth
+- id: isp-large-loads-not-quantified
+  themes: [load-growth]
+  audience: general
+  claim: "PSE's draft plan projects peak demand growing about 0.9% a year after demand-side resources with what it calls modest large load assumptions, but the summary does not state the megawatts of data center or other large-load requests it assumes or how their costs are assigned."
+  source: "PSE, Draft 2027 ISP Summary, slides 21 and 64"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["0.9%"]
+  suggested_ask: "Publish the large-load forecast in megawatts with its probability weighting, and state how the cost of serving data centers is kept off residential bills."
+  isp_ref: "Draft ISP Summary, p. 21"
+  pairs_with: isp-20-year-demand-forecasts
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- equity
+- id: isp-energy-burden-and-rate-path
+  themes: [equity]
+  audience: general
+  claim: "PSE's draft plan estimates that 19% of its customers are energy burdened and projects electric rates rising about 140% and gas rates rising about 300% above 2026 levels by 2050 in every candidate portfolio."
+  source: "PSE, Draft 2027 ISP Summary, slides 27 and 59"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["19%", "140%", "300%", "2026", "2050"]
+  suggested_ask: "Report energy burden by portfolio and customer class through 2050, and show which portfolio lowers it most for energy-burdened households."
+  isp_ref: "Draft ISP Summary, p. 59"
+  pairs_with: ceta-equitable-benefits
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-equity-limited-at-portfolio-level
+  themes: [equity]
+  audience: general
+  claim: "PSE's draft plan says its candidate portfolios showed minimal differences on equity-related metrics, that the ability to evaluate equity is limited at the portfolio level, and that increased electric and gas rates may exacerbate burdens for energy-burdened and low-income customers."
+  source: "PSE, Draft 2027 ISP Summary, slide 171"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: []
+  suggested_ask: "Add equity measures that differ between portfolios, such as bills for customers who stay on gas and the number of low-income homes converted, and use them in choosing the preferred portfolio."
+  isp_ref: "Draft ISP Summary, p. 171"
+  pairs_with: ceta-equitable-benefits
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-low-income-program-only-storage
+  themes: [equity]
+  audience: general
+  claim: "The only resource in PSE's draft plan targeted to low-income customers is a 13 MW behind-the-meter battery program included in each candidate portfolio; specific low-income electrification actions are deferred to the full plan filing in April 2027."
+  source: "PSE, Draft 2027 ISP Summary, slides 77 and 144"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["13 MW", "2027"]
+  suggested_ask: "Include a funded low-income and renter electrification program in every candidate portfolio, sized to reach energy-burdened gas customers first, before the preferred portfolio is chosen."
+  isp_ref: "Draft ISP Summary, p. 144"
+  pairs_with: isp-low-income-electrification
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+# ---------------------------------------------------------------- health
+- id: isp-health-not-assessed
+  themes: [health]
+  audience: general
+  claim: "PSE's draft plan treats health and safety in its cost test as a qualitative review of efficiency measures only, calls it not a comprehensive health outcome assessment, assumes health impacts are the same across candidate portfolios, and says its air emission estimates cannot be used to evaluate local air quality impacts."
+  source: "PSE, Draft 2027 ISP Summary, slides 53, 164 and 167"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: []
+  suggested_ask: "Assess the health effects of indoor gas combustion and of new peaker plants in the communities where they would be sited, and count those effects in the portfolio comparison."
+  isp_ref: "Draft ISP Summary, p. 167"
+  pairs_with: ceta-health-cost-resilience-benefits
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-nox-by-portfolio-2050
+  themes: [health]
+  audience: technical
+  claim: "PSE's draft plan projects electric-sector nitrogen oxide emissions in 2050 of 0.000108, 0.000136 and 0.000153 million metric tons for its three candidate portfolios, rising with the size of the peaker fleet, and notes the figures exclude site-specific and local air quality effects."
+  source: "PSE, Draft 2027 ISP Summary, slide 165"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2050", "0.000108", "0.000136", "0.000153 million metric tons"]
+  suggested_ask: "Report nitrogen oxide and fine particulate emissions by likely plant location, and compare them with the air quality in the communities nearest those sites."
+  isp_ref: "Draft ISP Summary, p. 165"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+
+- id: isp-storage-reference-case-not-rerun
+  themes: [clean-alternatives, gas-buildout]
+  audience: technical
+  claim: "PSE's draft plan builds every candidate portfolio on a peaker-based reference case that was chosen over a storage-led alternative in May 2026; the storage-led case was run with regional transmission capped at about 6,100 MW, four-hour batteries only, and long-duration storage classed as unavailable, and under those limits it reached 54,940 MW of storage and a net present cost of $100.1 billion through 2050 against $55.4 billion for the peaker case; the candidate portfolios then add Cross Cascades and North Plains Connector transmission and allow long-duration storage, but the storage-led case appears not to have been re-run under those assumptions."
+  source: "PSE, May 28, 2026 RPAG deck, slides 29-33 and 81, and meeting summary; June 23, 2026 RPAG summary; Draft 2027 ISP Summary, slides 20, 112, 152"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_0528_RPAG_Meeting_Final1.pdf"
+  numbers: ["May 2026", "6,100 MW", "54,940 MW", "$100.1 billion", "2050", "$55.4 billion"]
+  suggested_ask: "Re-optimize a storage-led portfolio, with mid- and long-duration storage selectable, under the same transmission assumptions as the candidate portfolios, and report its feasibility, cost, peaker build and storage duration beside Candidate Portfolio 1."
+  isp_ref: "Draft ISP Summary, p. 20, 112, 152"
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-15
