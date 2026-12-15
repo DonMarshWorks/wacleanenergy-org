@@ -15,7 +15,11 @@ import {
   ndjsonStream,
 } from "../../../lib/comment/http";
 import { cleanText, validateInterview } from "../../../lib/comment/interview";
-import { BudgetRefused, runRevision } from "../../../lib/comment/pipeline";
+import {
+  BudgetRefused,
+  runRevision,
+  StandardsBlocked,
+} from "../../../lib/comment/pipeline";
 import {
   allClaims,
   caps,
@@ -198,12 +202,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
         return { type: "result" as const, ...result };
       } catch (e) {
         log(ROUTE, "failed", errorCategory(e));
+        // A blocked revision stays used, like every other failure after
+        // the call went out.
+        if (e instanceof StandardsBlocked)
+          counters.push({ event: "revision_blocked" });
         if (e instanceof BudgetRefused && !e.dispatched) {
           await releaseRevision(db, draftId).catch(() =>
             log(ROUTE, "release_failed"),
           );
         }
-        return failureLine(e, MESSAGES.revision_failed);
+        return failureLine(e, MESSAGES.revision_failed, "revision_failed");
       } finally {
         if (centsReserved)
           counters.push({ event: "cents_reserved", n: centsReserved });

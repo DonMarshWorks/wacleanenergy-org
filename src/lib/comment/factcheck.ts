@@ -404,7 +404,7 @@ export function buildAllowed(src: AllowedSources): AllowedFigures {
 const CITATION_CONTEXT =
   /(\bp\.|\bpp\.|\bpages?\b|\bch\.|\bchapters?\b|\bsections?\b|§|\btables?\b|\bfigures?\b|\bfig\.|\bappendix\b|\bvol\.|\bvolume\b)/i;
 
-function exactAllowed(tok: ExactToken, allowed: Set<string>): boolean {
+export function exactAllowed(tok: ExactToken, allowed: Set<string>): boolean {
   if (allowed.has(tok.norm)) return true;
   if (tok.kind !== "cite") return false;
   // A less specific cite is fine: "RCW 19.280" when "RCW 19.280.030" is allowed.
@@ -416,7 +416,11 @@ function exactAllowed(tok: ExactToken, allowed: Set<string>): boolean {
   return false;
 }
 
-function contextAround(text: string, start: number, end: number): string {
+export function contextAround(
+  text: string,
+  start: number,
+  end: number,
+): string {
   const from = Math.max(0, start - 40);
   const to = Math.min(text.length, end + 40);
   return (
@@ -433,7 +437,12 @@ export function checkFigures(letter: string, allowed: AllowedFigures): Flag[] {
   const add = (text: string, start: number, end: number) => {
     if (seen.has(text)) return;
     seen.add(text);
-    flags.push({ figure: text, context: contextAround(letter, start, end) });
+    flags.push({
+      kind: "figure",
+      blocking: false,
+      figure: text,
+      context: contextAround(letter, start, end),
+    });
   };
 
   for (const tok of extractExact(letter)) {

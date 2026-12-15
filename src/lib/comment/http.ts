@@ -44,6 +44,8 @@ export const MESSAGES = {
   bad_request:
     "Something in the request wasn't right. Please reload the page and try again.",
   generation: "We couldn't write a draft this time. Please try again.",
+  standards:
+    "We couldn't write a draft that meets our standards this time. Please try again; changing a few words in your answers often helps.",
   busy: "The writing service is busy right now. Please try again in a minute.",
   revision_used:
     "This draft has already used its one revision. You can keep editing it yourself and send it.",

@@ -127,20 +127,20 @@ To do:
   you don't have one. When the limit is hit, the tool says it's
   temporarily unavailable.
 - Console → **Settings → Privacy**: confirm the Development Partner
-  Program shows **Join** (you have *not* opted in), so the page's
+  Program shows **Join** (you have _not_ opted in), so the page's
   privacy statement stays true: Anthropic doesn't train on this data
   and deletes it within 30 days.
 
 ## 6. Rate limits and caps
 
-| Control | Value | Where |
-|---|---|---|
-| Drafts + revisions per IP per hour | 5 | `settings.ts` → `limits.requestsPerIpPerHour` |
-| Revisions per draft | 1 | built in |
-| Daily cap (worst-case cents) | 1,000 = $10 | `settings.ts` → `budget.dailyCapCents`, or live via D1 |
-| Campaign cap (worst-case cents) | 4,000 = $40 | `settings.ts` → `budget.campaignCapCents`, or live via D1 |
-| Anthropic workspace limit | e.g. $20/month | Anthropic Console |
-| Edge flood protection | see below | Cloudflare WAF |
+| Control                            | Value          | Where                                                     |
+| ---------------------------------- | -------------- | --------------------------------------------------------- |
+| Drafts + revisions per IP per hour | 5              | `settings.ts` → `limits.requestsPerIpPerHour`             |
+| Revisions per draft                | 1              | built in                                                  |
+| Daily cap (worst-case cents)       | 1,000 = $10    | `settings.ts` → `budget.dailyCapCents`, or live via D1    |
+| Campaign cap (worst-case cents)    | 4,000 = $40    | `settings.ts` → `budget.campaignCapCents`, or live via D1 |
+| Anthropic workspace limit          | e.g. $20/month | Anthropic Console                                         |
+| Edge flood protection              | see below      | Cloudflare WAF                                            |
 
 The caps count the **worst case** of every call before it is made (7¢
 for a standard draft, 11¢ for a deep one); real spend is about an
@@ -153,6 +153,7 @@ caps if the campaign goes well.
 **Required at launch — edge rate limit:** dashboard → `wacleanenergy.org`
 zone → **Security → WAF → Rate limiting rules → Create rule** (the free
 plan includes one rule):
+
 - If: URI Path starts with `/api/comment/`
 - Rate: 20 requests per 10 seconds, counted by IP
 - Action: Block, duration 10 seconds
@@ -198,7 +199,8 @@ npx wrangler d1 execute wcec-comment-tool --remote --command "DELETE FROM rate_l
 ## 8. Logging
 
 The Function logs one line per request: route, outcome, category (e.g.
-`{"route":"draft","outcome":"ok","detail":"flags=0 words=163"}`). It
+`{"route":"draft","outcome":"ok","detail":"flags=0 words=163 anchors=2/2"}`;
+a blocked draft logs `blocked:legal` or similar, the flag kinds only). It
 never logs answers or letters. Don't turn on Logpush or any tracing that
 captures request bodies; the privacy statement depends on it.
 
@@ -208,6 +210,11 @@ Follow the checklist at the end of
 [`volunteer-guide.md`](volunteer-guide.md). In short: real verified
 claims, settings confirmed, samples re-run and read, email test matrix
 done, steps 1–6 here done, then `launched: true`.
+
+With `launched: true`, the build also checks topic coverage: every topic
+needs a verified plan claim paired with a verified law claim, or the
+build fails and names the topics. A failed Pages build leaves the last
+good deployment live.
 
 Until `launched` is `true`, production is safe to deploy: the page is
 unlisted (`noindex`, not in the sitemap) and the server refuses to

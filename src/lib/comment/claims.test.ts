@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   bankProblems,
+  bankWarnings,
+  SELECTION_CAP,
   claimSchema,
   selectClaims,
   usableClaims,
@@ -65,6 +67,25 @@ describe("the real claims.yaml", () => {
     expect(() => parseClaimsYaml(yaml, themeIds)).toThrow(
       /Bad Id[\s\S]*more than once/,
     );
+  });
+
+  it("the sample fixture passes every rule appended to the real bank", () => {
+    const text =
+      readFileSync("src/comment-tool/claims.yaml", "utf8") +
+      "\n" +
+      readFileSync("scripts/samples/fixture-plan-claims.yaml", "utf8");
+    const warnings: string[] = [];
+    const all = parseClaimsYaml(text, themeIds, {
+      onWarning: (w) => warnings.push(w),
+    });
+    expect(warnings).toEqual([]);
+    const fixture = all.filter((c) => c.id.startsWith("test-"));
+    expect(fixture.length).toBeGreaterThanOrEqual(6);
+    for (const c of fixture) {
+      expect(c.status, c.id).toBe("draft");
+      expect(c.source, c.id).toMatch(/^TEST ONLY/);
+      expect(c.pairs_with, c.id).toBeTruthy();
+    }
   });
 
   it("has at least one general claim for every theme", () => {
@@ -152,46 +173,231 @@ describe("usableClaims", () => {
   });
 });
 
-describe("selectClaims", () => {
-  // A fixed fixture, so the tests don't depend on what's in claims.yaml.
-  const claims: Claim[] = [
-    ...themeIds.map((t) => claim({ id: `g-${t}`, themes: [t] })),
-    ...themeIds.map((t) => claim({ id: `h-${t}`, themes: [t, "cost"] })),
+describe("plan and law claims (pairing rules)", () => {
+  const law = (over: Partial<Claim> = {}) =>
     claim({
-      id: "tech-gas",
-      themes: ["gas-buildout"],
-      audience: "technical",
+      id: "law",
+      claim: "RCW 19.405.040 sets a standard for 123 MW at $4.56 billion.",
+      legal_hook: "RCW 19.405.040",
+      ...over,
+    });
+  const plan = (over: Partial<Claim> = {}) =>
+    claim({
+      id: "plan",
       isp_ref: "Draft ISP, Ch. 5, p. 112",
-    }),
+      pairs_with: "law",
+      ...over,
+    });
+  const problems = (...cs: Claim[]) => bankProblems(cs, themeIds);
+
+  it("accepts a good pair", () => {
+    expect(problems(plan(), law())).toEqual([]);
+  });
+
+  it("rule 1: pairs_with names another existing claim", () => {
+    expect(problems(plan({ pairs_with: "nope" }))[0]).toMatch(
+      /"nope", which isn't a claim/,
+    );
+    expect(problems(plan({ pairs_with: "plan" }))[0]).toMatch(/itself/);
+  });
+
+  it("rule 2: only plan claims may pair", () => {
+    expect(
+      problems(law({ id: "other", pairs_with: "law" }), law()).join(),
+    ).toMatch(/only plan claims/);
+  });
+
+  it("rule 3: the pair is a general law claim", () => {
+    expect(problems(plan(), law({ legal_hook: undefined }))[0]).toMatch(
+      /general law claim/,
+    );
+    expect(
+      problems(
+        plan(),
+        law({ audience: "technical", isp_ref: undefined }),
+      ).join(),
+    ).toMatch(/general law claim/);
+  });
+
+  it("rule 4: verified plan claims pair only with verified laws", () => {
+    expect(problems(plan(), law({ status: "draft" }))[0]).toMatch(
+      /must be verified too/,
+    );
+  });
+
+  it("rule 6: readable references", () => {
+    expect(problems(plan({ isp_ref: "Ch. 5, p. 112" }), law())[0]).toMatch(
+      /start with "Draft ISP"/,
+    );
+    expect(
+      problems(plan({ isp_ref: "Draft ISP, gas chapter" }), law())[0],
+    ).toMatch(/checker can read/);
+    expect(problems(plan({ isp_ref: "Draft ISP, Ch. 5" }), law())[0]).toMatch(
+      /must include a page/,
+    );
+    expect(problems(law({ legal_hook: "state clean energy law" }))[0]).toMatch(
+      /no statute cite/,
+    );
+    // A legal_hook on a plan claim is checked too.
+    expect(
+      problems(plan({ legal_hook: "state clean energy law" }), law()).join(),
+    ).toMatch(/no statute cite/);
+  });
+
+  it("rule 7: claims never read as a verdict", () => {
+    expect(
+      problems(
+        plan({
+          suggested_ask: "Remedy the plan's failure to comply with CETA.",
+        }),
+        law(),
+      )[0],
+    ).toMatch(/suggested_ask contains "failure to comply"/);
+    expect(
+      problems(
+        law({
+          claim:
+            "PSE's plan violates RCW 19.405.040 at 123 MW and $4.56 billion.",
+        }),
+      )[0],
+    ).toMatch(/claim contains "violates"/);
+  });
+
+  it("rule 5: the launch gate", () => {
+    const covered = themeIds.flatMap((t) => [
+      plan({ id: `plan-${t}`, themes: [t] }),
+    ]);
+    const bank = [...covered, law()];
+    expect(bankProblems(bank, themeIds, { launched: true })).toEqual([]);
+    const missing = bank.filter((c) => c.id !== "plan-health");
+    expect(bankProblems(missing, themeIds, { launched: true })[0]).toMatch(
+      /no verified plan claim.*: health\./,
+    );
+    expect(bankProblems(missing, themeIds)).toEqual([]);
+    const draftLaw = [...covered, law({ status: "draft" })];
+    expect(bankProblems(draftLaw, themeIds, { launched: true }).join()).toMatch(
+      /no verified plan claim/,
+    );
+  });
+
+  it("warns when a theme has more than 3 paired plan claims", () => {
+    const four = [1, 2, 3, 4].map((n) => plan({ id: `p${n}` }));
+    expect(bankWarnings([...four, law()], themeIds)[0]).toMatch(/"cost" has 4/);
+    expect(bankWarnings([...four.slice(1), law()], themeIds)).toEqual([]);
+  });
+
+  it("the cap fits an anchor group for every chosen theme", () => {
+    expect(settings.limits.maxThemes * 2).toBeLessThanOrEqual(
+      SELECTION_CAP.standard,
+    );
+  });
+});
+
+describe("selectClaims", () => {
+  const law = (id: string, themes = ["climate-ceta"]) =>
+    claim({ id, themes, legal_hook: "RCW 19.405.040" });
+  const plan = (id: string, themes: string[], pairs?: string, over = {}) =>
     claim({
-      id: "tech-no-ref",
-      themes: ["gas-buildout"],
-      audience: "technical",
-    }),
-  ];
+      id,
+      themes,
+      isp_ref: "Draft ISP, p. 1",
+      ...(pairs && { pairs_with: pairs }),
+      ...over,
+    });
+  const general = themeIds.map((t) => claim({ id: `g-${t}`, themes: [t] }));
+  const ids = (cs: Claim[]) => cs.map((c) => c.id);
 
   it("standard mode sends general claims on the chosen themes plus context", () => {
-    const sel = selectClaims(claims, ["health"], "standard");
+    const sel = selectClaims(general, ["health"], "standard").claims;
     expect(sel.every((c) => c.audience === "general")).toBe(true);
     const onTheme = sel.filter((c) => c.themes.includes("health"));
     expect(onTheme.length).toBeGreaterThan(0);
     expect(sel.length - onTheme.length).toBeLessThanOrEqual(3);
   });
 
-  it("deep mode adds technical claims with an isp_ref", () => {
-    const sel = selectClaims(claims, ["gas-buildout"], "deep");
-    expect(sel.some((c) => c.audience === "technical")).toBe(true);
+  it("deep mode adds technical plan claims; standard doesn't", () => {
+    const tech = plan("tech-gas", ["gas-buildout"], undefined, {
+      audience: "technical",
+    });
+    const noRef = claim({
+      id: "tech-no-ref",
+      themes: ["gas-buildout"],
+      audience: "technical",
+    });
+    const bank = [...general, tech, noRef];
+    expect(ids(selectClaims(bank, ["gas-buildout"], "deep").claims)).toContain(
+      "tech-gas",
+    );
     expect(
-      sel.filter((c) => c.audience === "technical").every((c) => c.isp_ref),
-    ).toBe(true);
+      ids(selectClaims(bank, ["gas-buildout"], "deep").claims),
+    ).not.toContain("tech-no-ref");
+    expect(
+      ids(selectClaims(bank, ["gas-buildout"], "standard").claims),
+    ).not.toContain("tech-gas");
   });
 
-  it("caps the selection", () => {
-    expect(
-      selectClaims(claims, themeIds, "standard").length,
-    ).toBeLessThanOrEqual(12);
-    expect(selectClaims(claims, themeIds, "deep").length).toBeLessThanOrEqual(
-      20,
+  it("takes anchors round-robin, even when one theme has many earlier ids", () => {
+    const bank = [
+      ...Array.from({ length: 8 }, (_, i) =>
+        plan(`a-cost-${i}`, ["cost"], `a-law-${i}`),
+      ),
+      ...Array.from({ length: 8 }, (_, i) => law(`a-law-${i}`)),
+      plan("z-health", ["health"], "z-law"),
+      law("z-law"),
+    ];
+    const s = selectClaims(bank, ["cost", "health"], "standard");
+    expect(s.anchorsByTheme.health).toEqual(["z-health"]);
+    expect(s.anchorsByTheme.cost!.length).toBeGreaterThan(0);
+    expect(s.claims.length).toBeLessThanOrEqual(12);
+  });
+
+  it("never selects a paired plan claim whose law isn't available", () => {
+    const bank = [plan("orphan", ["cost"], "missing-law"), ...general];
+    const s = selectClaims(bank, ["cost"], "deep");
+    expect(ids(s.claims)).not.toContain("orphan");
+    expect(s.anchorsByTheme).toEqual({ cost: [] });
+  });
+
+  it("counts a shared law once and records a multi-theme anchor under both", () => {
+    const bank = [
+      plan("p1", ["cost", "health"], "shared"),
+      plan("p2", ["cost"], "shared"),
+      law("shared"),
+    ];
+    const s = selectClaims(bank, ["cost", "health"], "standard");
+    expect(ids(s.claims).filter((id) => id === "shared")).toHaveLength(1);
+    expect(s.anchorsByTheme).toEqual({ cost: ["p1", "p2"], health: ["p1"] });
+  });
+
+  it("never splits a group, never exceeds the cap, never duplicates", () => {
+    const bank = [
+      ...Array.from({ length: 10 }, (_, i) =>
+        plan(`p-${String(i).padStart(2, "0")}`, ["cost"], `l-${i}`),
+      ),
+      ...Array.from({ length: 10 }, (_, i) => law(`l-${i}`)),
+      ...general,
+    ];
+    for (const mode of ["standard", "deep"] as const) {
+      const s = selectClaims(bank, ["cost", "health"], mode).claims;
+      expect(s.length).toBeLessThanOrEqual(SELECTION_CAP[mode]);
+      expect(new Set(ids(s)).size).toBe(s.length);
+      for (const c of s.filter((x) => x.pairs_with)) {
+        expect(ids(s), c.id).toContain(c.pairs_with);
+      }
+    }
+  });
+
+  it("a theme with no anchor proceeds without one", () => {
+    const s = selectClaims(general, ["equity"], "standard");
+    expect(s.anchorsByTheme).toEqual({ equity: [] });
+    expect(s.claims.length).toBeGreaterThan(0);
+  });
+});
+
+describe("content.config.ts", () => {
+  it("references nothing under scripts/ (sample fixtures stay out of the site)", () => {
+    expect(readFileSync("src/content.config.ts", "utf8")).not.toMatch(
+      /scripts\//,
     );
   });
 });

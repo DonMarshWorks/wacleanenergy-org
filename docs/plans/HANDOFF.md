@@ -1,8 +1,75 @@
 # Implementation Hand-off
 
-**Last updated:** 2026-12-11 (WCEC Comment Assistant, branch `comment-tool`)
+**Last updated:** 2026-12-14 (WCEC Comment Assistant, branch `comment-tool`)
 
-**Outgoing session:** built the **WCEC Comment Assistant** for PSE's
+**Outgoing session (2026-12-14):**
+
+- finished the Cloudflare setup (steps 1–4, including preview Access);
+- committed the starter claims (`cece092`) and Don's simplified intro
+  (`22c89f4`);
+- built **plan citations in every letter** through Stages 1–5. Plan and
+  review log: [`plan-citations.md`](plan-citations.md).
+
+## Shipped this session: plan citations (2026-12-14)
+
+Commit pending Don's approval (Stage 6).
+
+- **Plan and law claims.** A claim with `isp_ref` is a plan claim; one
+  with `legal_hook` and no `isp_ref` is a law claim. The new
+  `pairs_with` names one law claim.
+- **Build rules for pairs** (`claims.ts`):
+  - `pairs_with` must name a real, general law claim;
+  - a verified plan claim pairs only with a verified law claim;
+  - every `isp_ref` and `legal_hook` must be readable by the checker;
+  - no claim text may read as a compliance verdict.
+- **Launch gate.** Once `launched: true`, every theme needs a verified
+  pair or the build fails.
+- **Selection.** `selectClaims` returns `{ claims, anchorsByTheme }`.
+  Pairs are taken round-robin by theme and never split; a paired plan
+  claim with no available law is never sent.
+- **Prompt.**
+  - Standard letters use one pair; deep letters, one per topic.
+  - Each pair is two facts, one after the other: the plan fact with its
+    page, then the law.
+  - Letters never say whether PSE complies, and never open the law
+    sentence with "Separately".
+- **Checks on the letter text** (`plan-check.ts`):
+  - **citation:** every plan reference must match a sent `isp_ref`;
+  - **pairing:** a cited plan item needs its law cite in the letter;
+  - **legal verdict:** wording that says or implies whether PSE or its
+    plan follows the law.
+- **Repair, then block.** For drafts that fail a check or run too long,
+  the pipeline makes one repair call. If the draft still fails, the
+  person sees the `standards` message and gets no letter or draft id.
+  A revision that fails reports `revision_failed`. Sentences the person
+  typed into the letter themselves never block.
+- **Browser:**
+  - flag text for each kind of check, in `flag-messages.ts`;
+  - the review box now reads "Please check these";
+  - the intro sentence about citations was reworded.
+- **Counters and logs:**
+  - new counters: `blocked` (total and per theme), `repair`,
+    `revision_blocked`;
+  - draft logs add `anchors=n/themes`;
+  - a blocked draft logs only the kinds of check that failed.
+- **Samples:**
+  - the fixture `scripts/samples/fixture-plan-claims.yaml` holds TEST
+    ONLY fictional plan claims;
+  - `scripts/samples/people-plan-citations.json` holds 6 adversarial
+    personas;
+  - environment variables `SAMPLE_CLAIMS`, `SAMPLE_PEOPLE` and
+    `SAMPLE_OUT`;
+  - two runs (20.4¢ + 11.3¢) in `docs/comment-tool/samples/plan-citations*`:
+    0 blocks, 0 repairs, no verdicts, no invented citations.
+- **Docs:**
+  - volunteer guide: pairs, the two-volunteer review checklist, the
+    flags people may see;
+  - `claims.yaml` header;
+  - `deployment.md` launch gate note.
+
+## Earlier: Comment Assistant first build (2026-12-11)
+
+**That session:** built the **WCEC Comment Assistant** for PSE's
 2027 Draft ISP (Don's brief) through the 7-stage workflow, Stages 1–5.
 
 - People answer a short interview at `/comment`. The server asks
@@ -17,9 +84,9 @@
 
 ---
 
-## Shipped this session (WCEC Comment Assistant)
+### What that session shipped
 
-Branch `comment-tool`. Commit pending Don's approval (Stage 6).
+Branch `comment-tool`, commit `7e23c16`.
 
 - **Endpoints:** `/api/comment/draft`, `/revise`, `/event`, `/stats`.
   - These are the only on-demand routes; the rest of the site stays
@@ -86,8 +153,7 @@ Committed between June and December without a handoff refresh. See
   eyebrow, brand-dark title, ink body, and a brand-color "→" link.
   The home page references the new post via the component, placed
   between the `post-body <Content />` and the three CTA buttons.
-  Outcome status: pending. PSE's draft ISP is expected in December
-  2026.
+  Outcome status: pending. PSE's draft ISP is expected in December 2026.
 - **VS Code: add F5 debug config for Astro dev + Chrome**
   (`6f93ad5`). Five files under `.vscode/`: `launch.json`,
   `tasks.json`, `extensions.json`, `cleanup_servers.bat`,
@@ -114,11 +180,20 @@ Committed between June and December without a handoff refresh. See
 
 ## Quality gates
 
-- `astro check` reports 0 errors, 0 warnings, 0 hints. **111 Vitest
-  tests** pass, including D1 integration through `getPlatformProxy`.
-- `npm run build` succeeds. `/comment` is built static and kept out of
-  the sitemap.
-- **Stage 5 review:** two rounds, converged.
+- `npm run lint` is clean (Prettier, and `astro check` with 0 errors and
+  0 warnings). **228 Vitest tests** pass, including D1 integration
+  through `getPlatformProxy`.
+- **Plan citations, Stage 5 review:** six rounds, converged.
+  - Security and type checker approved in round 4; code critic and
+    architecture approved in round 6.
+  - The fixes were Don-approved. The sentence splitter now keeps
+    citations whole; the pronoun rule's undocumented exception is gone;
+    locator identifiers and page lists are read whole; affirmative
+    verdicts are caught; and the checker got faster (16k characters
+    in about 7 ms).
+  - Declined items and their reasons are in the plan's review log.
+- **Comment Assistant first build, Stage 5 review:** two rounds,
+  converged.
 - **Browser check still owed:** the fixed session restore and the
   email links have not been tried in a real browser yet. They are on
   the test matrix for the preview deploy.
@@ -167,9 +242,9 @@ Committed between June and December without a handoff refresh. See
 - Brand-themed Astro 5 static site: home (with the inline emissions
   chart, the dawn-sun header motif, and now a "what we're working
   on" HomeFeature callout above the CTAs), /who-we-are (chair photo
-  + CTA), /what-we-do (normalised partner-logo grid + CTA), /contact
-  (placeholder body), /news + paginated index + RSS, 404, sitemap,
-  Open Graph + Twitter meta with a real social card.
+  - CTA), /what-we-do (normalised partner-logo grid + CTA), /contact
+    (placeholder body), /news + paginated index + RSS, 404, sitemap,
+    Open Graph + Twitter meta with a real social card.
 - **15 real news posts** (Sep 2021 – Jun 2026), each linking to the
   source PDF in `public/news-assets/`. 13 of 15 carry an advocacy
   outcome (`win` / `setback` / `mixed` / `pending`); 7 currently
@@ -203,6 +278,9 @@ Committed between June and December without a handoff refresh. See
 ## Recent commits
 
 ```
+22c89f4  Comment Assistant: simplify the intro page
+cece092  Comment Assistant: starter claims and Cloudflare resources
+7e23c16  Comment Assistant: interview-based comment tool for PSE 2027 Draft ISP
 b99ac1b  News: update PSE ISP summary PDF with latest revision
 c763ead  News: replace PSE ISP one-page summary with new three-page version
 9f56b31  News: revise PSE 2027 ISP post with summary + detailed PDFs
@@ -214,39 +292,51 @@ f9e13a3  Trigger Cloudflare Pages redeploy after Git reconnection
 d4f3cf3  News: PSE 2027 ISP response, featured in home-page callout
 ```
 
-(The comment-assistant commit lands on top, on branch `comment-tool`.)
+(The plan-citations commit lands on top, on branch `comment-tool`.)
 
 ## Incoming session options
 
 ### Comment Assistant: next steps, in order
 
-1. **Cloudflare setup** (`docs/comment-tool/deployment.md`). Steps 1–3
-   were done on 2026-12-14: D1 databases with tables and preview caps,
-   the Turnstile widget and site key, and all secrets for production
-   and preview. Still to do, both by Don:
-   - turn on Cloudflare Access for previews. This must happen **before**
-     the commit with the real D1 ids is pushed, because Pages builds the
-     branch preview automatically;
-   - set an Anthropic spend limit.
-2. **Deploy a preview** of the `comment-tool` branch.
+1. **Cloudflare setup** (`docs/comment-tool/deployment.md`). Steps 1–4
+   were done on 2026-12-14: D1 databases, Turnstile, secrets, and
+   preview Access, which Don verified with a working preview draft.
+   Still to do, by Don:
+   - set an Anthropic spend limit in the Console;
+   - add testers to the Access policy.
+2. **Prompt-quality decisions for Don**, from the plan-citation samples:
+   - the "explain technical terms" rule makes the model write its own
+     definitions (e.g. what demand response is), which aren't from the
+     claim bank. Option: volunteers write a plain definition into each
+     plan claim instead;
+   - twice the model wrote its own request instead of the person's or a
+     claim's `suggested_ask` (rule 7);
+   - one standard letter used two pairs instead of one. Claim counts
+     aren't enforced in the output.
+3. **Deploy a preview** of the `comment-tool` branch.
    - Run `docs/comment-tool/email-client-test-matrix.md` on real phones
      and desktops, including reload or app-switch survival.
    - Send the preview link to Don and volunteers.
-3. **Claim bank.** The 20 PLACEHOLDERs have been replaced by 14 draft
+4. **Claim bank.** The 20 PLACEHOLDERs have been replaced by 14 draft
    starter claims from Washington statutes (CETA, RCW 70A.45.020,
-   RCW 80.86.020). Check each against its cited RCW page, then set
-   `status: verified`. Add ISP-specific and technical claims (with
-   `isp_ref`) once the draft ISP is published. Rerun `npm run samples`
-   against them.
-4. **Launch:**
+   RCW 80.86.020). These are all law claims.
+   - Check each against its cited RCW page, then set
+     `status: verified`.
+   - Once the draft ISP is published, add **plan claims** (with an
+     `isp_ref` that includes a page, and `pairs_with` naming a law
+     claim). Keep at most 3 paired plan claims per theme, and have two
+     volunteers sign off on each pair (volunteer guide checklist).
+   - The launch gate needs a verified pair for **every** theme.
+   - Re-run `npm run samples` against them, without `SAMPLE_CLAIMS`.
+5. **Launch:**
    - set `settings.launched = true` (the Turnstile site key is already
      set);
    - add a WAF rate rule;
    - merge to `main`.
    - The comment deadline is set to 2027-01-18, so confirm it against
      PSE's notice.
-5. Deferred review items are in `comment-tool.md` → Review log →
-   Stage 5.
+6. Deferred review items are in `comment-tool.md` → Review log →
+   Stage 5, and `plan-citations.md` → Review log → Stage 5.
 
 ### Watchpoints (date-bound)
 
@@ -278,7 +368,7 @@ d4f3cf3  News: PSE 2027 ISP response, featured in home-page callout
   kebab-case slug; frontmatter `title`, `pubDate`, `description`,
   optional `tags`; body of intro paragraph + 5–7 bullet main points
   with source attributions + `<a target="_blank"
-  rel="noopener">Read the full document (PDF)</a>` link to a PDF in
+rel="noopener">Read the full document (PDF)</a>` link to a PDF in
   `public/news-assets/`; optional `outcome:` block.
 - **Swap the home-page `<HomeFeature>`** when the spotlight item
   changes — one element in `src/pages/index.astro`, five props.
@@ -286,10 +376,10 @@ d4f3cf3  News: PSE 2027 ISP response, featured in home-page callout
 ### Post-launch hardening / ops
 
 - **Watch GSC / Bing reports.** No action needed soon — both set up
-  and the sitemap was accepted. Worth opening GSC's *Performance*
-  and *Indexing > Pages* views after a week or two; same with Bing's
-  *Search Performance* and *Site Explorer*. If anything important is
-  excluded, GSC's *URL Inspection* tool will say why.
+  and the sitemap was accepted. Worth opening GSC's _Performance_
+  and _Indexing > Pages_ views after a week or two; same with Bing's
+  _Search Performance_ and _Site Explorer_. If anything important is
+  excluded, GSC's _URL Inspection_ tool will say why.
 - **Optional DKIM upgrade to 2048-bit.** Zoho default is 1024-bit;
   mail-tester accepts it but a stronger key is best practice.
   Regenerate in Zoho Mail Admin → Domains → DKIM and update the

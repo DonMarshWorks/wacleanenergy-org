@@ -14,7 +14,7 @@ import {
   ndjsonStream,
 } from "../../../lib/comment/http";
 import { validateInterview } from "../../../lib/comment/interview";
-import { runDraft } from "../../../lib/comment/pipeline";
+import { runDraft, StandardsBlocked } from "../../../lib/comment/pipeline";
 import {
   allClaims,
   caps,
@@ -81,7 +81,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!r.ok) return r.response;
   const { guard, db, control } = r;
 
-  const claims = selectClaims(
+  const selection = selectClaims(
     usableClaims(
       await allClaims(),
       guard.claimMode,
@@ -90,6 +90,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
     interview.themes,
     mode,
   );
+  const claims = selection.claims;
+  const anchored = Object.values(selection.anchorsByTheme).filter(
+    (ids) => ids.length,
+  ).length;
   if (claims.length === 0) {
     log(ROUTE, "not_open", "no usable claims");
     return errorResponse(503, "not_open", MESSAGES.not_open);
@@ -146,6 +150,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
           {
             interview,
             claims,
+            anchorsByTheme: selection.anchorsByTheme,
             preview: guard.claimMode === "preview",
             settings: pipelineSettingsFrom(settings),
             prompts,
@@ -167,14 +172,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
           ...interview.themes.map((theme) => ({ event: "draft", theme })),
         );
         if (interview.deep) counters.push({ event: "draft_deep" });
-        if (out.shortened) counters.push({ event: "shorten" });
+        if (out.calls.some((c) => c.label === "repair"))
+          counters.push({ event: "repair" });
         if (out.flags.length) {
           counters.push(
             { event: "drafts_with_flags" },
             { event: "flags_total", n: out.flags.length },
           );
         }
-        log(ROUTE, "ok", `flags=${out.flags.length} words=${out.words}`);
+        log(
+          ROUTE,
+          "ok",
+          `flags=${out.flags.length} words=${out.words} anchors=${anchored}/${interview.themes.length}`,
+        );
         const result: DraftResult = {
           draftId,
           letterText: out.letterText,
@@ -188,8 +198,22 @@ export const POST: APIRoute = async ({ request, locals }) => {
         };
         return { type: "result" as const, ...result };
       } catch (e) {
-        log(ROUTE, "failed", errorCategory(e));
-        return failureLine(e, MESSAGES.generation);
+        log(
+          ROUTE,
+          "failed",
+          `${errorCategory(e)} anchors=${anchored}/${interview.themes.length}`,
+        );
+        if (e instanceof StandardsBlocked) {
+          // No letter, no draft id, no token row. The attempt still
+          // counts against the hourly limit and the reservations stand.
+          counters.push(
+            { event: "blocked" },
+            ...interview.themes.map((theme) => ({ event: "blocked", theme })),
+          );
+          if (e.calls.some((c) => c.label === "repair"))
+            counters.push({ event: "repair" });
+        }
+        return failureLine(e, MESSAGES.generation, "standards");
       } finally {
         if (centsReserved)
           counters.push({ event: "cents_reserved", n: centsReserved });

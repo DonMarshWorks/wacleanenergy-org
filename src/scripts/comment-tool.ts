@@ -5,6 +5,7 @@
 // email app or webmail.
 
 import { emailLinks, type EmailLink } from "../lib/comment/email";
+import { flagView } from "../lib/comment/flag-messages";
 import {
   toggleDisclosure,
   wordCount,
@@ -491,10 +492,17 @@ function init(root: HTMLElement) {
     const list = $("#flag-list");
     list.replaceChildren(
       ...state.flags.map((f) => {
+        const v = flagView(f);
         const li = document.createElement("li");
         const strong = document.createElement("strong");
-        strong.textContent = f.figure;
-        li.append(strong, document.createTextNode(` — “${f.context}”`));
+        strong.textContent = v.label;
+        li.append(strong, document.createTextNode(` — ${v.note}`));
+        if (v.context) {
+          const q = document.createElement("span");
+          q.className = "block text-ink/80";
+          q.textContent = `“${v.context}”`;
+          li.append(q);
+        }
         return li;
       }),
     );
@@ -628,6 +636,7 @@ function init(root: HTMLElement) {
       "busy",
       "incomplete",
       "revision_used",
+      "revision_failed",
     ].includes(err.code);
     save();
     renderReview();

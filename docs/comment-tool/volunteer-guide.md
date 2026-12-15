@@ -7,7 +7,7 @@ site rebuilds itself.
 ## What you're editing
 
 The assistant writes letters **only** from WCEC's fact sheet, the
-*claim bank*: [`src/comment-tool/claims.yaml`](../../src/comment-tool/claims.yaml).
+_claim bank_: [`src/comment-tool/claims.yaml`](../../src/comment-tool/claims.yaml).
 Each entry is one fact, with its source and one request a letter can
 make. The AI may reword a fact slightly to fit a letter, but it must
 keep the meaning, the qualifiers, and every number exactly as written.
@@ -32,26 +32,62 @@ preview site.
 4. If the build fails, open its log: it lists each problem in plain
    words, for example
    `Claim "gas-plant-cost": the claim text contains "$1.2 billion", which must also be listed in numbers.`
-5. Try the preview site with a few made-up people (see *Checking your
-   work*), then merge.
+5. Try the preview site with a few made-up people (see _Checking your
+   work_), then merge.
 
 ## The fields
 
 ```yaml
-- id: gas-peaker-cost                  # unique, lowercase-with-hyphens; never reuse an old id
-  themes: [cost, gas-buildout]         # 1+ topic ids from settings.ts (list below)
-  audience: general                    # general | technical (technical = deep comments only)
+- id: gas-peaker-cost # unique, lowercase-with-hyphens; never reuse an old id
+  themes: [cost, gas-buildout] # 1+ topic ids from settings.ts (list below)
+  audience: general # general | technical (technical = deep comments only)
   claim: "PSE's draft plan adds 250 MW of new gas peakers at an estimated cost of $1.2 billion."
   source: "PSE 2027 Draft ISP, Chapter 9"
-  source_url: "https://…"              # required once verified
-  numbers: ["250 MW", "$1.2 billion"]  # every figure in `claim`, copied exactly
+  source_url: "https://…" # required once verified
+  numbers: ["250 MW", "$1.2 billion"] # every figure in `claim`, copied exactly
   suggested_ask: "Remove the new gas peakers from the preferred portfolio."
-  legal_hook: "RCW 80.86.020"          # optional
-  confidence: high                     # high | medium
-  status: draft                        # draft | verified
+  legal_hook: "RCW 80.86.020" # optional
+  confidence: high # high | medium
+  status: draft # draft | verified
   last_reviewed: 2027-01-05
-  isp_ref: "Draft ISP, Ch. 9, p. 212"  # optional; required for verified technical claims
+  isp_ref: "Draft ISP, Ch. 9, p. 212" # optional; required for verified technical claims
+  pairs_with: isp-lowest-reasonable-cost # optional; plan claims only, names one law claim
 ```
+
+### Plan claims, law claims and pairs
+
+Every letter, standard or deep, cites one specific part of the draft
+plan next to the law that applies to it. That comes from two kinds of
+claim:
+
+- A **plan claim** has an `isp_ref`. It says, neutrally, what the draft
+  plan says or does: "PSE's draft plan adds 250 MW of new gas
+  peakers…". It never says whether that is legal.
+- A **law claim** has a `legal_hook` and no `isp_ref`. It says what a
+  statute or rule says: "RCW 19.405.040 requires…".
+
+A plan claim can name **one** law claim in `pairs_with`. The letter then
+states both as two separate facts: the plan fact with its page in
+parentheses, then the law naming its statute. **The plan claim's
+`suggested_ask` is the only place the two are linked**, and it is
+written as a request ("Please show how the new gas plants fit with the
+2030 standard"), never as a finding ("remedy its failure to comply").
+
+Keep **at most 3 paired plan claims per topic**; the build warns if you
+add more, because only the first few by id are sent with each letter.
+
+**Review checklist for each pair.** Two volunteers check, and both sign
+off, before either claim is `verified`:
+
+1. Does this law actually apply to this part of the plan?
+2. Is the law claim current and accurate, checked against
+   app.leg.wa.gov?
+3. Is the plan claim worded neutrally, and does the page in `isp_ref`
+   say it?
+4. Does the `suggested_ask` avoid presupposing a violation?
+
+Unpaired plan claims are fine too, for example a stand-alone cost
+figure. They add depth but don't count as a topic's pair.
 
 Topic ids (from [`settings.ts`](../../src/comment-tool/settings.ts)):
 `cost`, `climate-ceta`, `resilience`, `gas-buildout`, `nuclear-smr`,
@@ -59,15 +95,20 @@ Topic ids (from [`settings.ts`](../../src/comment-tool/settings.ts)):
 
 ### Rules the build enforces
 
-| Rule | Why |
-|---|---|
-| Every figure in `claim` is listed in `numbers`, and every `numbers` entry appears in `claim` exactly as written. | The fact checker uses `numbers` to approve figures in letters. |
-| A claim containing `PLACEHOLDER` must be `status: draft`. | Placeholders can never go live. |
-| `confidence: medium` claims contain a hedge word (may, might, could, likely, about, approximately, estimated, up to, projected…). | Uncertain facts must read as uncertain. |
-| `status: verified` needs a `source_url`. | Every argument in a letter is traceable. |
-| Verified `technical` claims need an `isp_ref`. | Deep letters cite pages; the AI must never invent one. |
-| Ids are unique and lowercase-with-hyphens; topics exist. | |
-| Lengths: claim ≤ 700 characters, suggested_ask ≤ 300, source ≤ 200, isp_ref ≤ 80. | Keeps costs bounded. |
+| Rule                                                                                                                                                                                                                                               | Why                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Every figure in `claim` is listed in `numbers`, and every `numbers` entry appears in `claim` exactly as written.                                                                                                                                   | The fact checker uses `numbers` to approve figures in letters.                                                  |
+| A claim containing `PLACEHOLDER` must be `status: draft`.                                                                                                                                                                                          | Placeholders can never go live.                                                                                 |
+| `confidence: medium` claims contain a hedge word (may, might, could, likely, about, approximately, estimated, up to, projected…).                                                                                                                  | Uncertain facts must read as uncertain.                                                                         |
+| `status: verified` needs a `source_url`.                                                                                                                                                                                                           | Every argument in a letter is traceable.                                                                        |
+| Verified `technical` claims need an `isp_ref`.                                                                                                                                                                                                     | Deep letters cite pages; the AI must never invent one.                                                          |
+| Ids are unique and lowercase-with-hyphens (≤ 60 characters); topics exist.                                                                                                                                                                         |                                                                                                                 |
+| Lengths: claim ≤ 700 characters, suggested_ask ≤ 300, source ≤ 200, isp_ref ≤ 80.                                                                                                                                                                  | Keeps costs bounded.                                                                                            |
+| `pairs_with` names another claim in the file, only plan claims have it, and it names a `general` law claim.                                                                                                                                        | Every pair is a plan fact plus a law fact.                                                                      |
+| A `verified` plan claim pairs only with a `verified` law claim.                                                                                                                                                                                    | Nothing unchecked goes live through a pair.                                                                     |
+| Every `isp_ref` starts with `Draft ISP` and has a page, chapter, section, table, figure or appendix the checker can read; a paired plan claim's `isp_ref` includes a page. Every law claim's `legal_hook` has a statute cite (`RCW …` or `WAC …`). | The letter checker matches citations against these.                                                             |
+| No `claim` or `suggested_ask` reads as a verdict on whether PSE or its plan follows the law ("the plan violates…", "PSE does not comply…", "is consistent with CETA").                                                                             | Using a claim faithfully must never get a letter blocked. Reword neutrally.                                     |
+| **Once `launched: true`:** every topic has a verified, general plan claim paired with a verified law claim.                                                                                                                                        | Every letter can cite the plan, whatever topics the person picks. The build names any topic that's missing one. |
 
 ### Writing good claims
 
@@ -105,13 +146,46 @@ Each must match:
 - WCEC's settings (docket, deadline, the plan's name), or, for page and
   chapter numbers, the `isp_ref` of a claim used.
 
-Anything else is shown to the person as *"We couldn't match this figure
-to our fact sheet. Please check it or remove it."*
+Anything else is shown to the person as _"We couldn't match this figure
+to our fact sheet. Please check it or remove it."_
+
+### Plan citations, pairs and legal wording
+
+The page also checks the letter's wording:
+
+- **Plan citations.** Every reference to a page, chapter, section,
+  table, figure or appendix of the plan must match the `isp_ref` of a
+  claim that was sent. A shorter form is fine if it keeps the page
+  (`p. 112` for `Draft ISP, Ch. 5, Sec. 2, p. 112`).
+- **Pairs.** A cited plan claim that has `pairs_with` needs its law's
+  statute in the letter. Standard letters must cite one paired plan
+  claim; deep letters, one for each topic that has one.
+- **Legal verdicts.** Wording that says or implies whether PSE or its
+  plan follows the law, either way, is not allowed.
+
+If a new draft fails one of these, the assistant makes one repair
+attempt. If it still fails, the person sees _"We couldn't write a draft
+that meets our standards this time…"_ and can try again. A revision
+that fails keeps their current letter. Sentences the person typed into
+the letter themselves are shown as flags but never block.
+
+Flags the person may see:
+
+| Flag     | Shown as                                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| figure   | "We couldn't match this figure to our fact sheet…"                                                                        |
+| citation | "This looks like a reference to the plan that isn't in our fact sheet…"                                                   |
+| pairing  | "A plan item and the law that applies to it usually appear together. If you removed one on purpose, you can ignore this." |
+| legal    | "This is legal wording. The assistant doesn't judge whether PSE follows the law…"                                         |
 
 Known limits:
 
-- Spelled-out numbers ("twelve") aren't checked. The AI is told to use
-  digits.
+- Spelled-out numbers ("twelve", "page forty") aren't checked, nor a
+  page number with no word like "page" or "p." before it. The AI is
+  told to use digits and to cite only `isp_ref`s.
+- The legal check catches defined patterns of wording. It can't promise
+  that no legal conclusion slips through; neutral claims, the AI's
+  rules and the person's own review are the other safeguards.
 - A figure the person typed themselves is accepted anywhere in their
   letter, because it's their own testimony, even if they typed a wrong
   "fact" about the plan. The AI is told not to repeat such numbers.
@@ -122,11 +196,11 @@ Known limits:
 
 All in [`src/comment-tool/`](../../src/comment-tool/):
 
-| File | What it controls |
-|---|---|
-| `settings.ts` | Docket, recipients, subject, deadline text, the "CC WCEC" address, hearing/webinar events on the thank-you page, the nine topics, limits and spending caps. |
-| `system-prompt.md` | The rules the AI follows when writing. Change with care and re-run the samples. |
-| `revise-prompt.md` | Extra rules for the one revision. |
+| File               | What it controls                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `settings.ts`      | Docket, recipients, subject, deadline text, the "CC WCEC" address, hearing/webinar events on the thank-you page, the nine topics, limits and spending caps. |
+| `system-prompt.md` | The rules the AI follows when writing. Change with care and re-run the samples.                                                                             |
+| `revise-prompt.md` | Extra rules for the one revision.                                                                                                                           |
 
 The page text (explainer, privacy notice) is in
 [`src/pages/comment.astro`](../../src/pages/comment.astro).
@@ -148,7 +222,8 @@ A developer can also run all 21 sample people at once with
 ## Launch checklist
 
 1. All placeholder claims removed or replaced; real claims `verified`
-   and second-checked; every topic has claims.
+   and second-checked; every topic has claims, including a verified
+   paired plan claim (the build enforces this once `launched: true`).
 2. `settings.ts`: docket confirmed, deadline confirmed, `wcecCcAddress`
    and `events` filled in if wanted, Turnstile `siteKey` replaced.
 3. Samples re-run against the real claims and read by a second person.

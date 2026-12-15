@@ -23,7 +23,13 @@
 #   confidence     high | medium (medium claims must use hedged wording: may, about, estimated...)
 #   status         draft | verified (only verified claims go live)
 #   last_reviewed  date someone last checked it, YYYY-MM-DD
-#   isp_ref        optional; required for verified technical claims (e.g. "Draft ISP, Ch. 5, p. 112")
+#   isp_ref        optional; required for verified technical claims (e.g. "Draft ISP, Ch. 5, p. 112").
+#                  Must start with "Draft ISP". A claim with an isp_ref is a plan claim.
+#   pairs_with     optional, plan claims only: the id of ONE general law claim (a claim
+#                  with a legal_hook and no isp_ref). Letters state the plan fact with its
+#                  page, then the law. The pair's isp_ref must include a page. Keep at most
+#                  3 paired plan claims per theme. See the guide's "Plan claims, law
+#                  claims and pairs" for the two-volunteer review checklist.
 
 # ---------------------------------------------------------------- climate-ceta
 - id: ceta-coal-free-2025

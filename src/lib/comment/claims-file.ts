@@ -3,12 +3,23 @@
 // content collection loader, the tests and the sample harness.
 
 import { parse } from "yaml";
-import { bankProblems, claimSchema } from "./claims";
+import {
+  bankProblems,
+  bankWarnings,
+  claimSchema,
+  type BankOptions,
+} from "./claims";
 import type { Claim } from "./types";
+
+export interface ParseOptions extends BankOptions {
+  /** Advice that doesn't fail the build (default: console.warn). */
+  onWarning?: (message: string) => void;
+}
 
 export function parseClaimsYaml(
   text: string,
   themeIds: readonly string[],
+  opts: ParseOptions = {},
 ): Claim[] {
   const raw: unknown = parse(text);
   if (!Array.isArray(raw)) {
@@ -31,9 +42,11 @@ export function parseClaimsYaml(
       }
     }
   });
-  problems.push(...bankProblems(claims, themeIds));
+  problems.push(...bankProblems(claims, themeIds, { launched: opts.launched }));
   if (problems.length) {
     throw new Error(`claims.yaml has problems:\n- ${problems.join("\n- ")}`);
   }
+  const warn = opts.onWarning ?? ((m: string) => console.warn(m));
+  for (const w of bankWarnings(claims, themeIds)) warn(`claims.yaml: ${w}`);
   return claims;
 }

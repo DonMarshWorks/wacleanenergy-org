@@ -11,7 +11,7 @@ import { checkEnvironment, type GuardResult } from "./guards";
 import { readControl, type Control } from "./store";
 import { errorResponse, MESSAGES } from "./http";
 import { GenerationError } from "./generate";
-import { BudgetRefused, type Prompts } from "./pipeline";
+import { BudgetRefused, StandardsBlocked, type Prompts } from "./pipeline";
 import type { Claim } from "./types";
 
 export const prompts: Prompts = { system: systemPrompt, revise: revisePrompt };
@@ -82,11 +82,24 @@ export function caps(control: Control): { day: number; campaign: number } {
   };
 }
 
-/** Maps a pipeline failure to the NDJSON error line the browser shows. */
+/**
+ * Maps a pipeline failure to the NDJSON error line the browser shows.
+ * `blockedCode`: what a StandardsBlocked letter reports on this route
+ * (drafts "standards", revisions "revision_failed").
+ */
 export function failureLine(
   e: unknown,
   failedMessage: string,
+  blockedCode: "standards" | "revision_failed",
 ): { type: "error"; status: number; code: string; message: string } {
+  if (e instanceof StandardsBlocked) {
+    return {
+      type: "error",
+      status: 422,
+      code: blockedCode,
+      message: MESSAGES[blockedCode],
+    };
+  }
   if (e instanceof BudgetRefused) {
     return {
       type: "error",
@@ -129,6 +142,8 @@ export function failureLine(
 export function errorCategory(e: unknown): string {
   if (e instanceof BudgetRefused) return "budget";
   if (e instanceof GenerationError) return e.kind;
+  // Flag kinds only, never letter text.
+  if (e instanceof StandardsBlocked) return `blocked:${e.kinds.join(",")}`;
   return "internal";
 }
 

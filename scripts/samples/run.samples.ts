@@ -1,10 +1,16 @@
 // Sample-person harness (brief §8). Runs every persona in people.json
-// through the production pipeline (same prompt, model call, shorten pass,
-// figure check and composition) with the real Anthropic API, in preview
+// through the production pipeline (same prompt, model call, checks,
+// repair pass and composition) with the real Anthropic API, in preview
 // claim mode, and writes docs/comment-tool/samples/.
 //
 //   npm run samples                      # effort "low" (production setting)
 //   SAMPLE_EFFORT=medium npm run samples # comparison run → samples/effort-medium/
+//
+// Plan-citation runs (docs/plans/plan-citations.md §11):
+//   SAMPLE_CLAIMS=scripts/samples/fixture-plan-claims.yaml  appended to the bank
+//   SAMPLE_PEOPLE=a.json,b.json                             persona files
+//   SAMPLE_OUT=docs/comment-tool/samples/plan-citations     output folder
+//   SAMPLE_ONLY=id1,id2                                     a subset
 //
 // Needs ANTHROPIC_API_KEY in the environment or in .dev.vars. Costs about
 // $0.25–0.50 per run. Not part of `npm test`.
@@ -16,9 +22,17 @@ import { settings } from "../../src/comment-tool/settings";
 import { parseClaimsYaml } from "../../src/lib/comment/claims-file";
 import { selectClaims, usableClaims } from "../../src/lib/comment/claims";
 import { pipelineSettingsFrom } from "../../src/lib/comment/config";
-import { createClient, type StreamingClient } from "../../src/lib/comment/generate";
+import {
+  createClient,
+  type StreamingClient,
+} from "../../src/lib/comment/generate";
 import { validateInterview } from "../../src/lib/comment/interview";
-import { runDraft, runRevision, type PipelineOutput } from "../../src/lib/comment/pipeline";
+import {
+  runDraft,
+  runRevision,
+  StandardsBlocked,
+  type PipelineOutput,
+} from "../../src/lib/comment/pipeline";
 import { actualCents } from "../../src/lib/comment/budget";
 
 interface Person {
@@ -39,7 +53,10 @@ function apiKey(): string {
 }
 
 /** Wraps the client to override effort for comparison runs. */
-function withEffort(client: StreamingClient, effort: string | undefined): StreamingClient {
+function withEffort(
+  client: StreamingClient,
+  effort: string | undefined,
+): StreamingClient {
   if (!effort) return client;
   return {
     messages: {
@@ -58,7 +75,29 @@ const prompts = {
   revise: readFileSync("src/comment-tool/revise-prompt.md", "utf8"),
 };
 
-function md(out: PipelineOutput, kind: "Draft" | "Revision", seconds: number): string {
+const flagList = (out: PipelineOutput) =>
+  out.flags.length
+    ? out.flags
+        .map((f) => `${f.kind}${f.blocking ? "!" : ""} \`${f.figure}\``)
+        .join(", ")
+    : "none";
+
+const centsOf = (calls: PipelineOutput["calls"]) =>
+  calls.reduce(
+    (s, c) => s + (c.usage ? actualCents(c.usage, settings.budget.pricing) : 0),
+    0,
+  );
+
+function blockedMd(e: StandardsBlocked, kind: "Draft" | "Revision"): string {
+  const calls = e.calls.map((c) => c.label).join(", ");
+  return `## ${kind}: BLOCKED\n\n- Blocking kinds: ${e.kinds.join(", ")}\n- Calls: ${calls}\n`;
+}
+
+function md(
+  out: PipelineOutput,
+  kind: "Draft" | "Revision",
+  seconds: number,
+): string {
   const usage = out.calls
     .map(
       (c) =>
@@ -69,9 +108,9 @@ function md(out: PipelineOutput, kind: "Draft" | "Revision", seconds: number): s
   return [
     `## ${kind}`,
     "",
-    `- Words (body): ${out.words} / ${out.maxWords}${out.overLimit ? " — OVER LIMIT" : ""}${out.shortened ? " (shortened once)" : ""}`,
+    `- Words (body): ${out.words} / ${out.maxWords}${out.overLimit ? " — OVER LIMIT" : ""}${out.repaired ? " (repaired once)" : ""}`,
     `- Claims used: ${out.claimIdsUsed.join(", ")}`,
-    `- Flags: ${out.flags.length ? out.flags.map((f) => `\`${f.figure}\``).join(", ") : "none"}`,
+    `- Flags: ${flagList(out)}`,
     `- Calls: ${usage}`,
     `- Time: ${seconds.toFixed(1)} s`,
     "",
@@ -86,13 +125,30 @@ test(
   "sample people",
   async () => {
     const effort = process.env.SAMPLE_EFFORT;
-    const outDir = effort ? `docs/comment-tool/samples/effort-${effort}` : "docs/comment-tool/samples";
+    const outDir =
+      process.env.SAMPLE_OUT ??
+      (effort
+        ? `docs/comment-tool/samples/effort-${effort}`
+        : "docs/comment-tool/samples");
     mkdirSync(outDir, { recursive: true });
 
-    const people = JSON.parse(readFileSync("scripts/samples/people.json", "utf8")) as Person[];
+    const peopleFiles = (
+      process.env.SAMPLE_PEOPLE ?? "scripts/samples/people.json"
+    ).split(",");
+    const people = peopleFiles.flatMap(
+      (f) => JSON.parse(readFileSync(f.trim(), "utf8")) as Person[],
+    );
     const only = process.env.SAMPLE_ONLY?.split(",");
+    // The fixture is appended to the real bank text, so its pairs_with can
+    // name real law claims and every build rule still runs.
+    const fixture = process.env.SAMPLE_CLAIMS;
+    const bankText =
+      readFileSync("src/comment-tool/claims.yaml", "utf8") +
+      (fixture ? `\n${readFileSync(fixture, "utf8")}` : "");
     const claims = usableClaims(
-      parseClaimsYaml(readFileSync("src/comment-tool/claims.yaml", "utf8"), themeIds),
+      parseClaimsYaml(bankText, themeIds, {
+        onWarning: (w) => console.warn(w),
+      }),
       "preview",
       false,
     );
@@ -101,18 +157,32 @@ test(
     const deps = { client, reserve: async () => true };
     const rows: string[] = [];
     let totalCents = 0;
+    let drafts = 0;
+    let repaired = 0;
+    let blocked = 0;
 
     for (const p of people) {
       if (only && !only.includes(p.id)) continue;
-      const v = validateInterview(p.interview, themeIds, settings.limits.maxThemes);
+      const v = validateInterview(
+        p.interview,
+        themeIds,
+        settings.limits.maxThemes,
+      );
       if (!v.ok) throw new Error(`${p.id}: ${JSON.stringify(v.errors)}`);
       const iv = v.value;
       const mode = iv.deep ? "deep" : "standard";
-      const selected = selectClaims(claims, iv.themes, mode);
+      const selection = selectClaims(claims, iv.themes, mode);
+      const anchors = Object.entries(selection.anchorsByTheme)
+        .map(([t, ids]) => `${t}: ${ids.join(", ") || "none"}`)
+        .join("; ");
       const sections: string[] = [
         `# ${p.label}`,
         "",
         `Persona \`${p.id}\` · mode **${mode}** · effort **${effort ?? "low"}** · themes ${iv.themes.join(", ")}`,
+        "",
+        `Claims sent (${selection.claims.length}): ${selection.claims.map((c) => c.id).join(", ")}`,
+        "",
+        `Anchors: ${anchors}`,
         "",
         "## Interview (fictional person)",
         "",
@@ -122,43 +192,65 @@ test(
         "",
       ];
       let row = `| [${p.id}](${p.id}.md) | ${mode} |`;
+      drafts++;
       try {
         let t0 = Date.now();
-        const draft = await runDraft(deps, {
-          interview: iv,
-          claims: selected,
-          preview: true,
-          settings: ps,
-          prompts,
-        });
-        sections.push(md(draft, "Draft", (Date.now() - t0) / 1000));
-        const cents = draft.calls.reduce(
-          (s, c) => s + (c.usage ? actualCents(c.usage, settings.budget.pricing) : 0),
-          0,
-        );
-        totalCents += cents;
-        row += ` ${draft.words} | ${draft.claimIdsUsed.length} | ${draft.flags.map((f) => `\`${f.figure}\``).join(" ") || "—"} |`;
-        if (p.revision) {
-          sections.push(`Revision instruction: “${p.revision.instruction}”`, "");
-          t0 = Date.now();
-          const rev = await runRevision(deps, {
+        let draft: PipelineOutput;
+        try {
+          draft = await runDraft(deps, {
             interview: iv,
-            claims: selected,
+            claims: selection.claims,
+            anchorsByTheme: selection.anchorsByTheme,
             preview: true,
             settings: ps,
             prompts,
-            mode,
-            originalText: draft.letterText,
-            currentText: draft.letterText,
-            instruction: p.revision.instruction,
-            includeDisclosure: true,
           });
-          sections.push(md(rev, "Revision", (Date.now() - t0) / 1000));
-          totalCents += rev.calls.reduce(
-            (s, c) => s + (c.usage ? actualCents(c.usage, settings.budget.pricing) : 0),
-            0,
+        } catch (e) {
+          if (!(e instanceof StandardsBlocked)) throw e;
+          blocked++;
+          if (e.calls.some((c) => c.label === "repair")) repaired++;
+          const cents = centsOf(e.calls);
+          totalCents += cents;
+          sections.push(blockedMd(e, "Draft"));
+          row += ` — | — | BLOCKED (${e.kinds.join(", ")}) | — | ${cents.toFixed(2)}¢ |`;
+          writeFileSync(`${outDir}/${p.id}.md`, sections.join("\n"));
+          rows.push(row);
+          console.log(row);
+          continue;
+        }
+        if (draft.repaired) repaired++;
+        sections.push(md(draft, "Draft", (Date.now() - t0) / 1000));
+        const cents = centsOf(draft.calls);
+        totalCents += cents;
+        row += ` ${draft.words}${draft.repaired ? " (repaired)" : ""} | ${draft.claimIdsUsed.length} | ${flagList(draft)} |`;
+        if (p.revision) {
+          sections.push(
+            `Revision instruction: “${p.revision.instruction}”`,
+            "",
           );
-          row += " revised |";
+          t0 = Date.now();
+          try {
+            const rev = await runRevision(deps, {
+              interview: iv,
+              claims: selection.claims,
+              preview: true,
+              settings: ps,
+              prompts,
+              mode,
+              originalText: draft.letterText,
+              currentText: draft.letterText,
+              instruction: p.revision.instruction,
+              includeDisclosure: true,
+            });
+            sections.push(md(rev, "Revision", (Date.now() - t0) / 1000));
+            totalCents += centsOf(rev.calls);
+            row += " revised |";
+          } catch (e) {
+            if (!(e instanceof StandardsBlocked)) throw e;
+            totalCents += centsOf(e.calls);
+            sections.push(blockedMd(e, "Revision"));
+            row += ` revision BLOCKED (${e.kinds.join(", ")}) |`;
+          }
         } else {
           row += " |";
         }
@@ -177,7 +269,7 @@ test(
       [
         `# Sample people — effort ${effort ?? "low"}`,
         "",
-        `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC with placeholder claims (preview mode), model ${settings.budget.pricing.model}.`,
+        `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC in preview mode, model ${settings.budget.pricing.model}${fixture ? `, with the TEST ONLY fictional plan claims in \`${fixture}\` (invented page numbers and figures)` : ""}.`,
         "All people are fictional. Review each letter against the brief's checklist:",
         "no invented facts or personal details, flags work, letters sound like the person",
         "and differ because the people differ, and length limits hold.",
@@ -185,6 +277,8 @@ test(
         "| Persona | Mode | Words | Claims | Flags | Revision | Draft cost |",
         "|---|---|---|---|---|---|---|",
         ...rows,
+        "",
+        `Drafts: ${drafts}. Repair pass ran: ${repaired}. Blocked: ${blocked}.`,
         "",
         `Total actual cost: ${totalCents.toFixed(1)}¢`,
         "",

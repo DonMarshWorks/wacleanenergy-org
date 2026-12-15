@@ -39,6 +39,7 @@ const claims = defineCollection({
       parseClaimsYaml(
         text,
         commentSettings.themes.map((t) => t.id),
+        { launched: commentSettings.launched },
       ) as unknown as Record<string, unknown>[],
   }),
   schema: claimSchema,

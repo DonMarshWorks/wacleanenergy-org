@@ -1,0 +1,85 @@
+# TEST ONLY — fictional plan claims for the sample harness. NOT FROM THE
+# DRAFT ISP: page numbers, figures and wording are invented so the
+# pipeline can be exercised before volunteers write real plan claims.
+# Appended to src/comment-tool/claims.yaml only when SAMPLE_CLAIMS points
+# here (npm run samples). The site never reads this file; a test checks
+# that src/content.config.ts references nothing under scripts/.
+# Each pairs with a real (draft) law claim from claims.yaml.
+
+- id: test-gas-peakers
+  themes: [gas-buildout, climate-ceta]
+  audience: general
+  claim: "PSE's draft plan adds new gas-fired peaking plants totaling 1,000 MW by 2031."
+  source: "TEST ONLY: fictional sample claim, not from the Draft ISP"
+  numbers: ["1,000 MW", "2031"]
+  suggested_ask: "Please show how the new gas plants fit with the state's 2030 greenhouse gas neutral standard, compared with storage and demand response."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+  isp_ref: "Draft ISP, Ch. 5, p. 112"
+  pairs_with: ceta-ghg-neutral-2030
+
+- id: test-gas-cost
+  themes: [cost, gas-buildout]
+  audience: general
+  claim: "PSE's draft plan estimates the new gas plants would cost customers about $1.2 billion."
+  source: "TEST ONLY: fictional sample claim, not from the Draft ISP"
+  numbers: ["$1.2 billion"]
+  suggested_ask: "Please publish the cost comparison between the gas plants and clean alternatives, with the assumptions."
+  confidence: medium
+  status: draft
+  last_reviewed: 2026-12-14
+  isp_ref: "Draft ISP, Ch. 7, Table 7-2, p. 188"
+  pairs_with: isp-lowest-reasonable-cost
+
+- id: test-demand-response
+  themes: [clean-alternatives, cost]
+  audience: general
+  claim: "PSE's draft plan includes 300 MW of demand response by 2035."
+  source: "TEST ONLY: fictional sample claim, not from the Draft ISP"
+  numbers: ["300 MW", "2035"]
+  suggested_ask: "Please test a portfolio with more demand response and efficiency before adding new generation."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+  isp_ref: "Draft ISP, Ch. 6, p. 141"
+  pairs_with: isp-efficiency-demand-response
+
+- id: test-coal-exit
+  themes: [climate-ceta]
+  audience: general
+  claim: "PSE's draft plan lists no coal-fired power in its electricity supply after 2025."
+  source: "TEST ONLY: fictional sample claim, not from the Draft ISP"
+  numbers: ["2025"]
+  suggested_ask: "Please show, contract by contract, how coal-fired power has been removed from PSE's supply."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+  isp_ref: "Draft ISP, App. H, p. 12"
+  pairs_with: ceta-coal-free-2025
+
+- id: test-data-center-load
+  themes: [load-growth]
+  audience: general
+  claim: "PSE's draft plan forecasts that data centers add 800 MW of peak demand by 2035."
+  source: "TEST ONLY: fictional sample claim, not from the Draft ISP"
+  numbers: ["800 MW", "2035"]
+  suggested_ask: "Please show the data center forecast with a range of scenarios, and who would pay for the new capacity."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+  isp_ref: "Draft ISP, Ch. 3, Sec. 3.4, p. 57"
+  pairs_with: isp-20-year-demand-forecasts
+
+- id: test-low-income-heat-pumps
+  themes: [equity]
+  audience: general
+  claim: "PSE's draft plan funds heat pumps for 2,000 income-qualified homes."
+  source: "TEST ONLY: fictional sample claim, not from the Draft ISP"
+  numbers: ["2,000"]
+  suggested_ask: "Please expand the heat pump program for income-qualified homes and report on who it reaches."
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-14
+  isp_ref: "Draft ISP, Ch. 8, p. 203"
+  pairs_with: isp-low-income-electrification

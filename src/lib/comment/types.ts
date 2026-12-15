@@ -19,6 +19,8 @@ export interface Claim {
   status: "draft" | "verified";
   last_reviewed: string;
   isp_ref?: string;
+  /** Plan claims only: the one law claim this plan item is paired with. */
+  pairs_with?: string;
 }
 
 export const CUSTOMER_TYPES = [
@@ -58,10 +60,21 @@ export interface Interview {
   deep: boolean;
 }
 
-/** A figure in a letter we couldn't match to the claims or the person's answers. */
+export type FlagKind = "figure" | "citation" | "pairing" | "legal";
+
+/**
+ * Something in a letter for the person to check. `figure` flags are numbers
+ * we couldn't match; the others come from plan-check.ts. `blocking` is set
+ * only by the checker that made the flag; nothing downstream reclassifies it.
+ */
 export interface Flag {
+  kind: FlagKind;
+  blocking: boolean;
+  /** The matched text (a number, a citation, a phrase, or a short label). */
   figure: string;
   context: string;
+  /** Deep drafts' per-theme pairing flag: the theme id with no plan item. */
+  theme?: string;
 }
 
 /** What the browser shows in "Facts used in your letter". */
