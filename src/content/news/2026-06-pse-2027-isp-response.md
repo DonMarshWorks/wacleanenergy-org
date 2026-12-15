@@ -15,7 +15,8 @@ tags:
   - natural-gas
 outcome:
   status: pending # win | setback | mixed | pending
-  text: "PSE's draft ISP is expected in December 2026. We will update when it is published."
+  text: "PSE published its Draft 2027 ISP Summary on December 14, 2026. Read our response: PSE's draft energy plan: more gas, higher bills, same old thinking."
+  date: 2026-12-14
   # date: 2025-01-01 # optional — set if the result's date is known
 ---
 
