@@ -90,7 +90,9 @@ on it. Since then, PSE has added Cross Cascades and North Plains
 Connector to every candidate, allowed geothermal, nuclear and
 long-duration storage from 2035, and cut the geothermal capital cost
 by 38 percent. None of these changes was applied to a storage-led
-portfolio. In June, WCEC submitted a <a
+portfolio.
+
+In June, WCEC submitted a <a
 href="/news-assets/2026-06-pse-2027-isp-portfolio.pdf" target="_blank"
 rel="noopener">28-page analysis of a portfolio</a> built on PSE's own
 assumptions, including PSE's unit costs and constrained transmission.
