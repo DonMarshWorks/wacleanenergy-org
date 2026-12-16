@@ -558,6 +558,131 @@ portfolio if each slips five years.
 
 ---
 
+## M. What RPAG members asked for in 2026 and what the Draft Summary does with it — **Major (org-only)**
+
+Source: the nine 2026 RPAG feedback reports (Jan. 27, Feb. 26, Mar. 26,
+May 28, Jun. 23, Jul. 28, Aug. 25, Sep. 23, Oct. 27), the matching
+meeting summaries, and the Aug. 25, Sep. 23 and Nov. 18 decks, all at
+`irp.cdn-website.com/dc0dca78/files/uploaded/2026_MMDD_FeedbackReport_FINAL.pdf`
+(Oct. 27 is `..._FINAL1.pdf`). The Nov. 18 feedback report is not yet
+posted and the Dec. 18 meeting is after the Draft. Checked against the
+Draft Summary text (Dec. 14, 2026) by search; the full ISP may add
+material in April.
+
+### M1. Commitments PSE made in writing that the Draft Summary does not keep
+
+| PSE's commitment (feedback report) | What the Draft Summary contains |
+|---|---|
+| "Middle-ground" tests between Reference A and B would be run as sensitivities and results shared (Jul. 28, in response to RNW, UTC staff and WCEC asking for a Reference C) | No sensitivity results. One pointer (p. 20) to the "Emerging Tech + no flex-fuel peakers" run in the Aug. 25 materials. |
+| A storage modeling table and supporting documentation for storage would be in the Draft Summary (Sep. 23) | No table. Storage appears only as MW additions and a 170 of 1,100 MW winter credit (p. 116). No ELCC curve, no duration, no cycling. |
+| Combined gas-and-electric cost results would be in the Draft Summary, "sooner if possible" (Sep. 23) | NPVs are electric-plus-gas-system totals on one slide (p. 38) with CP3 carrying non-PSE costs; no combined bill or combined rate view; electric and gas rate forecasts are on separate slides (p. 172-173). |
+| The CETA incremental-cost calculation would be shown (Sep. 23) | "Incremental cost" appears only as cost of emission reduction (p. 160-162). No CETA 2% incremental-cost test result. |
+| Deepest-need program targets: proportional vs. a higher share would be proposed in the Draft (Sep. 23) | No targets. Low-income storage 13 MW in every portfolio (p. 144); "Deepest Need Survey" is listed only as an outreach source (p. 91). |
+| An "other environmental" metric with annual values (Oct. 27) | NOx is reported for 2050 only (p. 165). No annual series, no PM2.5, no water. |
+| Non-wires-alternative success-rate sensitivity at 20/30/40% (Jun. 23) | Not mentioned. |
+| V2G and ID/WY zone sensitivities (Aug.-Sep.) | Not mentioned; "V2G" does not appear. |
+| Multiple planning horizons would be shown (Sep. 23) | One horizon, 2026-2050, NPV only. |
+| Emissions graph split electric and gas (May 28) | Kept. Combined p. 39 plus an electric-only chart. |
+
+### M2. PSE's own sensitivity results that the candidate portfolios ignore
+
+Aug. 25 deck (slides 23-30), NPV with social cost of GHG:
+
+| Run | NPV |
+|---|---|
+| Reference (B) | $59.5B ($55.0B revenue requirement) |
+| No emerging tech, 4-hr batteries only (≈ Reference A) | $104.0B |
+| No emerging tech + unlimited batteries + LDES | $94.7B; LDES displaced 33,650 MW of 4-hr batteries |
+| Emerging tech, no flex-fuel peakers | $92.5B |
+| Add 500 MW LDES | $61.8B |
+| Limited peakers | $60.2B |
+| Lower geothermal cost | $57.4B (−$2.1B) |
+| Lower geothermal + 500 MW LDES | $58.6B |
+
+Sep. 23 deck (slides 53-61), transmission:
+
+| Run | NPV |
+|---|---|
+| New reference with BPA segmented rate | $63.4B |
+| Cross Cascades 500 kV | $59.8B |
+| North Plains Connector + Cross Cascades | $59.6B |
+| North Plains Connector alone | $62.5B |
+
+PSE's own takeaway (Sep. 23 slide 54): with Cross Cascades access,
+"nuclear and geothermal drop to zero and are replaced by storage and
+wind"; "transmission access is the primary driver." The Draft candidates
+then assume Cross Cascades **and** North Plains Connector **and** BPA
+GERP 1 as fixed inputs (p. 112, 152) yet still build 300-600 MW nuclear
+and 200-300 MW geothermal (p. 44). The lower geothermal cost may
+explain the geothermal; nothing in the Summary explains why nuclear
+returns once transmission is assumed. The Summary does not address the
+September finding at all.
+
+One result from the table was carried forward: the candidates use the
+lower geothermal cost (p. 20, 112). One was not: LDES cut the
+storage-led case by $9.3B and no LDES-first run was built. Nov. 18 slide notes that the candidates were "modeled
+independent... fresh start" and that a "Benchmark" cost-effectiveness
+sensitivity drove customer programs down ($55.7B), which is the one
+sensitivity result that did reach the Draft.
+
+### M3. Requests declined, or "will consider" and then dropped
+
+- **Resource cost-curve sensitivity** (UTC staff Jan. 27; WCEC again
+  Aug. 25): declined. No cost sensitivity other than geothermal.
+- **Limited-transmission and extreme-weather sensitivities** (Jan.-Mar.,
+  several members): "will consider." Not run or not reported. Reliability
+  is a single planning reserve margin (p. 116-118); no stress case is
+  shown.
+- **Low-hydro and higher CCA allowance price** cases: not run.
+- **Third clean reference case / Reference C** (RNW, UTC staff, WCEC,
+  Jun.-Jul.): declined in favor of sensitivities; see M1 row 1.
+- **Intermediate demand scenario** between reference and Scenario 1:
+  declined. CP1 uses the reference forecast, CP2 and CP3 Scenario 1
+  (Nov. 18), so the cost gap between candidates mixes load with resource
+  choice (see F).
+- **Hybrid heat pump scenario** (NWGA): declined.
+- **Monetized health benefits** (BenMAP or COBRA, Oct. 27): PSE refused.
+  Health appears only as unpriced NOx in 2050.
+- **Host-customer benefits** in the cost test (UTC staff, citing
+  RCW 80.86.010(22)): staff said the cost-only view is biased. The
+  Draft's host-customer slide (p. 138) remains cost-only.
+- **2%-cost-threshold portfolio** (Wallace): declined citing Final
+  Order 08.
+- **Battery ELCC scenario from PowerGEM**: not run; "ELCC" does not
+  appear in the Summary.
+- **Peaker capital cost $2,500/kW sensitivity**: "will consider." Not
+  reported.
+- **RNW candidate portfolio (Exhibit A)**: peakers not limited, LDS still
+  excluded before 2035, so mostly not adopted.
+
+### M4. Process points raised in the reports
+
+- UTC staff (Jun. 30 memo in the Jul. 28 report): the 2026 work
+  deviated from the filed work plan and charter; PSE promised an updated
+  work plan by end of August.
+- WCEC was excluded from RPAG; its Jun. 19 memo was omitted from the
+  June report and only appeared in July's.
+- UTC staff (Oct. 27): the cost test is "largely unchanged" despite the
+  tools suggested since January. The Draft still calls it a "first
+  attempt" (p. 49, 51).
+- Public feedback themes slide (p. 90) lists "emerging technology" and
+  "diverse clean energy resource mix"; the technical-group asks above
+  are not reflected anywhere in the Draft.
+
+**Ask.** Publish every 2026 sensitivity result in the final ISP with
+the same NPV basis as the candidates. Explain why the candidates keep
+nuclear and geothermal after PSE's own transmission runs removed them.
+Deliver the storage table, the combined-bill view, the CETA
+incremental-cost test and the deepest-need targets PSE promised in
+September. Add a 2026 appendix of RPAG requests with PSE's disposition
+of each.
+
+Who can raise it: UTC staff and RNW, who made most of these requests on
+the record. Citizens should quote the Jul. 28 and Sep. 23 feedback
+reports directly.
+
+---
+
 ## Other facts confirmed in the visual pass (slides 32-177)
 
 - Gas peak day after demand-side resources, 2050: 903 (CP1), 932 (CP2),
