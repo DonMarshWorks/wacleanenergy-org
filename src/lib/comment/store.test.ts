@@ -25,7 +25,11 @@ let db: D1Database;
 let dispose: () => Promise<void>;
 
 async function migrate() {
+  // Normalize CRLF first: with `core.autocrlf=true` the checkout has \r\n,
+  // `.` does not match \r, so the comment strip below would miss every
+  // line and a ";" inside a comment would become an empty statement.
   const sql = readFileSync("migrations/0001_comment_tool.sql", "utf8")
+    .replace(/\r\n?/g, "\n")
     .split("\n")
     .map((l) => l.replace(/--.*$/, ""))
     .join("\n");
