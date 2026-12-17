@@ -550,10 +550,10 @@
 - id: isp-energy-burden-and-rate-path
   themes: [equity]
   audience: general
-  claim: "PSE's draft plan estimates that 19% of its customers are energy burdened and projects electric rates rising about 140% and gas rates rising about 300% above 2026 levels by 2050 in every candidate portfolio."
-  source: "PSE, Draft 2027 ISP Summary, slides 27 and 59"
+  claim: "PSE's draft plan estimates that 19% of its customers are energy burdened and projects electric rates rising about 140% and gas rates rising more than 300% above 2026 levels by 2050 in every candidate portfolio; those figures are in nominal dollars with inflation assumed at 2.5% a year, so after inflation the increase is roughly 30% for electricity and roughly 150% for gas."
+  source: "PSE, Draft 2027 ISP Summary, slides 27, 59, 172 and 173; May 28, 2026 RPAG feedback report (PSE confirms rate forecasts are nominal, inflation 2.5%)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
-  numbers: ["19%", "140%", "300%", "2026", "2050"]
+  numbers: ["19%", "140%", "300%", "2026", "2050", "2.5%", "30%", "150%"]
   suggested_ask: "Report energy burden by portfolio and customer class through 2050, and show which portfolio lowers it most for energy-burdened households."
   isp_ref: "Draft ISP Summary, p. 59"
   pairs_with: ceta-equitable-benefits
@@ -629,3 +629,45 @@
   confidence: medium
   status: draft
   last_reviewed: 2026-12-15
+
+- id: isp-nuclear-dropped-with-transmission
+  themes: [nuclear-smr, clean-alternatives]
+  audience: general
+  claim: "In September 2026 PSE reported to its advisory group that when the Cross Cascades transmission line is available, nuclear and geothermal drop to zero in its model and are replaced by storage and wind, with transmission access the primary driver; PSE's draft plan then assumes Cross Cascades in every candidate portfolio and still adds 300 MW to 600 MW of nuclear by 2050 without explaining the difference."
+  source: "PSE, Sept. 23, 2026 RPAG deck, slide 54; Draft 2027 ISP Summary, slides 44 and 112"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_0923_RPAG_Meeting_Final.pdf"
+  numbers: ["September 2026", "300 MW", "600 MW", "2050"]
+  suggested_ask: "Explain why the candidate portfolios keep a nuclear plant that PSE's own transmission analysis replaced with storage and wind, and show the portfolio cost with and without it."
+  isp_ref: "Draft ISP Summary, p. 44, 112"
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-16
+
+- id: isp-health-damage-not-priced
+  themes: [health]
+  audience: general
+  claim: "Utilities and Transportation Commission staff recommended in March 2026 that PSE put a dollar value on the health effects of air pollution from its plan using EPA's BenMAP and COBRA tools; in October 2026 PSE declined, calling them screening tools and saying its first integrated system plan is not an appropriate vehicle, and the draft plan reports nitrogen oxide emissions for 2050 only, with no dollar value."
+  source: "PSE, March 26 and Oct. 27, 2026 RPAG feedback reports; Draft 2027 ISP Summary, slide 165"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1027_FeedbackReport_FINAL1.pdf"
+  numbers: ["March 2026", "October 2026", "2050"]
+  suggested_ask: "Use EPA's BenMAP or COBRA tool to estimate the health cost of each candidate portfolio's air emissions over the full planning period, and include that cost in the portfolio comparison."
+  isp_ref: "Draft ISP Summary, p. 165"
+  pairs_with: ceta-health-cost-resilience-benefits
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-16
+
+- id: isp-cost-test-ignores-household-benefits
+  themes: [cost, clean-alternatives]
+  audience: general
+  claim: "PSE's draft plan evaluates the impact on host customers, the households that install heat pumps, efficiency measures or batteries, by cost alone; Utilities and Transportation Commission staff told PSE in March and October 2026 that leaving out the benefits those households receive biases the plan toward utility-built resources and does not fit the statutory definition of lowest reasonable cost, which counts long-term benefits as well as costs."
+  source: "PSE, Draft 2027 ISP Summary, slide 138; March 26 and Oct. 27, 2026 RPAG feedback reports (UTC staff)"
+  source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
+  numbers: ["2026"]
+  suggested_ask: "Count the bill savings, comfort, health and resilience benefits that households receive from efficiency, heat pumps and batteries in the cost test, as the lowest-reasonable-cost standard requires, and show how the portfolio ranking changes."
+  isp_ref: "Draft ISP Summary, p. 138"
+  legal_hook: "RCW 80.86.010"
+  pairs_with: isp-lowest-reasonable-cost
+  confidence: high
+  status: draft
+  last_reviewed: 2026-12-16
