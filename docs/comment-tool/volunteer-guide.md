@@ -219,6 +219,38 @@ A developer can also run all 21 sample people at once with
 `npm run samples` (costs about 25¢); results land in
 [`docs/comment-tool/samples/`](samples/index.md).
 
+## Verification triage
+
+The launch gate needs, for every theme, one verified plan claim paired
+with a verified law claim. These ten plan claims and their eight law
+partners cover all nine themes, so verify them first. Each plan claim
+names the Draft Summary slide to open; each law claim names the
+statute section to read at `app.leg.wa.gov/RCW/default.aspx?cite=...`.
+Two reviewers per claim; initial and date in `last_reviewed` and set
+`status: verified` only when both agree the text says what the claim
+says and nothing more.
+
+| #   | Plan claim                         | Open                                            | Law partner                            | Read                     |
+| --- | ---------------------------------- | ----------------------------------------------- | -------------------------------------- | ------------------------ |
+| 1   | `isp-peakers-largest-addition`     | slides 40, 44                                   | `ceta-100-percent-2045`                | RCW 19.405.050           |
+| 2   | `isp-emissions-vs-state-goal-line` | slide 39 chart                                  | `state-emission-limits`                | RCW 70A.45.020           |
+| 3   | `isp-gas-system-flat-rates-up`     | slides 103, 173                                 | `isp-gas-electrification`              | RCW 80.86.020(4)(h)      |
+| 4   | `isp-energy-burden-and-rate-path`  | slides 27, 59, 172, 173; May 28 feedback report | `ceta-equitable-benefits`              | RCW 19.405.040(8)        |
+| 5   | `isp-no-long-duration-storage`     | slides 43, 113                                  | `isp-lowest-reasonable-cost`           | RCW 80.86.020(4)(q)      |
+| 6   | `isp-emerging-tech-small-and-late` | slides 28, 40, 44                               | `isp-lowest-reasonable-cost`           | same                     |
+| 7   | `isp-health-not-assessed`          | slides 53, 164, 167                             | `ceta-health-cost-resilience-benefits` | RCW 19.405.040(8)        |
+| 8   | `isp-nothing-new-before-2031`      | slides 24, 35, 113                              | `isp-long-range-assessment`            | RCW 80.86.020(4)(c), (u) |
+| 9   | `isp-large-loads-not-quantified`   | slides 21, 64                                   | `isp-20-year-demand-forecasts`         | RCW 80.86.020(4)(b)      |
+| 10  | `isp-heat-pump-financing-terms`    | slides 71, 175                                  | `isp-gas-electrification`              | same as 3                |
+
+Themes covered: 1 gas-buildout; 2 climate-ceta; 3 cost and
+gas-buildout; 4 equity; 5 clean-alternatives and resilience; 6
+nuclear-smr and clean-alternatives; 7 health; 8 resilience and
+load-growth; 9 load-growth; 10 cost. The law claims are quick: each is
+a one-paragraph reading of the statute. Unverified claims are never
+sent in production, so the tool can launch on these alone and the
+other 30 can follow.
+
 ## Launch checklist
 
 1. All placeholder claims removed or replaced; real claims `verified`

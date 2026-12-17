@@ -1,8 +1,46 @@
 # Implementation Hand-off
 
-**Last updated:** 2026-12-14 (WCEC Comment Assistant, branch `comment-tool`)
+**Last updated:** 2026-12-17 (WCEC Comment Assistant, branch `comment-tool`)
 
-**Outgoing session (2026-12-14):**
+**Outgoing session (2026-12-15 to 2026-12-17):**
+
+- read PSE's **Draft 2027 ISP Summary** (Dec. 14) and all nine 2026
+  RPAG feedback reports; findings in
+  [`docs/comment-tool/isp-draft-summary-findings.md`](../comment-tool/isp-draft-summary-findings.md),
+  sections A-M (L: the storage-led reference case was never re-run;
+  M: what RPAG asked for versus what the Draft contains);
+- published two news posts from `main` (also committed on this
+  branch): the public critique
+  (`2026-12-pse-draft-isp-critique.md`, featured on the home page) and
+  the Dec. 16 letter to PSE and RPAG members
+  (`2026-12-rpag-input-ignored.md`);
+- claim bank: now **48 claims, all `draft`, none verified**. Added
+  `isp-storage-reference-case-not-rerun`,
+  `isp-nuclear-dropped-with-transmission`,
+  `isp-health-damage-not-priced`,
+  `isp-cost-test-ignores-household-benefits`; reworded
+  `isp-energy-burden-and-rate-path` to say the 140% / 300% rate paths
+  are nominal (2.5% inflation; roughly 30% / 150% real);
+- fixed the D1 store tests, which failed on CRLF checkouts (a `;`
+  inside a migration comment became an empty statement), and added
+  `.gitattributes` (`* text=auto eol=lf`). `npm run lint` and
+  `npm test` are now both clean on Windows.
+
+**Branch state.** `main` carries the news posts and the real D1 ids in
+`wrangler.jsonc` (commits `ae286f7`, `d952162`, `b813ae6`, `03027e3`);
+`comment-tool` has the same posts under different hashes, so the merge
+will see trivial same-content conflicts on those two files.
+
+**Incoming session: the critical path is claim verification.** See
+"Verification triage" in
+[`docs/comment-tool/volunteer-guide.md`](../comment-tool/volunteer-guide.md):
+ten plan claims and their law partners cover every theme the launch
+gate checks. Don is reviewing first and may add volunteers. After
+that: re-run samples against verified claims, email test matrix,
+Anthropic spend limit (deployment step 5), WAF rule, `launched: true`,
+merge and deploy. Comments are due to PSE **Jan. 18, 2027**.
+
+**Previous session (2026-12-14):**
 
 - finished the Cloudflare setup (steps 1–4, including preview Access);
 - committed the starter claims (`cece092`) and Don's simplified intro
@@ -182,7 +220,9 @@ Committed between June and December without a handoff refresh. See
 
 - `npm run lint` is clean (Prettier, and `astro check` with 0 errors and
   0 warnings). **228 Vitest tests** pass, including D1 integration
-  through `getPlatformProxy`.
+  through `getPlatformProxy`. Re-confirmed 2026-12-17 after the
+  line-ending fix; before it, a CRLF checkout failed all 12 store tests
+  and Prettier flagged 45 files for line endings alone.
 - **Plan citations, Stage 5 review:** six rounds, converged.
   - Security and type checker approved in round 4; code critic and
     architecture approved in round 6.

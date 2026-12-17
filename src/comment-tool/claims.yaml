@@ -74,7 +74,7 @@
 - id: ceta-100-percent-2045
   themes: [climate-ceta, gas-buildout]
   audience: general
-  claim: "Washington's Clean Energy Transformation Act requires utilities to supply 100% of the electricity they sell to Washington customers from renewable or non-emitting sources by 2045."
+  claim: "Washington's Clean Energy Transformation Act requires electric utilities to supply 100% of the electricity they sell to Washington customers from renewable or non-emitting sources by 2045."
   source: "RCW 19.405.050, Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.050"
   numbers: ["100%", "2045"]
@@ -114,7 +114,7 @@
 - id: ceta-equitable-benefits
   themes: [equity]
   audience: general
-  claim: "Washington law requires utilities to ensure that all customers benefit from the transition to clean energy, including through the equitable distribution of energy and nonenergy benefits and the reduction of burdens to vulnerable populations and highly impacted communities."
+  claim: "Washington law requires electric utilities to ensure that all customers benefit from the transition to clean energy, including through the equitable distribution of energy and nonenergy benefits and the reduction of burdens to vulnerable populations and highly impacted communities."
   source: "RCW 19.405.040(8), Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: []
@@ -127,7 +127,7 @@
 - id: ceta-health-cost-resilience-benefits
   themes: [health, cost, resilience]
   audience: general
-  claim: "Washington's Clean Energy Transformation Act requires utilities to ensure customers benefit from the clean energy transition through long-term and short-term public health and environmental benefits, the reduction of costs and risks, and energy security and resiliency."
+  claim: "Washington's Clean Energy Transformation Act requires electric utilities to ensure customers benefit from the clean energy transition through long-term and short-term public health and environmental benefits, the reduction of costs and risks, and energy security and resiliency."
   source: "RCW 19.405.040(8), Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: []
@@ -167,8 +167,8 @@
 - id: isp-gas-electrification
   themes: [gas-buildout, clean-alternatives]
   audience: general
-  claim: "Washington law requires PSE's integrated system plan to achieve all cost-effective electrification of end uses now served by natural gas, found by assessing alternatives to planned gas infrastructure such as nonpipeline alternatives, rebates and incentives, and geographically targeted electrification."
-  source: "RCW 80.86.020(4)(h)"
+  claim: "Washington law requires PSE's integrated system plan to achieve all cost-effective electrification of end uses now served by natural gas, found by assessing alternatives to known and planned gas infrastructure projects such as nonpipeline alternatives, rebates and incentives, and geographically targeted electrification."
+  source: "RCW 80.86.020(4)(h), published without the I-2066 amendment since Climate Solutions v. State, 596 P.3d 1064 (Wash. 2026) struck the initiative (reviser's note, 2026-12-17)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
   suggested_ask: "Before approving new or expanded gas infrastructure, show that cost-effective electrification and nonpipeline alternatives were fully assessed."
@@ -208,7 +208,7 @@
 - id: isp-long-range-assessment
   themes: [resilience, gas-buildout, climate-ceta]
   audience: general
-  claim: "Washington law requires the integrated system plan to integrate demand forecasts, resource evaluations, and resource adequacy requirements into a long-range assessment that meets the clean electricity standards at the lowest reasonable cost and risk while maintaining the safety, reliable operation, and balancing of the energy system, and to include scenarios that achieve emissions reductions for both gas and electric operations."
+  claim: "Washington law requires the integrated system plan to integrate demand forecasts, resource evaluations, and resource adequacy requirements into a long-range assessment describing the resource mix that will meet current and projected needs, including implementing the clean electricity standards, at the lowest reasonable cost and risk while maintaining the safety, reliable operation, and balancing of the energy system, and to include scenarios that achieve emissions reductions for both gas and electric operations equal to at least their proportional share of the reductions the state's greenhouse gas limits require."
   source: "RCW 80.86.020(4)(c) and (u)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
@@ -230,7 +230,7 @@
 - id: isp-peakers-largest-addition
   themes: [gas-buildout]
   audience: general
-  claim: "PSE's draft plan adds 5,077 MW to 5,695 MW of new gas-fired flex-fuel peaker plants by 2050, the largest single resource addition in every candidate portfolio, with 2,131 MW to 2,358 MW of them built by 2037."
+  claim: "PSE's draft plan adds 5,077 MW to 5,695 MW of new gas-fired flex-fuel peaker plants by 2050, the largest single resource added by 2050 in every candidate portfolio, with 2,131 MW to 2,358 MW of them built by 2037."
   source: "PSE, Draft 2027 ISP Summary, slides 40 and 44"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["5,077 MW", "5,695 MW", "2050", "2,131 MW", "2,358 MW", "2037"]
@@ -298,7 +298,7 @@
 - id: isp-emissions-vs-state-goal-line
   themes: [climate-ceta]
   audience: general
-  claim: "PSE's draft plan charts PSE's share of Washington's statewide emissions goal falling to about 0.8 million metric tons in 2050, while its three candidate portfolios end 2050 at about 5.6, 5.7 and 4.5 million metric tons and run above that goal line from about 2033 onward."
+  claim: "PSE's draft plan charts PSE's share of Washington's statewide emissions goal falling to about 0.8 million metric tons in 2050, a value read from the chart line rather than printed, while its three candidate portfolios end 2050 at about 5.6, 5.7 and 4.5 million metric tons and run above that goal line from about 2033 onward."
   source: "PSE, Draft 2027 ISP Summary, slide 39 (chart)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["0.8 million metric tons", "2050", "5.6", "5.7", "4.5 million metric tons", "2033"]
@@ -341,8 +341,8 @@
 - id: isp-gas-system-flat-rates-up
   themes: [gas-buildout, cost]
   audience: general
-  claim: "PSE's draft plan holds gas customer counts, miles of main and number of services constant through 2050 in two of its three candidate portfolios, and projects gas rates rising 339% to 376% above 2026 levels by 2050 under its planning assumptions."
-  source: "PSE, Draft 2027 ISP Summary, slides 103 and 173"
+  claim: "PSE's draft plan holds gas customer counts flat and miles of main and number of services constant through 2050 in two of its three candidate portfolios, and projects gas rates rising 339% to 376% above 2026 levels by 2050 under planning assumptions that PSE labels illustrative, based on carbon allowance ceiling prices, and not its expected rate impacts."
+  source: "PSE, Draft 2027 ISP Summary, slides 103, 105 and 173 (slide 105 note: CP1 and CP2 share the same forecast, inflation and flat customer counts)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2050", "339%", "376%", "2026"]
   suggested_ask: "Model gas rates and bills for the customers who remain on gas under realistic rates of customer departure, not a flat customer count, and show who those customers are likely to be."
@@ -382,10 +382,10 @@
 - id: isp-heat-pump-financing-terms
   themes: [cost]
   audience: general
-  claim: "PSE's draft plan compares home heating costs by amortizing a $24,215 cold-climate heat pump and a $16,954 gas furnace plus air conditioner over 10 years at 10% interest, and on that basis concludes that heat pumps cost about 1.1 to 1.4 times as much as a gas furnace."
+  claim: "PSE's draft plan compares 2037 residential heating and cooling bills by amortizing a $24,215 cold-climate heat pump and a $16,954 gas furnace plus air conditioner over 10 years at 10% interest, and on that basis concludes that heat pumps cost about 1.1 to 1.4 times as much as a gas furnace with air conditioning, in a comparison PSE labels illustrative and not its expected bill impacts."
   source: "PSE, Draft 2027 ISP Summary, slides 71 and 175"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
-  numbers: ["$24,215", "$16,954", "10 years", "10%", "1.1", "1.4"]
+  numbers: ["2037","$24,215", "$16,954", "10 years", "10%", "1.1", "1.4"]
   suggested_ask: "Rerun the heating cost comparison with a 15-year or longer equipment life, a realistic interest rate, and PSE's own heat pump incentive included."
   isp_ref: "Draft ISP Summary, p. 175"
   pairs_with: isp-gas-electrification
@@ -437,10 +437,10 @@
 - id: isp-no-long-duration-storage
   themes: [clean-alternatives, resilience]
   audience: general
-  claim: "PSE's draft plan appears to model only short-duration and co-located batteries, holds standalone batteries at 200 MW in every candidate portfolio, and does not say whether long-duration or multi-day storage was offered to its model or at what cost."
+  claim: "PSE's draft plan says about 90% of its new utility-scale batteries are co-located with wind and solar, holds standalone batteries at 200 MW in every candidate portfolio, appears to model only short-duration storage, and does not say whether long-duration or multi-day storage was offered to its model or at what cost."
   source: "PSE, Draft 2027 ISP Summary, slides 43 and 113"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
-  numbers: ["200 MW"]
+  numbers: ["90%", "200 MW"]
   suggested_ask: "Offer 8-hour and 100-hour storage to the model at current vendor pricing and report how much the model selects in place of gas peakers."
   isp_ref: "Draft ISP Summary, p. 43"
   pairs_with: isp-lowest-reasonable-cost
@@ -465,7 +465,7 @@
   themes: [nuclear-smr, clean-alternatives]
   audience: general
   claim: "PSE's draft plan adds no nuclear or geothermal before 2037 and only 300 MW to 600 MW of nuclear and 200 MW to 300 MW of geothermal by 2050, even after lowering its geothermal cost assumption, and says emerging technologies are not at scale until after 2034."
-  source: "PSE, Draft 2027 ISP Summary, slides 28, 40 and 44"
+  source: "PSE, Draft 2027 ISP Summary, slides 28, 40, 44 and 112 (slide 112: lower cost geothermal offered in every candidate portfolio)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2037", "300 MW", "600 MW", "200 MW", "2050", "2034"]
   suggested_ask: "Explain what cost or availability limits keep geothermal to 200 MW to 300 MW after its cost assumption was lowered, and compare new nuclear and geothermal on cost, schedule risk and who bears overruns."
@@ -507,7 +507,7 @@
 - id: isp-nothing-new-before-2031
   themes: [resilience, load-growth]
   audience: general
-  claim: "PSE's draft plan assumes no new generation or transmission resources before 2031, citing a 5-year lead time from 2026, while showing a winter capacity deficit of 803 MW in 2031 in its least-cost portfolio."
+  claim: "PSE's draft plan assumes no new generic generation or transmission resources before 2031, citing a 5-year lead time from 2026, while showing a winter capacity deficit of 803 MW in 2031 in its least-cost portfolio."
   source: "PSE, Draft 2027 ISP Summary, slides 24, 35 and 113"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2031", "5-year", "2026", "803 MW"]
@@ -550,7 +550,7 @@
 - id: isp-energy-burden-and-rate-path
   themes: [equity]
   audience: general
-  claim: "PSE's draft plan estimates that 19% of its customers are energy burdened and projects electric rates rising about 140% and gas rates rising more than 300% above 2026 levels by 2050 in every candidate portfolio; those figures are in nominal dollars with inflation assumed at 2.5% a year, so after inflation the increase is roughly 30% for electricity and roughly 150% for gas."
+  claim: "PSE's draft plan estimates that 19% of its customers are energy burdened and projects electric rates rising about 140% and gas rates rising more than 300% above 2026 levels by 2050 in every candidate portfolio, figures PSE labels illustrative and not its expected rate impacts; they are in nominal dollars with inflation assumed at 2.5% a year, which by WCEC's arithmetic leaves an increase after inflation of roughly 30% for electricity and roughly 150% for gas."
   source: "PSE, Draft 2027 ISP Summary, slides 27, 59, 172 and 173; May 28, 2026 RPAG feedback report (PSE confirms rate forecasts are nominal, inflation 2.5%)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["19%", "140%", "300%", "2026", "2050", "2.5%", "30%", "150%"]
@@ -593,7 +593,7 @@
 - id: isp-health-not-assessed
   themes: [health]
   audience: general
-  claim: "PSE's draft plan treats health and safety in its cost test as a qualitative review of efficiency measures only, calls it not a comprehensive health outcome assessment, assumes health impacts are the same across candidate portfolios, and says its air emission estimates cannot be used to evaluate local air quality impacts."
+  claim: "PSE's draft plan treats health and safety in its cost test as a qualitative review of efficiency measures only, calls it not a comprehensive health outcome assessment, assumes health and safety impacts are equivalent across the electric candidate portfolios and says only that gas impacts may fall from the first portfolio to the third, and says its air emission estimates cannot be used to evaluate local air quality impacts."
   source: "PSE, Draft 2027 ISP Summary, slides 53, 164 and 167"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: []
