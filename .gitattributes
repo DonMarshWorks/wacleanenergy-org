@@ -1,0 +1,14 @@
+# Store and check out every text file with LF endings, whatever the local
+# core.autocrlf setting. Prettier defaults to LF, and the D1 test parses the
+# SQL migration line by line, so CRLF checkouts broke both.
+* text=auto eol=lf
+
+# Binaries: never touch line endings.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
