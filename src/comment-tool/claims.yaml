@@ -39,7 +39,7 @@
   source: "RCW 19.405.030, Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.030"
   numbers: ["2025"]
-  suggested_ask: "Confirm that no coal-fired power remains anywhere in the plan, including through contracts or market purchases."
+  suggested_ask: "State the date by which Colstrip units 3 and 4 leave PSE's resource mix entirely, since the plan's 2025 emissions baseline still includes them."
   legal_hook: "RCW 19.405.030"
   confidence: high
   status: draft
@@ -52,7 +52,7 @@
   source: "RCW 19.405.040, Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: ["2030"]
-  suggested_ask: "Show year by year how the preferred portfolio meets the greenhouse gas neutral standard without adding new gas-fired generation."
+  suggested_ask: "Meet the 2030 greenhouse gas neutral standard with clean resources rather than alternative compliance payments."
   legal_hook: "RCW 19.405.040"
   confidence: high
   status: draft
@@ -78,7 +78,7 @@
   source: "RCW 19.405.050, Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.050"
   numbers: ["100%", "2045"]
-  suggested_ask: "Explain how every new long-lived resource in the plan will comply with the requirement for fully clean electricity, so customers are not left paying for plants that cannot run."
+  suggested_ask: "Add no new long-lived gas plant that will need alternative compliance payments to keep operating after 2045."
   legal_hook: "RCW 19.405.050"
   confidence: high
   status: draft
@@ -91,7 +91,7 @@
   source: "RCW 19.405.060, Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.060"
   numbers: ["2030", "2045"]
-  suggested_ask: "Make sure the preferred portfolio keeps PSE on track to meet its interim clean energy targets on time."
+  suggested_ask: "Choose a preferred portfolio that meets the interim clean energy targets PSE has already filed, without new gas plants."
   legal_hook: "RCW 19.405.060"
   confidence: high
   status: draft
@@ -131,7 +131,7 @@
   source: "RCW 19.405.040(8), Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: []
-  suggested_ask: "Report the public health, cost, and resilience effects of each portfolio, not just its power supply cost."
+  suggested_ask: "Choose the portfolio with the best public health, cost and resilience outcomes for customers, not the one with the lowest power supply cost alone."
   legal_hook: "RCW 19.405.040"
   confidence: high
   status: draft
@@ -171,7 +171,7 @@
   source: "RCW 80.86.020(4)(h), published without the I-2066 amendment since Climate Solutions v. State, 596 P.3d 1064 (Wash. 2026) struck the initiative (reviser's note, 2026-12-17)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
-  suggested_ask: "Before approving new or expanded gas infrastructure, show that cost-effective electrification and nonpipeline alternatives were fully assessed."
+  suggested_ask: "Replace planned gas infrastructure spending with cost-effective electrification and nonpipeline alternatives wherever the assessment shows they cost less."
   legal_hook: "RCW 80.86.020"
   confidence: high
   status: draft
@@ -184,7 +184,7 @@
   source: "RCW 80.86.020(4)(e) and (g)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: ["10 percent"]
-  suggested_ask: "Show that the plan meets its efficiency and demand response targets before adding new generation."
+  suggested_ask: "Meet the two percent efficiency and 10 percent demand response targets before adding new gas generation."
   legal_hook: "RCW 80.86.020"
   confidence: high
   status: draft
@@ -197,7 +197,7 @@
   source: "RCW 80.86.020(4)(b)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: ["20 years"]
-  suggested_ask: "Publish the full range of demand forecasts, including data center growth, and show how the plan changes if high growth does not happen."
+  suggested_ask: "Plan resources against the full range of demand forecasts, including data center growth, so customers do not pay for plants built for load that never arrives."
   legal_hook: "RCW 80.86.020"
   confidence: high
   status: draft
@@ -212,7 +212,7 @@
   source: "RCW 80.86.020(4)(c) and (u)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
-  suggested_ask: "Publish the resource adequacy metrics and the gas and electric emissions scenarios behind the preferred portfolio, in enough detail for others to check them."
+  suggested_ask: "Select a preferred portfolio whose gas and electric emissions achieve PSE's proportional share of the reductions the state's limits require."
   legal_hook: "RCW 80.86.020"
   confidence: high
   status: draft
@@ -234,7 +234,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 40 and 44"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["5,077 MW", "5,695 MW", "2050", "2,131 MW", "2,358 MW", "2037"]
-  suggested_ask: "Show how each new gas peaker will serve customers after the 2045 clean electricity standard takes effect, and who pays if it cannot."
+  suggested_ask: "Cap new gas peakers in the preferred portfolio and meet the 2045 capacity need with storage, demand flexibility, geothermal and transmission that stay usable after the clean electricity standard takes effect."
   isp_ref: "Draft ISP Summary, p. 40"
   pairs_with: ceta-100-percent-2045
   confidence: high
@@ -248,7 +248,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 32 and 112"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: []
-  suggested_ask: "Model a fourth candidate portfolio that caps new gas peakers and relies on long-duration storage, geothermal, demand flexibility and regional transmission, and have an independent expert review it before the preferred portfolio is chosen."
+  suggested_ask: "Model a fourth candidate portfolio that caps new gas peakers and relies on long-duration storage, geothermal, demand flexibility and regional transmission, before the preferred portfolio is chosen."
   isp_ref: "Draft ISP Summary, p. 32"
   pairs_with: isp-long-range-assessment
   confidence: high
@@ -262,7 +262,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 44 and 165"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2045"]
-  suggested_ask: "Publish the biodiesel volume, supply source and price assumed for the peaker fleet after 2045, and the cost to customers if that fuel is not available."
+  suggested_ask: "Do not count new peakers as firm capacity after 2045 unless the plan shows the biodiesel supply, volume and price that would keep them running."
   isp_ref: "Draft ISP Summary, p. 165"
   confidence: high
   status: draft
@@ -275,7 +275,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 44"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2037", "2045"]
-  suggested_ask: "Show the rate impact in each year from 2037 to 2045 of recovering the cost of new peakers over 8 years instead of a normal plant life."
+  suggested_ask: "Compare new peakers against clean alternatives using a normal plant life, instead of a recovery period that charges customers for plants retired eight years after they are built."
   isp_ref: "Draft ISP Summary, p. 44"
   confidence: high
   status: draft
@@ -288,7 +288,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 44 footnote"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: []
-  suggested_ask: "Publish the full results of the no-peaker sensitivity alongside the three candidate portfolios so the public can compare them."
+  suggested_ask: "Adopt the Emerging Tech plus no flex-fuel peakers sensitivity as a fourth candidate portfolio, with its cost, reliability and emissions reported beside the other three."
   isp_ref: "Draft ISP Summary, p. 44"
   confidence: high
   status: draft
@@ -316,7 +316,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 39"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["1.6", "1.7 million metric tons", "2050", "2.6", "2.8 million metric tons", "2037"]
-  suggested_ask: "Explain the source of the 1.7 million metric tons of electric emissions in 2050, five years after the 100% clean electricity standard begins, and whether the plan relies on the cost cap or on alternative compliance."
+  suggested_ask: "Choose a portfolio whose electric emissions reach zero by 2045, when the 100% clean electricity standard takes effect, instead of 1.6 to 1.7 million metric tons in 2050."
   isp_ref: "Draft ISP Summary, p. 39"
   pairs_with: ceta-100-percent-2045
   confidence: high
@@ -400,7 +400,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 177 (chart)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2050", "$3,250", "$4,300"]
-  suggested_ask: "Report operating cost and equipment cost separately in the heating comparison so customers can see which one drives the result."
+  suggested_ask: "Finance the equipment in the heating comparison over a realistic life, so that the operating-cost advantage of heat pumps in 2050 is not hidden by a 10-year, 10% amortization."
   isp_ref: "Draft ISP Summary, p. 177"
   confidence: medium
   status: draft
@@ -413,7 +413,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 64 and 66"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["$1 billion", "2028", "2050", "$84 billion"]
-  suggested_ask: "Explain how a cost difference of about 1% over 22 years supports the finding that general electrification is not cost-effective, and show the result with health benefits and avoided gas infrastructure included."
+  suggested_ask: "Withdraw the finding that general electrification is not cost-effective, or re-test it with health benefits and avoided gas infrastructure included, since the cost difference is about 1% of the plan."
   isp_ref: "Draft ISP Summary, p. 66"
   pairs_with: isp-gas-electrification
   confidence: medium
@@ -427,7 +427,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 70 (chart)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2039", "2027", "2034", "2023"]
-  suggested_ask: "Show how much of the projected electric rate increase comes from the plan's own peaker and transmission choices, and how the break-even year changes under the no-peaker sensitivity."
+  suggested_ask: "Judge whether electrification is cost-effective using the break-even year under the no-peaker sensitivity, not the peaker-heavy reference rates."
   isp_ref: "Draft ISP Summary, p. 70"
   confidence: medium
   status: draft
@@ -455,7 +455,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 116 (chart)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["1,100 MW", "2037", "170 MW", "2,375 MW", "71 MW", "400 MW", "15 MW", "2,131 MW", "2,017 MW"]
-  suggested_ask: "Publish the capacity contribution method and the battery durations tested, and show the winter peak credit for 8-hour and 100-hour storage."
+  suggested_ask: "Credit 8-hour and 100-hour storage at their actual winter capacity values beside the peakers, instead of modeling only short-duration batteries."
   isp_ref: "Draft ISP Summary, p. 116"
   confidence: medium
   status: draft
@@ -468,7 +468,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 28, 40, 44 and 112 (slide 112: lower cost geothermal offered in every candidate portfolio)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2037", "300 MW", "600 MW", "200 MW", "2050", "2034"]
-  suggested_ask: "Explain what cost or availability limits keep geothermal to 200 MW to 300 MW after its cost assumption was lowered, and compare new nuclear and geothermal on cost, schedule risk and who bears overruns."
+  suggested_ask: "Replace the 300 MW to 600 MW of new nuclear with the geothermal, storage and wind that PSE's own transmission analysis selected in its place, before any nuclear commitment is made."
   isp_ref: "Draft ISP Summary, p. 44"
   pairs_with: isp-lowest-reasonable-cost
   confidence: high
@@ -539,7 +539,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 21 and 64"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["0.9%"]
-  suggested_ask: "Publish the large-load forecast in megawatts with its probability weighting, and state how the cost of serving data centers is kept off residential bills."
+  suggested_ask: "Adopt a large-load tariff that keeps the full cost of serving data centers off residential bills, with the large-load megawatts the plan assumes stated in the plan."
   isp_ref: "Draft ISP Summary, p. 21"
   pairs_with: isp-20-year-demand-forecasts
   confidence: high
@@ -554,7 +554,7 @@
   source: "PSE, Draft 2027 ISP Summary, slides 27, 59, 172 and 173; May 28, 2026 RPAG feedback report (PSE confirms rate forecasts are nominal, inflation 2.5%)"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["19%", "140%", "300%", "2026", "2050", "2.5%", "30%", "150%"]
-  suggested_ask: "Report energy burden by portfolio and customer class through 2050, and show which portfolio lowers it most for energy-burdened households."
+  suggested_ask: "Choose the portfolio that lowers bills the most for the 19% of customers already energy burdened, measured through 2050, rather than the one with the lowest supply cost."
   isp_ref: "Draft ISP Summary, p. 59"
   pairs_with: ceta-equitable-benefits
   confidence: high
@@ -611,7 +611,7 @@
   source: "PSE, Draft 2027 ISP Summary, slide 165"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_1214_ISP_Summary_Final.pdf"
   numbers: ["2050", "0.000108", "0.000136", "0.000153 million metric tons"]
-  suggested_ask: "Report nitrogen oxide and fine particulate emissions by likely plant location, and compare them with the air quality in the communities nearest those sites."
+  suggested_ask: "Count the health cost of peaker emissions in the communities where the plants would be sited when comparing portfolios, rather than reporting statewide tons alone."
   isp_ref: "Draft ISP Summary, p. 165"
   confidence: high
   status: draft
@@ -637,7 +637,7 @@
   source: "PSE, Sept. 23, 2026 RPAG deck, slide 54; Draft 2027 ISP Summary, slides 44 and 112"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_0923_RPAG_Meeting_Final.pdf"
   numbers: ["September 2026", "300 MW", "600 MW", "2050"]
-  suggested_ask: "Explain why the candidate portfolios keep a nuclear plant that PSE's own transmission analysis replaced with storage and wind, and show the portfolio cost with and without it."
+  suggested_ask: "Remove the nuclear plant from the candidate portfolios unless PSE can show why it survives under the transmission assumptions that eliminated it in September 2026."
   isp_ref: "Draft ISP Summary, p. 44, 112"
   confidence: high
   status: draft
