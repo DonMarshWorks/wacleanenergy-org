@@ -115,6 +115,18 @@ Access is free for small teams). Add the volunteers who test claims.
 Check by opening a preview URL in a private window: you should get a
 Cloudflare Access login.
 
+The project deploys by direct upload, so a branch preview exists only
+after you upload one. From the branch:
+
+```bash
+npm run build && npx wrangler pages deploy dist/ --project-name wacleanenergy-org --branch comment-tool
+```
+
+The output prints the alias, `https://comment-tool.wacleanenergy-org.pages.dev`.
+Chrome may block that hostname with a "Did you mean wacleanenergy.org?"
+page because it embeds the real domain; click the small **Ignore** link
+(the big button goes to the real site), or use Edge or Firefox.
+
 ## 4b. Claim verification page (`/verify`)
 
 The verification page and its `/api/verify/*` endpoints

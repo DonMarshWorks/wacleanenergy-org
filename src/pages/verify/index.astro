@@ -278,9 +278,25 @@ const card = "rounded border border-ink/20 bg-white p-5";
               <p class="mt-1 text-sm text-ink/70">
                 {partner.source}
                 {partner.isp_ref && ` · ${partner.isp_ref}`}
-                {partner.legal_hook && ` · ${partner.legal_hook}`} ·{" "}
+                {partner.legal_hook && ` · ${partner.legal_hook}`}
+              </p>
+              <p class="mt-2 text-sm">
+                {sourceLink(partner) && (
+                  <>
+                    <a
+                      class="underline"
+                      href={sourceLink(partner)}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Open its source
+                    </a>
+                    {" · "}
+                  </>
+                )}
                 <a class="underline" href={`/verify?claim=${partner.id}`}>
-                  review it
+                  Review this {isPlanClaim(current) ? "law" : "plan"} claim
+                  instead
                 </a>
               </p>
             </section>
