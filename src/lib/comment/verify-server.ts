@@ -27,7 +27,11 @@ import { sampleInput } from "./verify";
 export const VERIFY_HEADERS = {
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
+  // same-origin, not no-referrer: under no-referrer, browsers send
+  // "Origin: null" on form posts and fetch POSTs, so Astro's cross-site
+  // check and sameOrigin() reject the page's own submissions. Cross-site
+  // links (RCW, PDFs) still get no referrer.
+  "Referrer-Policy": "same-origin",
   "X-Robots-Tag": "noindex, nofollow",
 };
 
