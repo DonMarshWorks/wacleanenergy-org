@@ -1,8 +1,33 @@
 # Implementation Hand-off
 
-**Last updated:** 2026-12-17 (WCEC Comment Assistant, branch `comment-tool`)
+**Last updated:** 2026-12-17, evening (WCEC Comment Assistant, branch `comment-tool`)
 
-**Outgoing session (2026-12-15 to 2026-12-17):**
+**Outgoing session (2026-12-17, evening): claim verification UI.**
+
+- Rewrote 24 `suggested_ask` lines from information requests into
+  demands (`35d5480`).
+- Planned and built the **claim verification page** (`/verify`), plan
+  [`claim-verification-ui.md`](claim-verification-ui.md), four Stage 3
+  rounds to convergence. Volunteers verify one claim at a time behind
+  Cloudflare Access, see an example letter paragraph written by the
+  real pipeline, and record a verdict plus comments. The operator pulls
+  verdicts into `claims.yaml` with `npm run reviews:apply`, which also
+  stamps the new `review_hash`; the build refuses a verified claim
+  whose text changed since. New modules: `access.ts`, `claim-hash.ts`,
+  `sha256.ts`, `verify.ts`, `verify-server.ts`; migration `0002`;
+  endpoints `api/verify/{review,sample,export}`; page
+  `pages/verify/index.astro`; script `scripts/apply-reviews.ts`; `tsx`
+  devDependency.
+- Stage 5 done (two rounds; see the plan's Status). Quality gates at
+  hand-off: 293 tests, `npm run lint` clean, `astro build` clean.
+- **Not yet done for `/verify`:** deployment step 4b in
+  [`deployment.md`](../comment-tool/deployment.md) (apply migration
+  0002 to both D1 databases, read the Access AUD tag, set the four
+  `ACCESS_*` secrets, add volunteers), then the smoke test on the
+  `comment-tool` preview alias. First real use: Don reviews the ten
+  triage claims, exports, runs `npm run reviews:apply -- --min 1`.
+
+**Previous session (2026-12-15 to 2026-12-17):**
 
 - read PSE's **Draft 2027 ISP Summary** (Dec. 14) and all nine 2026
   RPAG feedback reports; findings in

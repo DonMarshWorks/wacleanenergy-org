@@ -1,9 +1,17 @@
 // D1 queries. Every guard is one atomic statement: D1 runs each database
 // single-threaded, so conditional updates are serialized. No interview
-// answers or letter text are ever written here.
+// answers or letter text from a real commenter are ever written here; the
+// claim_sample table holds example paragraphs written for an invented
+// person (migrations/0002_claim_review.sql).
 
 import type { D1Database } from "@cloudflare/workers-types";
-import { BROWSER_EVENTS, type BrowserEvent } from "./types";
+import {
+  BROWSER_EVENTS,
+  type BrowserEvent,
+  type ClaimReview,
+  type ClaimSample,
+  type Flag,
+} from "./types";
 
 export const DRAFT_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
 export const RATE_LIMIT_TTL_MS = 2 * 60 * 60 * 1000;
@@ -100,18 +108,22 @@ export async function rateKey(
   return (await hmacHex(secret, `${ip}|${hour}`)).slice(0, 32);
 }
 
+/** Rate-limit buckets: public model calls, and the two /verify endpoints. */
+export type RateBucket = "model" | "review" | "sample";
+
 /** Read-only check, so requests already over the limit cause no writes. */
 export async function rateLimitReached(
   db: D1Database,
   key: string,
   limit: number,
   now: number,
+  bucket: RateBucket = "model",
 ): Promise<boolean> {
   const row = await db
     .prepare(
-      "SELECT n FROM rate_limit WHERE bucket = 'model' AND key = ? AND expires_at > ?",
+      "SELECT n FROM rate_limit WHERE bucket = ? AND key = ? AND expires_at > ?",
     )
-    .bind(key, now)
+    .bind(bucket, key, now)
     .first<{ n: number }>();
   return (row?.n ?? 0) >= limit;
 }
@@ -122,13 +134,14 @@ export async function rateLimitTake(
   key: string,
   limit: number,
   now: number,
+  bucket: RateBucket = "model",
 ): Promise<boolean> {
   const r = await db
     .prepare(
-      `INSERT INTO rate_limit (bucket, key, n, expires_at) VALUES ('model', ?1, 1, ?2)
+      `INSERT INTO rate_limit (bucket, key, n, expires_at) VALUES (?4, ?1, 1, ?2)
        ON CONFLICT (bucket, key) DO UPDATE SET n = n + 1 WHERE n < ?3`,
     )
-    .bind(key, now + RATE_LIMIT_TTL_MS, limit)
+    .bind(key, now + RATE_LIMIT_TTL_MS, limit, bucket)
     .run();
   return r.meta.changes === 1;
 }
@@ -268,6 +281,87 @@ export async function readCounters(
   return results;
 }
 
+// ---------------------------------------------------------------- claim reviews
+
+/** Append one verdict (history is never updated in place). */
+export async function insertReview(
+  db: D1Database,
+  r: Omit<ClaimReview, "id">,
+): Promise<void> {
+  await db
+    .prepare(
+      "INSERT INTO claim_review (claim_id, claim_hash, reviewer, verdict, notes, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+    .bind(
+      r.claim_id,
+      r.claim_hash,
+      r.reviewer,
+      r.verdict,
+      r.notes,
+      r.created_at,
+    )
+    .run();
+}
+
+/** Every row, oldest first; optionally one claim's. */
+export async function readReviews(
+  db: D1Database,
+  claimId?: string,
+): Promise<ClaimReview[]> {
+  const stmt = claimId
+    ? db
+        .prepare(
+          "SELECT * FROM claim_review WHERE claim_id = ? ORDER BY created_at, id",
+        )
+        .bind(claimId)
+    : db.prepare("SELECT * FROM claim_review ORDER BY created_at, id");
+  const { results } = await stmt.all<ClaimReview>();
+  return results;
+}
+
+export async function readSample(
+  db: D1Database,
+  claimId: string,
+  fingerprint: string,
+): Promise<ClaimSample | null> {
+  const row = await db
+    .prepare(
+      "SELECT * FROM claim_sample WHERE claim_id = ? AND fingerprint = ?",
+    )
+    .bind(claimId, fingerprint)
+    .first<Omit<ClaimSample, "flags"> & { flags: string }>();
+  return row ? { ...row, flags: JSON.parse(row.flags) as Flag[] } : null;
+}
+
+export async function readSamples(db: D1Database): Promise<ClaimSample[]> {
+  const { results } = await db
+    .prepare("SELECT * FROM claim_sample ORDER BY claim_id, created_at")
+    .all<Omit<ClaimSample, "flags"> & { flags: string }>();
+  return results.map((r) => ({ ...r, flags: JSON.parse(r.flags) as Flag[] }));
+}
+
+/** First finished generation for a fingerprint wins; later ones are ignored. */
+export async function writeSample(
+  db: D1Database,
+  s: ClaimSample,
+): Promise<void> {
+  await db
+    .prepare(
+      "INSERT OR IGNORE INTO claim_sample (claim_id, fingerprint, body, flags, cents, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+    .bind(
+      s.claim_id,
+      s.fingerprint,
+      s.body,
+      JSON.stringify(s.flags),
+      s.cents,
+      s.created_at,
+    )
+    .run();
+}
+
+export const SAMPLE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
 // ---------------------------------------------------------------- cleanup
 
 export async function cleanupExpired(
@@ -277,5 +371,8 @@ export async function cleanupExpired(
   await db.batch([
     db.prepare("DELETE FROM rate_limit WHERE expires_at <= ?").bind(now),
     db.prepare("DELETE FROM draft_token WHERE expires_at <= ?").bind(now),
+    db
+      .prepare("DELETE FROM claim_sample WHERE created_at <= ?")
+      .bind(now - SAMPLE_TTL_MS),
   ]);
 }

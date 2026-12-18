@@ -19,7 +19,14 @@ import {
   readDraftToken,
   releaseRevision,
   reserveBudget,
+  insertReview,
+  readReviews,
+  readSample,
+  readSamples,
+  writeSample,
+  SAMPLE_TTL_MS,
 } from "./store";
+import type { ClaimReview } from "./types";
 
 let db: D1Database;
 let dispose: () => Promise<void>;
@@ -28,7 +35,12 @@ async function migrate() {
   // Normalize CRLF first: with `core.autocrlf=true` the checkout has \r\n,
   // `.` does not match \r, so the comment strip below would miss every
   // line and a ";" inside a comment would become an empty statement.
-  const sql = readFileSync("migrations/0001_comment_tool.sql", "utf8")
+  const sql = [
+    "migrations/0001_comment_tool.sql",
+    "migrations/0002_claim_review.sql",
+  ]
+    .map((f) => readFileSync(f, "utf8"))
+    .join("\n")
     .replace(/\r\n?/g, "\n")
     .split("\n")
     .map((l) => l.replace(/--.*$/, ""))
@@ -39,6 +51,8 @@ async function migrate() {
     "DROP TABLE IF EXISTS rate_limit",
     "DROP TABLE IF EXISTS draft_token",
     "DROP TABLE IF EXISTS counter",
+    "DROP TABLE IF EXISTS claim_review",
+    "DROP TABLE IF EXISTS claim_sample",
   ]) {
     await db.prepare(stmt).run();
   }
@@ -218,5 +232,72 @@ describe("control and counters", () => {
       theme: "",
       n: 3,
     });
+  });
+});
+
+describe("claim reviews and samples", () => {
+  const HASH = "a".repeat(64);
+  const row = (over: Partial<Omit<ClaimReview, "id">> = {}) => ({
+    claim_id: "isp-x",
+    claim_hash: HASH,
+    reviewer: "v@example.org",
+    verdict: "verified" as const,
+    notes: "",
+    created_at: NOW,
+    ...over,
+  });
+
+  it("appends reviews and reads them back in order", async () => {
+    await insertReview(db, row());
+    await insertReview(
+      db,
+      row({ verdict: "needs_change", notes: "typo", created_at: NOW + 1 }),
+    );
+    await insertReview(db, row({ claim_id: "other" }));
+    const all = await readReviews(db);
+    expect(all).toHaveLength(3);
+    const one = await readReviews(db, "isp-x");
+    expect(one.map((r) => r.verdict)).toEqual(["verified", "needs_change"]);
+    expect(one[1]).toMatchObject({ notes: "typo", reviewer: "v@example.org" });
+  });
+
+  it("keeps the first sample per fingerprint and reads by exact fingerprint", async () => {
+    const s = {
+      claim_id: "isp-x",
+      fingerprint: "f1",
+      body: "First paragraph.",
+      flags: [],
+      cents: 7,
+      created_at: NOW,
+    };
+    await writeSample(db, s);
+    await writeSample(db, { ...s, body: "Second attempt." });
+    await writeSample(db, { ...s, fingerprint: "f2", body: "Newer text." });
+    expect((await readSample(db, "isp-x", "f1"))?.body).toBe(
+      "First paragraph.",
+    );
+    expect((await readSample(db, "isp-x", "f2"))?.body).toBe("Newer text.");
+    expect(await readSample(db, "isp-x", "f3")).toBeNull();
+    expect(await readSamples(db)).toHaveLength(2);
+  });
+
+  it("rate limits per bucket and sweeps old samples", async () => {
+    const key = await rateKey("secret", "v@example.org", NOW);
+    expect(await rateLimitTake(db, key, 1, NOW, "review")).toBe(true);
+    expect(await rateLimitTake(db, key, 1, NOW, "review")).toBe(false);
+    expect(await rateLimitTake(db, key, 1, NOW, "sample")).toBe(true);
+    expect(await rateLimitReached(db, key, 1, NOW, "review")).toBe(true);
+    expect(await rateLimitReached(db, key, 1, NOW)).toBe(false);
+
+    await writeSample(db, {
+      claim_id: "isp-x",
+      fingerprint: "old",
+      body: "x",
+      flags: [],
+      cents: 1,
+      created_at: NOW,
+    });
+    await cleanupExpired(db, NOW + SAMPLE_TTL_MS + 1);
+    expect(await readSample(db, "isp-x", "old")).toBeNull();
   });
 });

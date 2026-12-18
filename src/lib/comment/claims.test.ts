@@ -9,6 +9,7 @@ import {
   usableClaims,
 } from "./claims";
 import { parseClaimsYaml } from "./claims-file";
+import { claimHash } from "./claim-hash";
 import { settings } from "../../comment-tool/settings";
 import type { Claim } from "./types";
 
@@ -20,20 +21,26 @@ const loadRealClaims = (): Claim[] =>
     themeIds,
   );
 
-const claim = (over: Partial<Claim> = {}): Claim => ({
-  id: "a-claim",
-  themes: ["cost"],
-  audience: "general",
-  claim: "PSE adds 123 MW at $4.56 billion.",
-  source: "Draft ISP",
-  source_url: "https://example.org/x",
-  numbers: ["123 MW", "$4.56 billion"],
-  suggested_ask: "Remove it.",
-  confidence: "high",
-  status: "verified",
-  last_reviewed: "2026-12-11",
-  ...over,
-});
+/** A fixture claim; verified ones get the review_hash the apply script would stamp. */
+const claim = (over: Partial<Claim> = {}): Claim => {
+  const c: Claim = {
+    id: "a-claim",
+    themes: ["cost"],
+    audience: "general",
+    claim: "PSE adds 123 MW at $4.56 billion.",
+    source: "Draft ISP",
+    source_url: "https://example.org/x",
+    numbers: ["123 MW", "$4.56 billion"],
+    suggested_ask: "Remove it.",
+    confidence: "high",
+    status: "verified",
+    last_reviewed: "2026-12-11",
+    ...over,
+  };
+  if (c.status === "verified" && !("review_hash" in over))
+    c.review_hash = claimHash(c);
+  return c;
+};
 
 describe("the real claims.yaml", () => {
   it("parses and passes every consistency rule", () => {
@@ -123,6 +130,19 @@ describe("claimSchema", () => {
 
 describe("bankProblems", () => {
   const problems = (c: Partial<Claim>) => bankProblems([claim(c)], themeIds);
+
+  it("ties verified status to the review_hash", () => {
+    expect(problems({ review_hash: undefined })).toEqual([
+      expect.stringMatching(/verified but has no review_hash/),
+    ]);
+    expect(problems({ review_hash: "0".repeat(64) })).toEqual([
+      expect.stringMatching(/edited after it was verified/),
+    ]);
+    expect(problems({ status: "draft", review_hash: undefined })).toEqual([]);
+    expect(() =>
+      claimSchema.parse({ ...claim(), review_hash: "short" }),
+    ).toThrow();
+  });
 
   it("accepts a good claim", () => {
     expect(problems({})).toEqual([]);

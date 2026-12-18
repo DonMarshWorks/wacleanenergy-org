@@ -1,0 +1,10 @@
+{
+  "name": "Example Person",
+  "city": "Tacoma",
+  "customer": "both",
+  "home": "own",
+  "heating": "gas",
+  "experiences": ["bill shock"],
+  "concerns": "My bills have gone up a lot over the past few years and I want PSE's long-term plan to keep costs down while meeting the state's clean energy requirements.",
+  "deep": false
+}

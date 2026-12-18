@@ -13,6 +13,12 @@ type CloudflareEnv = {
   TURNSTILE_SECRET_KEY?: string;
   RATE_LIMIT_SECRET?: string;
   STATS_TOKEN?: string;
+  // Claim verification UI (docs/plans/claim-verification-ui.md).
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
+  ACCESS_REVIEWER_EMAILS?: string;
+  ACCESS_OPERATOR_EMAILS?: string;
+  ACCESS_DEV_EMAIL?: string;
 };
 
 type Runtime = import("@astrojs/cloudflare").Runtime<CloudflareEnv>;

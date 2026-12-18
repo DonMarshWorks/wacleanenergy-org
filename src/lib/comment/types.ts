@@ -21,6 +21,42 @@ export interface Claim {
   isp_ref?: string;
   /** Plan claims only: the one law claim this plan item is paired with. */
   pairs_with?: string;
+  /**
+   * claimHash() of the claim as it stood when it was verified. Written by
+   * scripts/apply-reviews.ts; required on every verified claim, and the
+   * build fails if the claim was edited since (see claims.ts).
+   */
+  review_hash?: string;
+}
+
+// ---------------------------------------------------------------- verification
+
+export const REVIEW_VERDICTS = [
+  "verified",
+  "needs_change",
+  "cannot_verify",
+] as const;
+export type ReviewVerdict = (typeof REVIEW_VERDICTS)[number];
+
+/** One row of claim_review: a volunteer's verdict on one version of a claim. */
+export interface ClaimReview {
+  id: number;
+  claim_id: string;
+  claim_hash: string;
+  reviewer: string;
+  verdict: ReviewVerdict;
+  notes: string;
+  created_at: number;
+}
+
+/** One row of claim_sample: the example paragraph for one version of a claim. */
+export interface ClaimSample {
+  claim_id: string;
+  fingerprint: string;
+  body: string;
+  flags: Flag[];
+  cents: number;
+  created_at: number;
 }
 
 export const CUSTOMER_TYPES = [

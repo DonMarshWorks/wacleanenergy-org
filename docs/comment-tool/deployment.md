@@ -115,6 +115,53 @@ Access is free for small teams). Add the volunteers who test claims.
 Check by opening a preview URL in a private window: you should get a
 Cloudflare Access login.
 
+## 4b. Claim verification page (`/verify`)
+
+The verification page and its `/api/verify/*` endpoints
+([`docs/plans/claim-verification-ui.md`](../plans/claim-verification-ui.md))
+answer 404 unless the request carries a Cloudflare Access JWT for an
+email on the reviewer list. Setup, once per environment:
+
+1. **Apply the migration** that adds the `claim_review` and
+   `claim_sample` tables (same commands as step 1):
+
+   ```bash
+   npx wrangler d1 migrations apply wcec-comment-tool-preview --remote --env preview
+   npx wrangler d1 migrations apply wcec-comment-tool --remote
+   ```
+
+2. **Find the Access application's AUD tag.** Zero Trust → Access
+   controls → Applications → the application that covers the hostname
+   serving `/verify` → Edit → **Additional settings** → Application
+   Audience (AUD) Tag. For previews that is the application the Pages
+   "restrict previews" toggle created (step 4). For production, after
+   the merge, create a self-hosted application with destinations
+   `wacleanenergy.org/verify*` and `wacleanenergy.org/api/verify*` and a
+   policy allowing the volunteers' emails.
+3. **Set the variables** as Pages secrets (they are not sensitive, but
+   secrets keep them out of the repo and per environment):
+
+   ```bash
+   npx wrangler pages secret put ACCESS_TEAM_DOMAIN --project-name wacleanenergy-org --env preview   # e.g. wcec.cloudflareaccess.com
+   npx wrangler pages secret put ACCESS_AUD --project-name wacleanenergy-org --env preview
+   npx wrangler pages secret put ACCESS_REVIEWER_EMAILS --project-name wacleanenergy-org --env preview   # comma-separated
+   npx wrangler pages secret put ACCESS_OPERATOR_EMAILS --project-name wacleanenergy-org --env preview   # who may export
+   ```
+
+   Repeat without `--env preview` for production. `ACCESS_DEV_EMAIL` in
+   `.dev.vars` lets `astro dev` act as that reviewer (it must be on the
+   reviewer list); it is ignored outside development.
+
+4. **Add the volunteers** to the Access policy (step 4) **and** to
+   `ACCESS_REVIEWER_EMAILS`. Both are needed: the policy lets them log
+   in, the list lets them review.
+5. **Smoke test**: `/verify` in a private window shows the Access login;
+   signed in as a listed reviewer it shows a claim; signed in as an
+   account member who is not listed it shows a 404.
+
+No Cache Rule may cover `/verify` or `/api/verify/*`; the responses set
+`Cache-Control: no-store` themselves.
+
 ## 5. Anthropic spending limits (second, independent ceiling)
 
 Already done: a dedicated **WCEC** workspace in the Anthropic Console
@@ -189,6 +236,31 @@ curl -H "Authorization: Bearer $STATS_TOKEN" https://wacleanenergy.org/api/comme
 This returns drafts (by topic, standard/deep), revisions, flagged
 drafts, send clicks by method, finishes, and cents reserved against
 the caps. Counts only, no text.
+
+**Pull verification verdicts into `claims.yaml`.** Signed in as an
+operator, save `https://<host>/api/verify/export` as a file (the browser
+sends the Access cookie; `curl` would need a service token), then:
+
+```bash
+npm run reviews:apply -- --from preview-export.json            # report only
+npm run reviews:apply -- --from preview-export.json --write    # mark qualifying claims verified, demote objected ones
+npm test && git diff src/comment-tool/claims.yaml              # then commit
+```
+
+Pull a fresh export before each apply. Give `--from` twice to merge the
+preview and production exports while both hold verdicts; `--min 1`
+while Don is the only reviewer; `--rehash <id>` after a trivial edit to
+a verified claim. When the preview period ends, copy the preview
+history into production once:
+
+```bash
+npx wrangler d1 export wcec-comment-tool-preview --remote --env preview --table claim_review --output claim_review.sql
+npx wrangler d1 execute wcec-comment-tool --remote --file claim_review.sql
+```
+
+**Delete a review row** (a volunteer pasted something they should not
+have): find its `id` in the export, then
+`npx wrangler d1 execute <db> --remote [--env preview] --command "DELETE FROM claim_review WHERE id = <id>"`.
 
 **Purge expired rate-limit and revision rows** (also done automatically):
 

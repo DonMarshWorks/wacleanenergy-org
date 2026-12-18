@@ -1,0 +1,442 @@
+---
+// Claim verification page (docs/plans/claim-verification-ui.md). Server
+// rendered on the Worker; 404 with no body unless the request carries a
+// Cloudflare Access identity on the reviewer allowlist. Works without
+// JavaScript except for the example-paragraph button.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { settings, VERIFY_TRIAGE } from "../../comment-tool/settings";
+import { claimHash, sampleFingerprint } from "../../lib/comment/claim-hash";
+import { isPlanClaim } from "../../lib/comment/claims";
+import { flagView } from "../../lib/comment/flag-messages";
+import { allClaims } from "../../lib/comment/server";
+import { readReviews, readSample } from "../../lib/comment/store";
+import type { Claim, ClaimReview } from "../../lib/comment/types";
+import {
+  effective,
+  nextFor,
+  partnerOf,
+  reviewOrder,
+  summarize,
+} from "../../lib/comment/verify";
+import {
+  notFound,
+  VERIFY_HEADERS,
+  verifyReady,
+} from "../../lib/comment/verify-server";
+
+export const prerender = false;
+
+const r = await verifyReady(Astro.request, Astro.locals.runtime.env);
+if (!r.ok) return r.response;
+const { who, db } = r;
+for (const [k, v] of Object.entries(VERIFY_HEADERS))
+  Astro.response.headers.set(k, v);
+
+const bank = await allClaims();
+const order = reviewOrder(bank, VERIFY_TRIAGE);
+const eff = effective(await readReviews(db));
+const summary = summarize(bank, eff, settings.verify.minVerified);
+const themeLabel = new Map(settings.themes.map((t) => [t.id, t.label]));
+
+const params = Astro.url.searchParams;
+const showList = params.get("list") === "1";
+const saved = params.get("saved");
+const error = params.get("error");
+const requested = params.get("claim");
+const current: Claim | undefined = showList
+  ? undefined
+  : requested
+    ? bank.find((c) => c.id === requested)
+    : nextFor(order, eff, who.email);
+if (!showList && requested && !current) return notFound();
+
+const mine = eff.filter((x) => x.reviewer === who.email);
+const myCount = new Set(mine.map((x) => x.claim_id)).size;
+const qualifying = [...summary.values()].filter((s) => s.qualifies).length;
+
+// Per-claim view data.
+const position = current ? order.findIndex((c) => c.id === current.id) + 1 : 0;
+const partner = current ? partnerOf(current, bank) : undefined;
+const hash = current ? claimHash(current) : "";
+const fingerprint = current ? sampleFingerprint(current, partner) : "";
+const sample = current ? await readSample(db, current.id, fingerprint) : null;
+const history: ClaimReview[] = current
+  ? eff.filter((x) => x.claim_id === current.id)
+  : [];
+const myVerdict = history.find(
+  (x) => x.reviewer === who.email && x.claim_hash === hash,
+);
+
+/** source_url plus #page=N when the isp_ref names a page, so the PDF opens there. */
+function sourceLink(c: Claim): string | undefined {
+  if (!c.source_url) return undefined;
+  const m = c.isp_ref && /\bp\.\s*(\d+)/.exec(c.isp_ref);
+  return m && /\.pdf(\?|$)/i.test(c.source_url)
+    ? `${c.source_url}#page=${m[1]}`
+    : c.source_url;
+}
+
+/** Claim text split so each listed number can be highlighted. */
+function highlight(c: Claim): { text: string; hit: boolean }[] {
+  if (!c.numbers.length) return [{ text: c.claim, hit: false }];
+  const esc = c.numbers
+    .slice()
+    .sort((a, b) => b.length - a.length)
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`(${esc.join("|")})`, "g");
+  return c.claim
+    .split(re)
+    .filter((s) => s !== "")
+    .map((s) => ({ text: s, hit: c.numbers.includes(s) }));
+}
+
+const when = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const verdictLabel: Record<string, string> = {
+  verified: "Verified",
+  needs_change: "Needs a change",
+  cannot_verify: "Can't verify",
+};
+
+const field =
+  "mt-1 block w-full rounded border border-ink/30 bg-white px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand";
+const button =
+  "inline-flex items-center justify-center rounded px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50";
+const primary = `${button} bg-brand-dark text-white hover:bg-brand`;
+const secondary = `${button} border border-brand-dark text-brand-dark hover:bg-brand/10`;
+const card = "rounded border border-ink/20 bg-white p-5";
+---
+
+<BaseLayout title="Verify claims" description="WCEC volunteers only." noindex>
+  <section class="mx-auto max-w-3xl px-6 py-10">
+    <p class="text-sm text-ink/70">
+      Signed in as {who.email} ·
+      <a class="underline" href="/verify">Next unreviewed</a> ·
+      <a class="underline" href="/verify?list=1">Show list</a>
+    </p>
+    <p class="mt-2 text-sm">
+      {bank.length} claims · you have reviewed {myCount} · {qualifying} have
+      {settings.verify.minVerified} verifications and no objections
+    </p>
+
+    {
+      saved && (
+        <p class="mt-4 rounded border border-brand bg-brand/10 px-4 py-2">
+          Saved your verdict on <code>{saved}</code>.
+        </p>
+      )
+    }
+    {
+      error && (
+        <p
+          class="mt-4 rounded border-2 border-pending bg-pending/10 px-4 py-2 font-semibold text-pending"
+          role="alert"
+        >
+          {error}
+        </p>
+      )
+    }
+
+    {
+      showList && (
+        <div class="mt-6 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-ink/30">
+                <th class="py-2 pr-3">#</th>
+                <th class="py-2 pr-3">Claim</th>
+                <th class="py-2 pr-3">Type</th>
+                <th class="py-2 pr-3">Verified</th>
+                <th class="py-2 pr-3">Objections</th>
+                <th class="py-2 pr-3">You</th>
+              </tr>
+            </thead>
+            <tbody>
+              {order.map((c, i) => {
+                const s = summary.get(c.id)!;
+                const my = eff.find(
+                  (x) =>
+                    x.reviewer === who.email &&
+                    x.claim_id === c.id &&
+                    x.claim_hash === s.hash,
+                );
+                return (
+                  <tr class="border-b border-ink/10 align-top">
+                    <td class="py-2 pr-3">{i + 1}</td>
+                    <td class="py-2 pr-3">
+                      <a class="underline" href={`/verify?claim=${c.id}`}>
+                        {c.id}
+                      </a>
+                    </td>
+                    <td class="py-2 pr-3">{isPlanClaim(c) ? "plan" : "law"}</td>
+                    <td class="py-2 pr-3">{s.verifiedBy.length}</td>
+                    <td class="py-2 pr-3">{s.needsChange.length}</td>
+                    <td class="py-2 pr-3">
+                      {my ? verdictLabel[my.verdict] : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+
+    {
+      !showList && !current && (
+        <div class={`mt-6 ${card}`}>
+          <h1 class="text-2xl font-bold text-brand-dark">All done</h1>
+          <p class="mt-2">
+            You have a verdict on every claim at its current text. Thank you.
+            <a class="underline" href="/verify?list=1">
+              See the list
+            </a>{" "}
+            to revisit one.
+          </p>
+        </div>
+      )
+    }
+
+    {
+      current && (
+        <article
+          class="mt-6 space-y-6"
+          id="verify-claim"
+          data-claim-id={current.id}
+          data-fingerprint={fingerprint}
+        >
+          <header>
+            <p class="text-sm uppercase tracking-wide text-ink/70">
+              Claim {position} of {order.length} ·{" "}
+              {isPlanClaim(current) ? "Plan claim" : "Law claim"} ·{" "}
+              {current.themes.map((t) => themeLabel.get(t) ?? t).join(", ")} ·
+              confidence {current.confidence} · {current.audience}
+            </p>
+            <h1 class="mt-2 text-xl font-semibold leading-snug text-ink sm:text-2xl">
+              {highlight(current).map((part) =>
+                part.hit ? (
+                  <mark class="rounded bg-pending/30 px-1">{part.text}</mark>
+                ) : (
+                  part.text
+                ),
+              )}
+            </h1>
+            <p class="mt-2 text-sm text-ink/70">
+              id <code>{current.id}</code>
+            </p>
+          </header>
+
+          <section class={card}>
+            <h2 class="font-semibold text-brand-dark">Check it against</h2>
+            <p class="mt-2">{current.source}</p>
+            {current.isp_ref && (
+              <p class="mt-1">
+                Plan reference: <span class="font-mono">{current.isp_ref}</span>
+              </p>
+            )}
+            {current.legal_hook && (
+              <p class="mt-1">
+                Law: <span class="font-mono">{current.legal_hook}</span>
+              </p>
+            )}
+            {current.numbers.length > 0 && (
+              <p class="mt-1">
+                Figures to check:{" "}
+                {current.numbers.map((n) => (
+                  <mark class="mr-1 rounded bg-pending/30 px-1">{n}</mark>
+                ))}
+              </p>
+            )}
+            {sourceLink(current) ? (
+              <a
+                class={`${secondary} mt-3`}
+                href={sourceLink(current)}
+                target="_blank"
+                rel="noopener"
+              >
+                Open the source
+              </a>
+            ) : (
+              <p class="mt-3 text-pending">
+                This claim has no source link yet.
+              </p>
+            )}
+            <p class="mt-3 text-sm text-ink/70">
+              The suggested request a letter might end with: “
+              {current.suggested_ask}”
+            </p>
+          </section>
+
+          {partner && (
+            <section class={card}>
+              <h2 class="font-semibold text-brand-dark">
+                {isPlanClaim(current)
+                  ? "Shown with this law claim"
+                  : "Shown with this plan claim"}
+              </h2>
+              <p class="mt-2">{partner.claim}</p>
+              <p class="mt-1 text-sm text-ink/70">
+                {partner.source}
+                {partner.isp_ref && ` · ${partner.isp_ref}`}
+                {partner.legal_hook && ` · ${partner.legal_hook}`} ·{" "}
+                <a class="underline" href={`/verify?claim=${partner.id}`}>
+                  review it
+                </a>
+              </p>
+            </section>
+          )}
+
+          <section class={card}>
+            <h2 class="font-semibold text-brand-dark">
+              How it reads in a letter
+            </h2>
+            <p class="mt-1 text-sm text-ink/70">
+              Written by the assistant for an invented Tacoma homeowner with gas
+              heat, using exactly the rules the public tool uses. Check that the
+              paragraph says what the claim says, no more.
+            </p>
+            <div id="sample" class="mt-3">
+              {sample ? (
+                <>
+                  <div class="whitespace-pre-wrap rounded bg-surface p-4 leading-relaxed">
+                    {sample.body}
+                  </div>
+                  {sample.flags.length > 0 && (
+                    <ul class="mt-3 space-y-2 text-sm">
+                      {sample.flags.map((f) => {
+                        const v = flagView(f);
+                        return (
+                          <li>
+                            <strong>{v.label}</strong> — {v.note}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <button
+                  type="button"
+                  id="sample-button"
+                  class={secondary}
+                  data-claim-id={current.id}
+                  data-fingerprint={fingerprint}
+                >
+                  Write an example paragraph (about 1¢)
+                </button>
+              )}
+              <p id="sample-status" class="mt-2 text-sm" aria-live="polite" />
+            </div>
+            <noscript>
+              <p class="mt-2 text-sm text-ink/70">
+                Example paragraphs need JavaScript. You can still record a
+                verdict.
+              </p>
+            </noscript>
+          </section>
+
+          <form method="post" action="/api/verify/review" class={card}>
+            <fieldset>
+              <legend class="font-semibold text-brand-dark">
+                Your verdict
+              </legend>
+              <input type="hidden" name="claimId" value={current.id} />
+              <input type="hidden" name="claimHash" value={hash} />
+              <div class="mt-3 space-y-3">
+                <label class="flex gap-3">
+                  <input
+                    type="radio"
+                    name="verdict"
+                    value="verified"
+                    required
+                    checked={myVerdict?.verdict === "verified"}
+                  />
+                  <span>
+                    <strong>Verified.</strong> The source says exactly this,
+                    numbers and qualifiers included.
+                  </span>
+                </label>
+                <label class="flex gap-3">
+                  <input
+                    type="radio"
+                    name="verdict"
+                    value="needs_change"
+                    checked={myVerdict?.verdict === "needs_change"}
+                  />
+                  <span>
+                    <strong>Needs a change.</strong> Close, but something is
+                    wrong or missing. Say what, below.
+                  </span>
+                </label>
+                <label class="flex gap-3">
+                  <input
+                    type="radio"
+                    name="verdict"
+                    value="cannot_verify"
+                    checked={myVerdict?.verdict === "cannot_verify"}
+                  />
+                  <span>
+                    <strong>Can't verify.</strong> The source is unavailable, or
+                    this needs someone else.
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <label class="mt-4 block">
+              <span class="font-semibold">Comments for the editor</span>
+              <span class="block text-sm text-ink/70">
+                Optional, up to {settings.verify.notesMaxChars} characters.
+                About the claim and its source only. Don't paste anything about
+                a real person.
+              </span>
+              <textarea
+                name="notes"
+                rows="4"
+                maxlength={settings.verify.notesMaxChars}
+                class={field}
+              >
+                {myVerdict?.notes ?? ""}
+              </textarea>
+            </label>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button type="submit" class={primary}>
+                Save and next
+              </button>
+              <a
+                class={secondary}
+                href={`/verify?claim=${
+                  nextFor(order, eff, who.email, current.id)?.id ?? current.id
+                }`}
+              >
+                Skip
+              </a>
+            </div>
+          </form>
+
+          {history.length > 0 && (
+            <section class={card}>
+              <h2 class="font-semibold text-brand-dark">Verdicts so far</h2>
+              <ul class="mt-2 space-y-2 text-sm">
+                {history.map((x) => (
+                  <li>
+                    <strong>{verdictLabel[x.verdict]}</strong> · {x.reviewer} ·{" "}
+                    {when(x.created_at)}
+                    {x.claim_hash !== hash &&
+                      " · on an earlier version of this claim"}
+                    {x.notes && (
+                      <p class="mt-1 whitespace-pre-wrap">{x.notes}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </article>
+      )
+    }
+  </section>
+
+  <script>
+    import "../../scripts/verify";
+  </script>
+</BaseLayout>

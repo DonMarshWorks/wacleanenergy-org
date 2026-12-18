@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "samples": "vitest run --config vitest.samples.config.ts",
+    "reviews:apply": "tsx scripts/apply-reviews.ts",
     "deploy": "astro build && wrangler pages deploy dist/ --project-name wacleanenergy-org"
   },
   "dependencies": {
@@ -37,6 +38,7 @@
     "@vitest/coverage-v8": "^4.0.18",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
+    "tsx": "^4.23.16",
     "vitest": "^4.0.18",
     "wrangler": "^4.173.1"
   }

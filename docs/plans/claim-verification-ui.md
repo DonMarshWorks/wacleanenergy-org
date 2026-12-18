@@ -21,9 +21,51 @@ proven by re-parse, since the `yaml` Document round-trip was measured
 to rewrite 988 lines of the real file). Round 4: security APPROVE,
 architecture APPROVE (both models), devil's advocate split (one
 APPROVE, one major on preview-to-production review history, folded in
-as the multi-export merge). **Converged.** Awaiting Don's answers to
-the open questions, then Stage 4. Review JSONs for all four rounds are
-in the session scratchpad (`review/vui_*.json`).
+as the multi-export merge). **Converged.** Don's decisions are in
+"Decisions" below.
+
+**Stage 4 implemented 2026-12-17** (commit pending): `access.ts`,
+`claim-hash.ts`, `sha256.ts` (synchronous, so the build rule can run in
+the content-collection parser), `verify.ts`, `verify-server.ts`, store
+additions, migration `0002_claim_review.sql`, the three endpoints under
+`src/pages/api/verify/`, the page `src/pages/verify/index.astro` with
+`src/scripts/verify.ts`, `scripts/apply-reviews.ts` (`tsx`
+devDependency), `review_hash` on `Claim` with the build rule,
+`VERIFY_TRIAGE` and `settings.verify`. Deviations from the plan as
+written: `anchorsByTheme` for an unpaired law claim is `{ theme: [] }`
+(what `selectClaims` returns) rather than `{}`; the promise map is keyed
+by fingerprint; `review_hash` is inserted after `status` in the YAML.
+Tests: 268 pass; `npm run lint` clean; `astro build` clean.
+
+**Stage 5 round 1** (code critic, security, type checker, architecture
+on the source; code critic on the tests): fixed the apply script's
+stale line offsets by moving its logic into a pure, tested module
+(`src/lib/comment/apply-reviews.ts`: blocks are located afresh per
+update, and `proveUpdates` checks every claim against the exact
+intended result); `ALL` fallbacks and a `guarded` wrapper so every
+verify response, including unsupported methods and uncaught errors,
+carries `no-store`; replaced the hand-written SHA-256 with
+`node:crypto` (synchronous, available on the Worker with
+`nodejs_compat`); `HASHED_FIELDS` is checked against the schema keys in
+a test; export rows are validated; sample orchestration moved out of
+the endpoint into `generateSample` in `verify-server.ts`; key-fetch
+failures are logged; added tests for the certs fetcher, key rotation,
+every hashed field, shuffled histories, the needs_change veto, the
+multi-claim apply, and the preview-plus-production merge. Deferred
+(D): handler-level HTTP tests and a rendered-page escaping test, which
+need Astro's content collection and are covered by the deployment
+smoke test instead; the "missing documentation" finding was a packet
+artifact (docs were reviewed separately).
+
+**Stage 5 round 2:** code critic APPROVE (both models), security
+APPROVE; tests packet asked for an ordered byte-preservation check in
+the multi-claim apply test, done. **Converged.** Also found during
+round 1 fixes: `planApply` now enforces claims.ts rule 4 (a promoted
+plan claim needs its law verified in the same pass; a demoted law
+claim demotes its verified plan claims), reported as "held back" in the
+script. Final gates: 293 tests, `npm run lint` clean, `astro build`
+clean. Stage 6: commit pending Don's approval; deployment step 4b
+follows.
 
 ## Goal
 

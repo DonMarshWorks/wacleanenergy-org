@@ -4,6 +4,7 @@
 // volunteers: they name the claim and the rule in plain words.
 
 import { z } from "astro/zod";
+import { claimHash, HASH_RE } from "./claim-hash";
 import { extractFigures, figuresMatch } from "./factcheck";
 import { hookCites, ispSequence, verdictPhrases } from "./plan-check";
 import type { Claim, ClaimMode, Mode } from "./types";
@@ -44,6 +45,10 @@ export const claimSchema = z
       ),
     isp_ref: z.string().max(CLAIM_LIMITS.isp_ref).optional(),
     pairs_with: z.string().max(CLAIM_LIMITS.id).optional(),
+    review_hash: z
+      .string()
+      .regex(HASH_RE, "review_hash must be 64 hex characters")
+      .optional(),
   })
   .strict();
 
@@ -109,6 +114,17 @@ export function claimProblems(c: Claim, themeIds: readonly string[]): string[] {
   if (c.status === "verified" && c.audience === "technical" && !c.isp_ref) {
     say(
       'is a verified technical claim, so it needs an isp_ref (e.g. "Draft ISP, Ch. 5, p. 112").',
+    );
+  }
+  if (c.status === "verified" && !c.review_hash) {
+    say(
+      "is verified but has no review_hash. Verified status is set by `npm run reviews:apply`, which stamps the hash.",
+    );
+  } else if (c.status === "verified" && c.review_hash !== claimHash(c)) {
+    say(
+      "was edited after it was verified (review_hash no longer matches). Set it back to draft and re-verify it, or run `npm run reviews:apply -- --rehash " +
+        c.id +
+        "` if the edit was trivial.",
     );
   }
   return p;

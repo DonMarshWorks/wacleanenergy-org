@@ -122,8 +122,9 @@ Topic ids (from [`settings.ts`](../../src/comment-tool/settings.ts)):
   bill-impact analysis for each portfolio"), not a slogan.
 - **Give technical claims an `isp_ref`** in the same short form every
   time: `Draft ISP, Ch. 5, p. 112` or `Draft ISP, App. H, p. 88`.
-- **Have a second volunteer check** every claim against its source
-  before setting `status: verified`, and update `last_reviewed`.
+- **Two volunteers verify every claim** on the `/verify` page (see
+  "Verifying on the website"); the editor's script sets
+  `status: verified`, `last_reviewed` and `review_hash`.
 - Aim for at least two general claims per topic so letters differ.
 
 ### Legal citations
@@ -219,16 +220,50 @@ A developer can also run all 21 sample people at once with
 `npm run samples` (costs about 25¢); results land in
 [`docs/comment-tool/samples/`](samples/index.md).
 
+## Verifying on the website
+
+You do not need to edit this file to verify claims. Sign in at
+**`/verify`** on the preview site (Don will send the link and add your
+email; you log in through Cloudflare Access). The page shows one claim
+at a time:
+
+- the claim, with its figures highlighted, and an **Open the source**
+  button that opens the PDF on the right slide or the statute page;
+- the law or plan claim it is shown with in letters;
+- **Write an example paragraph**: the assistant writes the claim into a
+  letter for an invented Tacoma homeowner, with the same rules the
+  public tool uses, so you can see what a commenter would send. Click it
+  when you want it; it costs about a cent. Read the paragraph as a
+  stranger would: does it say what the claim says, and no more?
+- your verdict:
+  - **Verified**: the source says exactly this, numbers and qualifiers
+    included.
+  - **Needs a change**: close, but something is wrong or missing. Say
+    what in the comment box; the editor reads every comment.
+  - **Can't verify**: the source is unavailable, or this needs someone
+    else.
+- **Save and next** records your verdict and moves on. You can change
+  your mind later: open the claim from **Show list** and save again.
+
+Comments are for the editor and are about the claim and its source
+only; please don't paste anything about a real person. A claim goes
+live once two volunteers have said **Verified** on the same text and
+nobody has an open **Needs a change**. If the claim's text is edited
+afterwards, every verdict on it is cleared and it comes round again.
+
+The editor pulls the verdicts into this file with
+`npm run reviews:apply`, which also stamps `review_hash`. **Do not set
+`status: verified` by hand**: the build refuses a verified claim whose
+`review_hash` is missing or stale.
+
 ## Verification triage
 
 The launch gate needs, for every theme, one verified plan claim paired
 with a verified law claim. These ten plan claims and their eight law
-partners cover all nine themes, so verify them first. Each plan claim
-names the Draft Summary slide to open; each law claim names the
-statute section to read at `app.leg.wa.gov/RCW/default.aspx?cite=...`.
-Two reviewers per claim; initial and date in `last_reviewed` and set
-`status: verified` only when both agree the text says what the claim
-says and nothing more.
+partners cover all nine themes, so the `/verify` page shows them first
+in this order. Each plan claim names the Draft Summary slide to open;
+each law claim names the statute section to read at
+`app.leg.wa.gov/RCW/default.aspx?cite=...`. Two reviewers per claim.
 
 | #   | Plan claim                         | Open                                            | Law partner                            | Read                     |
 | --- | ---------------------------------- | ----------------------------------------------- | -------------------------------------- | ------------------------ |

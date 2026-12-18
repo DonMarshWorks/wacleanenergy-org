@@ -149,6 +149,20 @@ export const settings = {
   },
 
   /**
+   * Claim verification page (/verify). See
+   * docs/plans/claim-verification-ui.md and the volunteer guide.
+   */
+  verify: {
+    /** Distinct reviewers saying "verified" before a claim can go live. */
+    minVerified: 2,
+    notesMaxChars: 2000,
+    reviewsPerHour: 60,
+    samplesPerHour: 20,
+    /** Share of the daily cap that example paragraphs may reserve. */
+    ledgerShare: 0.5,
+  },
+
+  /**
    * Spend ceilings in cents of WORST-CASE cost (a standard draft reserves
    * about 7¢ and actually costs about 1¢). Can be changed live without a
    * redeploy — see
@@ -182,3 +196,22 @@ export const settings = {
 };
 
 export type Settings = typeof settings;
+
+/**
+ * Verification triage: the ten plan claims (and, through pairs_with, their
+ * law partners) that cover every theme the launch gate checks. The /verify
+ * page shows these first, in this order. Mirrors the table in
+ * docs/comment-tool/volunteer-guide.md.
+ */
+export const VERIFY_TRIAGE: readonly string[] = [
+  "isp-peakers-largest-addition",
+  "isp-emissions-vs-state-goal-line",
+  "isp-gas-system-flat-rates-up",
+  "isp-energy-burden-and-rate-path",
+  "isp-no-long-duration-storage",
+  "isp-emerging-tech-small-and-late",
+  "isp-health-not-assessed",
+  "isp-nothing-new-before-2031",
+  "isp-large-loads-not-quantified",
+  "isp-heat-pump-financing-terms",
+];
