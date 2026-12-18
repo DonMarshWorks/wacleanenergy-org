@@ -36,11 +36,11 @@
   themes: [climate-ceta]
   audience: general
   claim: "Washington's Clean Energy Transformation Act required every electric utility to eliminate coal-fired resources from its allocation of electricity to Washington customers by the end of 2025, with an exemption for electricity bought from the Bonneville Power Administration under long-term purchase or exchange agreements."
-  source: "RCW 19.405.030, Clean Energy Transformation Act"
+  source: "RCW 19.405.030(1)(a), Clean Energy Transformation Act; the BPA exemption is (1)(c)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.030"
   numbers: ["2025"]
   suggested_ask: "State the date by which Colstrip units 3 and 4 leave PSE's resource mix entirely, since the plan's 2025 emissions baseline still includes them."
-  legal_hook: "RCW 19.405.030"
+  legal_hook: "RCW 19.405.030(1)(a)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -49,11 +49,11 @@
   themes: [climate-ceta, gas-buildout]
   audience: general
   claim: "Washington's Clean Energy Transformation Act sets the standard that all electricity sold to Washington retail customers be greenhouse gas neutral by January 1, 2030."
-  source: "RCW 19.405.040, Clean Energy Transformation Act"
+  source: "RCW 19.405.040(1)(a), Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: ["2030"]
   suggested_ask: "Meet the 2030 greenhouse gas neutral standard with clean resources rather than alternative compliance payments."
-  legal_hook: "RCW 19.405.040"
+  legal_hook: "RCW 19.405.040(1)(a)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -62,11 +62,11 @@
   themes: [climate-ceta, clean-alternatives]
   audience: general
   claim: "Because utilities may meet no more than 20% of their clean electricity obligation through alternative compliance, such as buying unbundled renewable energy credits, at least 80% of a utility's retail electric load in each compliance period from 2030 through 2044 must generally be met with electricity from renewable and non-emitting sources."
-  source: "RCW 19.405.040, Clean Energy Transformation Act (80% is derived from the 20% limit)"
+  source: "RCW 19.405.040(1)(b), Clean Energy Transformation Act (80% is derived from the 20% limit)"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: ["20%", "80%", "2030", "2044"]
   suggested_ask: "Meet the clean electricity standard with real renewable and non-emitting resources, not paper credits."
-  legal_hook: "RCW 19.405.040"
+  legal_hook: "RCW 19.405.040(1)(b)"
   confidence: medium
   status: draft
   last_reviewed: 2026-12-11
@@ -75,11 +75,11 @@
   themes: [climate-ceta, gas-buildout]
   audience: general
   claim: "Washington's Clean Energy Transformation Act requires electric utilities to supply 100% of the electricity they sell to Washington customers from renewable or non-emitting sources by 2045."
-  source: "RCW 19.405.050, Clean Energy Transformation Act"
+  source: "RCW 19.405.050(1), Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.050"
   numbers: ["100%", "2045"]
   suggested_ask: "Add no new long-lived gas plant that will need alternative compliance payments to keep operating after 2045."
-  legal_hook: "RCW 19.405.050"
+  legal_hook: "RCW 19.405.050(1)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -88,7 +88,7 @@
   themes: [climate-ceta]
   audience: general
   claim: "Every four years, PSE must file a clean energy implementation plan proposing interim targets for meeting Washington's clean electricity standard before 2030 and between 2030 and 2045, unless those requirements are incorporated into its integrated system plan."
-  source: "RCW 19.405.060, Clean Energy Transformation Act"
+  source: "RCW 19.405.060(1)(a) and (6), Clean Energy Transformation Act"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.060"
   numbers: ["2030", "2045"]
   suggested_ask: "Choose a preferred portfolio that meets the interim clean energy targets PSE has already filed, without new gas plants."
@@ -101,7 +101,7 @@
   themes: [climate-ceta, gas-buildout]
   audience: general
   claim: "Washington law limits statewide greenhouse gas emissions to 45% below 1990 levels by 2030, 70% below by 2040, and 95% below by 2050, and requires net zero emissions by 2050."
-  source: "RCW 70A.45.020, state greenhouse gas emission limits"
+  source: "RCW 70A.45.020(1)(a) and (1)(c), state greenhouse gas emission limits"
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.45.020"
   numbers: ["45%", "1990", "2030", "70%", "2040", "95%", "2050"]
   suggested_ask: "Show how the plan's combined gas and electric emissions are consistent with Washington's statewide emission limits."
@@ -119,7 +119,7 @@
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: []
   suggested_ask: "Show who bears the plan's burdens and who receives its benefits, and reduce burdens where they fall hardest on highly impacted communities."
-  legal_hook: "RCW 19.405.040"
+  legal_hook: "RCW 19.405.040(8)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -132,7 +132,7 @@
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.405.040"
   numbers: []
   suggested_ask: "Choose the portfolio with the best public health, cost and resilience outcomes for customers, not the one with the lowest power supply cost alone."
-  legal_hook: "RCW 19.405.040"
+  legal_hook: "RCW 19.405.040(8)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -145,7 +145,7 @@
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
   suggested_ask: "Fund low-income electrification at a scale that reaches the customers with the highest energy burden first."
-  legal_hook: "RCW 80.86.020"
+  legal_hook: "RCW 80.86.020(4)(i)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -158,7 +158,7 @@
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
   suggested_ask: "Compare every new resource, including gas and nuclear options, against proven clean alternatives on cost and risk, and show who would pay if costs overrun."
-  legal_hook: "RCW 80.86.020"
+  legal_hook: "RCW 80.86.020(4)(q)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -172,7 +172,7 @@
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: []
   suggested_ask: "Replace planned gas infrastructure spending with cost-effective electrification and nonpipeline alternatives wherever the assessment shows they cost less."
-  legal_hook: "RCW 80.86.020"
+  legal_hook: "RCW 80.86.020(4)(h)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11
@@ -198,7 +198,7 @@
   source_url: "https://app.leg.wa.gov/RCW/default.aspx?cite=80.86.020"
   numbers: ["20 years"]
   suggested_ask: "Plan resources against the full range of demand forecasts, including data center growth, so customers do not pay for plants built for load that never arrives."
-  legal_hook: "RCW 80.86.020"
+  legal_hook: "RCW 80.86.020(4)(b)"
   confidence: high
   status: draft
   last_reviewed: 2026-12-11

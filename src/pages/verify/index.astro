@@ -274,6 +274,11 @@ const card = "rounded border border-ink/20 bg-white p-5";
                   ? "Shown with this law claim"
                   : "Shown with this plan claim"}
               </h2>
+              <p class="mt-1 text-sm text-ink/70">
+                {isPlanClaim(current)
+                  ? "A letter never cites the statute on its own. It pairs the plan fact above with this law claim, which is verified separately. Your verdict here covers only the plan fact; the law link is for context."
+                  : "Letters pair this law claim with the plan fact below. Your verdict here covers only the statement of the law."}
+              </p>
               <p class="mt-2">{partner.claim}</p>
               <p class="mt-1 text-sm text-ink/70">
                 {partner.source}
