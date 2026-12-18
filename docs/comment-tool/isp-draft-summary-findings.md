@@ -608,7 +608,7 @@ Sep. 23 deck (slides 53-61), transmission:
 | North Plains Connector + Cross Cascades | $59.6B |
 | North Plains Connector alone | $62.5B |
 
-PSE's own takeaway (Sep. 23 slide 54): with Cross Cascades access,
+PSE's own takeaway (Sep. 23 slide 61, with the builds table on slide 60): with Cross Cascades access,
 "nuclear and geothermal drop to zero and are replaced by storage and
 wind"; "transmission access is the primary driver." The Draft candidates
 then assume Cross Cascades **and** North Plains Connector **and** BPA

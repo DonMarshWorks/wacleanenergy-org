@@ -634,7 +634,7 @@
   themes: [nuclear-smr, clean-alternatives]
   audience: general
   claim: "In September 2026 PSE reported to its advisory group that when the Cross Cascades transmission line is available, nuclear and geothermal drop to zero in its model and are replaced by storage and wind, with transmission access the primary driver; PSE's draft plan then assumes Cross Cascades in every candidate portfolio and still adds 300 MW to 600 MW of nuclear by 2050 without explaining the difference."
-  source: "PSE, Sept. 23, 2026 RPAG deck, slide 54; Draft 2027 ISP Summary, slides 44 and 112"
+  source: "PSE, Sept. 23, 2026 RPAG deck, slide 61 (key findings; builds table on slide 60); Draft 2027 ISP Summary, slides 44 and 112"
   source_url: "https://irp.cdn-website.com/dc0dca78/files/uploaded/2026_0923_RPAG_Meeting_Final.pdf"
   numbers: ["September 2026", "300 MW", "600 MW", "2050"]
   suggested_ask: "Remove the nuclear plant from the candidate portfolios unless PSE can show why it survives under the transmission assumptions that eliminated it in September 2026."

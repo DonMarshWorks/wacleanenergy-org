@@ -67,11 +67,15 @@ const myVerdict = history.find(
   (x) => x.reviewer === who.email && x.claim_hash === hash,
 );
 
-/** source_url plus #page=N when the isp_ref names a page, so the PDF opens there. */
+/**
+ * source_url plus #page=N when the isp_ref names a page, so the PDF opens
+ * there. Only when the link is the ISP Summary itself: a plan claim may
+ * link an RPAG deck instead, and the isp_ref page would be wrong there.
+ */
 function sourceLink(c: Claim): string | undefined {
   if (!c.source_url) return undefined;
   const m = c.isp_ref && /\bp\.\s*(\d+)/.exec(c.isp_ref);
-  return m && /\.pdf(\?|$)/i.test(c.source_url)
+  return m && /ISP_Summary[^/]*\.pdf(\?|$)/i.test(c.source_url)
     ? `${c.source_url}#page=${m[1]}`
     : c.source_url;
 }
