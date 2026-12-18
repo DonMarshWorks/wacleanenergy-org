@@ -2,6 +2,19 @@
 import { Image } from "astro:assets";
 import logo from "../assets/wcec-logo.png";
 
+interface Props {
+  /**
+   * Serve the logo from pre-generated files in public/ instead of
+   * astro:assets. Needed on on-demand (SSR) pages: with the adapter's
+   * "compile" image service, those pages route <Image> through /_image,
+   * which fetches the original from the site's own origin at request
+   * time and breaks behind Cloudflare Access. The public files are the
+   * same bytes the build emits for prerendered pages.
+   */
+  staticLogo?: boolean;
+}
+const { staticLogo = false } = Astro.props;
+
 const nav = [
   { href: "/", label: "Home" },
   { href: "/who-we-are", label: "Who we are" },
@@ -44,13 +57,27 @@ const isActive = (href: string) =>
     class="mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 py-3 sm:flex-row sm:justify-between"
   >
     <a href="/">
-      <Image
-        src={logo}
-        alt="Washington Clean Energy Coalition"
-        width={240}
-        densities={[1, 2]}
-        loading="eager"
-      />
+      {
+        staticLogo ? (
+          <img
+            src="/wcec-logo-240.webp"
+            srcset="/wcec-logo-240.webp 1x, /wcec-logo-480.webp 2x"
+            alt="Washington Clean Energy Coalition"
+            width="240"
+            height="167"
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <Image
+            src={logo}
+            alt="Washington Clean Energy Coalition"
+            width={240}
+            densities={[1, 2]}
+            loading="eager"
+          />
+        )
+      }
     </a>
     <nav aria-label="Primary">
       <ul

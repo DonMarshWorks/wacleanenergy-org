@@ -106,7 +106,12 @@ const secondary = `${button} border border-brand-dark text-brand-dark hover:bg-b
 const card = "rounded border border-ink/20 bg-white p-5";
 ---
 
-<BaseLayout title="Verify claims" description="WCEC volunteers only." noindex>
+<BaseLayout
+  title="Verify claims"
+  description="WCEC volunteers only."
+  noindex
+  staticLogo
+>
   <section class="mx-auto max-w-3xl px-6 py-10">
     <p class="text-sm text-ink/70">
       Signed in as {who.email} ·
@@ -283,7 +288,9 @@ const card = "rounded border border-ink/20 bg-white p-5";
               <p class="mt-1 text-sm text-ink/70">
                 {partner.source}
                 {partner.isp_ref && ` · ${partner.isp_ref}`}
-                {partner.legal_hook && ` · ${partner.legal_hook}`}
+                {partner.legal_hook &&
+                  !partner.source.includes(partner.legal_hook) &&
+                  ` · ${partner.legal_hook}`}
               </p>
               <p class="mt-2 text-sm">
                 {sourceLink(partner) && (

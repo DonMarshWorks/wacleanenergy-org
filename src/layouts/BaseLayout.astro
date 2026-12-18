@@ -9,6 +9,8 @@ interface Props {
   structuredData?: Record<string, unknown>;
   /** Keep the page out of search engines (e.g. the comment tool before launch). */
   noindex?: boolean;
+  /** Required on on-demand (SSR) pages; see Header.astro. */
+  staticLogo?: boolean;
 }
 
 const {
@@ -16,6 +18,7 @@ const {
   description = "",
   structuredData,
   noindex = false,
+  staticLogo = false,
 } = Astro.props;
 
 const siteName = "Washington Clean Energy Coalition";
@@ -68,7 +71,7 @@ const ogImage = new URL("/og.png", Astro.site).toString();
     >
       Skip to content
     </a>
-    <Header />
+    <Header staticLogo={staticLogo} />
     <main id="main" class="flex-1">
       <slot />
     </main>
